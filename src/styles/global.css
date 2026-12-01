@@ -329,6 +329,9 @@ nav a[aria-current=page] {
 .project-art.project-screenshot {
   background:#f3f5f8
 }
+.project-art.project-screenshot.art-ev {
+  background:#fbfcfd
+}
 .project-art.project-screenshot img {
   object-fit:contain
 }

@@ -21,7 +21,13 @@ export const projects = [
     slug: 'ev-connectivity-qos', number: '03', title: 'EV connectivity & QoS', shortTitle: 'EV connectivity & QoS',
     discipline: 'communications', category: 'Industry + research', tools: 'MQTT · ns-3 / 5G-LENA',
     description: 'Connecting EV maintenance telemetry and testing how 5G QoS protects urgent messages during congestion.',
-    cover: 'ev', featured: true, repository: null,
+    cover: 'ev',
+    coverImage: {
+      src: 'images/covers/ev-qos-framework.png',
+      alt: 'EV maintenance framework showing routine diagnostics, urgent alerts, and critical faults traveling from an onboard gateway through a QoS-aware 5G network to remote maintenance.',
+      width: 1672, height: 941,
+    },
+    featured: true, repository: null,
   },
   {
     slug: 'wearable-health-monitoring', number: '04', title: 'Wearable sensing & health monitoring', shortTitle: 'Wearable sensing',
