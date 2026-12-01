@@ -9,7 +9,13 @@ export const projects = [
     slug: 'cloud-native-5g', number: '02', title: 'Cloud-native 5G platform', shortTitle: 'Cloud-native 5G platform',
     discipline: 'communications', category: 'Cloud platforms', tools: 'Kubernetes · Helm · Observability',
     description: 'Deploying a multi-UE 5G platform with isolated data networks, service monitoring, and recovery tests.',
-    cover: 'cloud', featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
+    cover: 'cloud',
+    coverImage: {
+      src: 'images/covers/cloud-platform-overview.png',
+      alt: 'Cloud-native 5G platform diagram showing five simulated devices, UERANSIM, an Open5GS core on Kubernetes, and two isolated data networks.',
+      width: 1672, height: 941,
+    },
+    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
   },
   {
     slug: 'ev-connectivity-qos', number: '03', title: 'EV connectivity & QoS', shortTitle: 'EV connectivity & QoS',
