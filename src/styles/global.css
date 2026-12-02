@@ -330,7 +330,7 @@ nav a[aria-current=page] {
   background:#f3f5f8
 }
 .project-art.project-screenshot.art-ev {
-  background:#f5f0e7
+  background:#fbfcfd
 }
 .project-art.project-screenshot img {
   object-fit:contain
@@ -1949,7 +1949,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 /* Smaller covers keep the complete project collection easy to scan. */
 .project-index-list .project-art { aspect-ratio: 10; }
 .project-index-list .project-screenshot img { object-fit: cover; object-position: center 30%; }
-.project-index-list .project-screenshot.art-ev img { object-position: center 48%; }
 @media(max-width:700px) { .project-index-list .project-art { aspect-ratio: 3.2; } }
 
 /* One quiet viewer for paintings, photographs, and project figures. */
