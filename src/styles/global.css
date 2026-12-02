@@ -335,6 +335,12 @@ nav a[aria-current=page] {
 .project-art.project-screenshot img {
   object-fit:contain
 }
+.project-art.project-screenshot.art-wearable {
+  background:#082f24
+}
+.project-art.project-screenshot.art-wearable img {
+  object-fit:cover
+}
 .project-wide {
   grid-column:1/-1
 }
