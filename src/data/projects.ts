@@ -33,7 +33,13 @@ export const projects = [
     slug: 'wearable-health-monitoring', number: '04', title: 'Wearable sensing & health monitoring', shortTitle: 'Wearable sensing',
     discipline: 'embedded', category: 'Team project · 2021–2023', tools: 'Raspberry Pi · Sensors · Python · Node-RED',
     description: 'Bringing sensor acquisition, remote monitoring, and fall and sleep classification into a wearable research system.',
-    cover: 'core', featured: true, repository: 'https://github.com/abdelrahman-fawaz18/iot-smart-wearable-health-monitor',
+    cover: 'core',
+    coverImage: {
+      src: 'images/covers/wearable-health-cover.webp',
+      alt: 'Concept render of a green wearable with twin graphite mesh bands. The panels show example heart rate and blood oxygen readings, body temperature, motion tracking, fall detection, and sleep stages.',
+      width: 1585, height: 992,
+    },
+    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/iot-smart-wearable-health-monitor',
   },
   {
     slug: 'drivetwin', number: '12', title: 'DriveTwin', shortTitle: 'DriveTwin',
