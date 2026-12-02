@@ -23,9 +23,9 @@ export const projects = [
     description: 'Connecting EV maintenance telemetry and testing how 5G QoS protects urgent messages during congestion.',
     cover: 'ev',
     coverImage: {
-      src: 'images/covers/ev-qos-framework.png',
-      alt: 'EV maintenance framework showing routine diagnostics, urgent alerts, and critical faults traveling from an onboard gateway through a QoS-aware 5G network to remote maintenance.',
-      width: 1672, height: 941,
+      src: 'images/covers/ev-qos-framework.svg',
+      alt: 'Electric bus sending routine diagnostics, urgent alerts, and critical faults through a QoS-aware 5G uplink to remote maintenance.',
+      width: 1280, height: 800,
     },
     featured: true, repository: null,
   },

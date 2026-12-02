@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <title>EV telemetry and remote maintenance</title>
+  <desc>An electric bus supplies routine diagnostics, urgent alerts, and critical fault reports. The onboard gateway classifies traffic, the QoS-aware 5G uplink carries it to remote maintenance, and commands and updates return to the vehicle.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="1">
+      <stop stop-color="#35382a"/>
+      <stop offset="1" stop-color="#191b16"/>
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#585e43"/>
+      <stop offset="1" stop-color="#30362a"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#212820"/>
+      <stop offset="1" stop-color="#343e31"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#e6e0d6" stroke-opacity=".075"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="m2 1 3 3-3 3" fill="none" stroke="#b7b99d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <g id="wheel">
+      <circle r="48" fill="#1b1e17" stroke="#c2c2a1" stroke-width="2.5"/>
+      <circle r="27" fill="#3a4133" stroke="#8d9478" stroke-width="2"/>
+      <circle r="10" fill="#b6b89c"/>
+      <path d="M0-20v6M20 0h-6M0 20v-6M-20 0h6" stroke="#b6b89c" stroke-width="1.5"/>
+    </g>
+    <style>
+      text { font-family: 'Segoe UI', system-ui, sans-serif; }
+      .eyebrow { fill: #c0c2a6; font-size: 22px; font-weight: 600; letter-spacing: 3px; }
+      .traffic-label { fill: #eee4da; font-size: 29px; font-weight: 600; }
+      .traffic-detail { font-size: 21px; font-weight: 500; }
+      .stage { fill: #eee4da; font-size: 27px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <path fill="url(#field)" d="M0 0h1280v800H0z"/>
+  <path fill="url(#grid)" d="M0 0h1280v800H0z"/>
+  <path d="M64 147h1152M64 557h1152" stroke="#e6e0d6" stroke-opacity=".22"/>
+  <text x="64" y="107" class="eyebrow">EV MAINTENANCE</text>
+  <text x="922" y="107" class="eyebrow">TRAFFIC CLASSES</text>
+
+  <!-- Vehicle profile and sensor gateway. -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 514h692M105 529h642" fill="none" stroke="#aaa98d" stroke-opacity=".37"/>
+    <path d="M137 232h120l12-18h154l25 18" fill="#3e4834" stroke="#a1a787" stroke-width="2.5"/>
+    <path d="M98 276q0-43 39-44h540q44 0 63 51l26 78v86q0 21-21 21h-37a56 56 0 0 0-112 0H272a56 56 0 0 0-112 0h-39q-23 0-23-24Z" fill="url(#body)" stroke="#d1cfaf" stroke-width="3"/>
+    <path d="M117 276q0-26 26-26h521q39 0 53 38l23 65H117Z" fill="url(#glass)" stroke="#9da489" stroke-width="2"/>
+    <path d="M134 268h509m-438 2v65m122-65v65m118-65v65m92-65v65m104-65v65" fill="none" stroke="#88957a" stroke-width="2.5"/>
+    <path d="M126 339h418l-50-16H131m518 9 27-51h18l17 24-17 27" fill="#c4c8ac" opacity=".09"/>
+    <path d="M545 251v179h95V251m-47 2v177m-32-53h15m35 0h14" fill="none" stroke="#b2b596" stroke-width="2"/>
+    <path d="M102 370h428m116 0h114M283 441h234m-400 0h40m99-36h240" fill="none" stroke="#9ba486" stroke-width="2"/>
+    <path d="M131 390h22m124 10h190m208-5h55" stroke="#c7cba5" stroke-width="3" stroke-opacity=".7"/>
+    <path d="M727 414h38v13h-43z" fill="#e7d7b3"/>
+    <path d="M98 407h14v15H98z" fill="#c8a49f"/>
+    <path d="M740 305h19q12 0 12 13v11" fill="none" stroke="#b6b99d" stroke-width="2.5"/>
+    <use href="#wheel" x="216" y="468"/>
+    <use href="#wheel" x="652" y="468"/>
+    <rect x="374" y="360" width="66" height="66" rx="13" fill="#343b2f" stroke="#bbc39d" stroke-width="2"/>
+    <path d="M411 371l-18 25h14l-6 19 20-27h-15z" fill="#d9dcbc"/>
+    <path d="M405 360V203q0-13 13-13h393q14 0 14 14v253" fill="none" stroke="#aeb496" stroke-opacity=".72" stroke-width="2" stroke-dasharray="5 7"/>
+    <circle cx="405" cy="205" r="5" fill="#d9dcbc"/>
+  </g>
+
+  <!-- Three uplink traffic classes, arranged by urgency. -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M825 253h69" stroke="#aebd90"/>
+    <path d="M825 355h69" stroke="#ddc397"/>
+    <path d="M825 457h69" stroke="#c8a49f"/>
+  </g>
+  <g fill="#22251d" stroke="#e6e0d6" stroke-opacity=".16">
+    <rect x="894" y="211" width="322" height="84" rx="16"/>
+    <rect x="894" y="313" width="322" height="84" rx="16"/>
+    <rect x="894" y="415" width="322" height="84" rx="16"/>
+  </g>
+  <circle cx="894" cy="253" r="5" fill="#aebd90"/>
+  <circle cx="894" cy="355" r="5" fill="#ddc397"/>
+  <circle cx="894" cy="457" r="5" fill="#c8a49f"/>
+  <text x="922" y="247" class="traffic-label">Diagnostics</text>
+  <text x="922" y="276" class="traffic-detail" fill="#aebd90">Routine</text>
+  <text x="922" y="349" class="traffic-label">Alerts</text>
+  <text x="922" y="378" class="traffic-detail" fill="#ddc397">Urgent</text>
+  <text x="922" y="451" class="traffic-label">Faults</text>
+  <text x="922" y="480" class="traffic-detail" fill="#c8a49f">Critical</text>
+
+  <!-- Uplink path and the return channel. -->
+  <text x="64" y="609" class="eyebrow">MAINTENANCE UPLINK</text>
+  <text x="64" y="665" class="stage">Onboard gateway</text>
+  <g fill="none" stroke="#b7b99d" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M334 655h99"/>
+    <path d="M812 655h99"/>
+  </g>
+  <rect x="463" y="625" width="320" height="59" rx="14" fill="#596049" stroke="#889171"/>
+  <text x="623" y="664" class="stage" text-anchor="middle">QoS-aware 5G</text>
+  <text x="1216" y="665" class="stage" text-anchor="end">Remote maintenance</text>
+  <path d="M1216 700v29H810m-354 0H64" fill="none" stroke="#b7b99d" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M64 729v-28" fill="none" stroke="#b7b99d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="633" y="737" fill="#c0c2a6" font-size="22" text-anchor="middle">Commands and updates</text>
+</svg>
