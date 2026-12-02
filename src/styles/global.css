@@ -341,9 +341,6 @@ nav a[aria-current=page] {
 .project-art.project-screenshot.art-wearable img {
   object-fit:cover
 }
-.project-wide {
-  grid-column:1/-1
-}
 .project-art {
   display:block;
   position:relative;
@@ -385,10 +382,6 @@ nav a[aria-current=page] {
 .project-preview:hover .project-art img {
   transform:scale(1.018)
 }
-.project-wide .project-art {
-  height:auto;
-  aspect-ratio:6.5
-}
 .project-caption {
   margin-top:14px;
   display:flex;
@@ -417,18 +410,6 @@ nav a[aria-current=page] {
 }
 .project-caption>.text-link {
   font-size:13px
-}
-.project-wide .project-caption {
-  display:flex;
-  flex-direction:row;
-  justify-content:space-between;
-  align-items:center
-}
-.project-wide .project-description {
-  max-width:690px
-}
-.project-wide .project-caption>.text-link {
-  flex:0 0 auto
 }
 .more-project {
   border-top:1px solid var(--line);
@@ -1167,13 +1148,13 @@ nav a[aria-current=page] {
   .project-preview+.project-preview {
     margin-top:31px
   }
-  .project-art,.project-wide .project-art {
+  .project-art {
     height:auto;
     aspect-ratio:1.8
   }
   .case-highlight { grid-template-columns:minmax(0,1fr); gap:18px; }
   .case-highlight .case-figure { padding:8px; }
-  .project-caption,.project-wide .project-caption {
+  .project-caption {
     display:flex;
     flex-direction:column;
     align-items:flex-start;
@@ -1486,11 +1467,6 @@ nav a[aria-current=page] {
 .project-actions .repo-link { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); text-decoration: none; }
 .project-actions .repo-link:hover { color: var(--rose); }
 .project-actions .repo-link > .arrow { width: 15px; height: 15px; }
-.project-index-list { display: grid; gap: 48px; margin-top: 22px; }
-.project-index-list .project-caption { align-items: flex-start; }
-.project-index-list .project-actions { flex-direction: column; align-items: flex-end; padding-top: 7px; gap: 14px; }
-.project-index-list .project-art img { object-position: center 55%; }
-.project-index-list .project-preview:nth-child(3n+2) .project-art img { object-position: center 35%; }
 .projects-heading .lead { max-width: 730px; }
 .outside-teaser { margin-top: 48px; padding: 30px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .outside-teaser h2 { font-size: 30px; margin: 10px 0; }
@@ -1536,8 +1512,6 @@ nav a[aria-current=page] {
 .recommendation-columns > section:nth-child(2) .empty-disc { border-radius: 6px; border-color: #73524f; }
 .recommendation-columns > section:nth-child(2) .empty-disc:after { inset: 9px; border-radius: 0; border-color: #a17d75; }
 @media (max-width: 1000px) {
-  .project-index-list .project-caption { flex-direction: column; gap: 17px; }
-  .project-index-list .project-actions { flex-direction: row; align-items: center; padding: 0; gap: 24px; }
   .hero-name-row.has-portrait h1 { font-size: clamp(55px,7.3vw,85px); }
   .personal-section-heading > p { max-width: 250px; }
   .recommendation-columns { gap: 35px; }
@@ -1551,9 +1525,6 @@ nav a[aria-current=page] {
   .hero-detail > .social-links { margin-top: 19px; }
   .social-link { width: 40px; height: 40px; }
   .hero-name-row.has-portrait h1 { font-size: clamp(42px,13.4vw,83px); }
-  .project-index-list { gap: 35px; margin-top: 8px; }
-  .project-index-list .project-preview + .project-preview { margin-top: 0; }
-  .project-index-list .project-actions { gap: 24px; }
   .project-actions { gap: 15px; }
   .outside-teaser { display: block; margin-top: 35px; padding: 27px 0; }
   .outside-teaser h2 { font-size: 26px; }
@@ -1951,11 +1922,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   .gallery-photograph figure { display: inline-block; width: 100%; break-inside: avoid; vertical-align: top; margin: 0 0 12px; }
   .gallery-photograph .gallery-image-link { border-radius: 9px; }
 }
-
-/* Smaller covers keep the complete project collection easy to scan. */
-.project-index-list .project-art { aspect-ratio: 10; }
-.project-index-list .project-screenshot img { object-fit: cover; object-position: center 30%; }
-@media(max-width:700px) { .project-index-list .project-art { aspect-ratio: 3.2; } }
 
 /* One quiet viewer for paintings, photographs, and project figures. */
 html { scrollbar-gutter: stable; }

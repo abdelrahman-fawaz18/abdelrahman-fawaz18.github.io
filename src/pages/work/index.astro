@@ -4,6 +4,7 @@ import Arrow from '../../components/Arrow.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import { projects } from '../../data/projects';
 
+const coverSizes = '(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 400px';
 const groups = [
   { id: 'communications', title: 'Communications & validation', summary: '5G core and cloud platforms, cellular performance, and vehicle communications.' },
   { id: 'embedded', title: 'Embedded systems & RF', summary: 'Wearable sensors, Bluetooth localization, and antenna design and testing.' },
@@ -21,8 +22,8 @@ const groups = [
         <h2 id={`${group.id}-heading`}>{group.title}</h2>
         <p>{group.summary}</p>
       </header>
-      <div class="project-index-list">
-        {group.projects.map(project => <ProjectPreview project={project} wide showRepository />)}
+      <div class="project-grid project-index-grid">
+        {group.projects.map(project => <ProjectPreview project={project} imageSizes={coverSizes} showRepository />)}
       </div>
     </section>
   ))}
@@ -47,4 +48,21 @@ const groups = [
   }
   .project-group-heading h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
   .project-group-heading p { color: var(--muted); margin: 10px 0 24px; }
+  .project-index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 38px;
+  }
+  .project-index-grid :global(.project-actions) { gap: 12px 18px; }
+  @media (max-width: 1000px) {
+    .project-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 700px) {
+    .project-index-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-auto-rows: auto;
+      row-gap: 32px;
+    }
+    .project-index-grid :global(.project-preview + .project-preview) { margin-top: 0; }
+  }
 </style>
