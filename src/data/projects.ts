@@ -3,7 +3,13 @@ export const projects = [
     slug: '5g-sa-validation', number: '01', title: '5G core, from setup to fault diagnosis', shortTitle: '5G SA protocol validation',
     discipline: 'communications', category: 'Protocol validation', tools: 'Open5GS · UERANSIM · Linux · Python',
     description: 'Following the service path from registration to user traffic—and finding where it breaks.',
-    cover: 'core', featured: false, repository: 'https://github.com/abdelrahman-fawaz18/5g-sa-core-protocol-lab',
+    cover: 'core',
+    coverImage: {
+      src: 'images/covers/5g-core-frosted-glass.webp',
+      alt: '5G standalone lab architecture showing control signaling, user traffic, the failed N6 return path, and validation evidence.',
+      width: 1600, height: 1000,
+    },
+    featured: false, repository: 'https://github.com/abdelrahman-fawaz18/5g-sa-core-protocol-lab',
   },
   {
     slug: 'cloud-native-5g', number: '02', title: 'Cloud-native 5G platform', shortTitle: 'Cloud-native 5G platform',
