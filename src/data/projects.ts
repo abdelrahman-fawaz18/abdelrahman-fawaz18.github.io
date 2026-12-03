@@ -24,16 +24,16 @@ export const projects = [
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
   },
   {
-    slug: 'ev-connectivity-qos', number: '03', title: 'EV connectivity & QoS', shortTitle: 'EV connectivity & QoS',
-    discipline: 'communications', category: 'Industry + research', tools: 'MQTT · ns-3 / 5G-LENA',
-    description: 'Connecting EV maintenance telemetry and testing how 5G QoS protects urgent messages during congestion.',
+    slug: 'ev-connectivity-qos', number: '03', title: '5G QoS for remote EV maintenance', shortTitle: '5G QoS for EV maintenance',
+    discipline: 'communications', category: 'Master’s thesis', tools: 'ns-3 · 5G-LENA · C++ · Python',
+    description: 'Testing how 5G scheduling protects urgent electric vehicle maintenance messages when the uplink is congested.',
     cover: 'ev',
     coverImage: {
       src: 'images/covers/ev-qos-framework.png',
       alt: 'EV maintenance framework showing routine diagnostics, urgent alerts, and critical faults traveling from an onboard gateway through a QoS-aware 5G network to remote maintenance.',
       width: 1672, height: 941,
     },
-    featured: true, repository: null,
+    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos',
   },
   {
     slug: 'wearable-health-monitoring', number: '04', title: 'Wearable sensing & health monitoring', shortTitle: 'Wearable sensing',
@@ -109,9 +109,9 @@ export const projects = [
     featured: false, repository: null,
   },
   {
-    slug: 'industrial-lab-integration', number: '09', title: 'Industrial lab integration', shortTitle: 'Industrial lab integration',
-    discipline: 'industrial', category: 'Lab integration · 2024', tools: 'PLC · TIA Portal · Sensors · Interfaces',
-    description: 'Supporting the connections between industrial control, robots, RFID, cameras, and sensors in the ICPS Lab.',
+    slug: 'industrial-lab-integration', number: '09', title: 'ICPS lab integration & EV testbed telemetry', shortTitle: 'ICPS lab integration',
+    discipline: 'industrial', category: 'Industrial integration · 2024–2026', tools: 'Siemens PLC · TIA Portal · MQTT · Sensors',
+    description: 'Validating industrial device interfaces at the ICPS Lab and connecting Serafin’s EV motor testbed to the lab over MQTT.',
     cover: 'icps',
     coverImage: {
       src: 'images/covers/icps-lab-logo.webp',

@@ -16,7 +16,7 @@ export const publications: Publication[] = [
     title: 'A Reliability-Enhancing Framework for Remote Electric Vehicle Maintenance Telemetry Using 5G QoS-Aware Network Slicing',
     authors: 'Abdelrahman Elsayed and Soumaya Yacout',
     venue: 'Journal of Quality in Maintenance Engineering · Published September 1, 2026',
-    description: 'When the simulated 5G network was congested, giving maintenance alerts and fault reports priority helped more of them arrive. Routine diagnostics could receive less favorable service under the same load.',
+    description: 'This study grew out of my master’s thesis. Giving maintenance alerts and fault reports priority helped more of them arrive in the congested 5G simulation, while routine diagnostics remained best effort.',
     project: 'ev-connectivity-qos',
     doi: '10.1108/JQME-06-2026-0131',
     url: 'https://doi.org/10.1108/JQME-06-2026-0131',

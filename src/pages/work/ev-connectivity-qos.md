@@ -1,59 +1,42 @@
 ---
 layout: ../../layouts/CaseStudyLayout.astro
 slug: ev-connectivity-qos
-title: EV connectivity & QoS
-summary: Connecting EV maintenance telemetry and evaluating how differentiated 5G treatment affects urgent messages during congestion.
-category: Industry + research
+title: 5G QoS for remote EV maintenance
+summary: My master’s thesis at Polytechnique Montréal mapped remote EV maintenance needs to communication requirements and evaluated 5G uplink prioritization in simulation.
+category: Master’s thesis
 year: 2024–2026
-role: Wireless Systems Specialist — EV Connectivity, Solutions Serafin
-environment: Testbed-to-lab telemetry integration and a separate simulation study
-tools: MQTT-based telemetry, ns-3 / 5G-LENA, Python, and C++
+role: M.A.Sc. researcher, Polytechnique Montréal
+environment: Controlled single-cell 5G NR uplink simulation
+tools: ns-3, 5G-LENA, C++, and Python
+repository: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos
 report: https://doi.org/10.1108/JQME-06-2026-0131
 reportLabel: Read the published article
-finding: In the simulated scenarios, giving maintenance alerts and fault reports priority improved their delivery during congestion.
-contribution: I connected the EV motor testbed to the ICPS Lab using MQTT and built a separate ns-3/5G-LENA experiment to compare network treatment for different message types.
+finding: Under simulated congestion, dedicated QoS flows and QoS-aware scheduling helped maintenance alerts and fault reports arrive reliably and with lower delay.
+contribution: I mapped maintenance workflows to communication requirements, implemented a controlled 5G NR uplink experiment, and analyzed delivery, latency, and deadline performance.
 leadFigure:
-  file: ev-telemetry-overview.svg
-  alt: A schematic separates MQTT telemetry integration between the motor testbed and lab from the simulation of three maintenance traffic classes.
-  caption: Project schematic showing the implemented telemetry path and the separate QoS experiment.
-  dark: true
-  source: https://doi.org/10.1108/JQME-06-2026-0131
-figures:
-  - file: ev-traffic-classes.svg
-    alt: Three maintenance traffic classes, routine diagnostics, maintenance alerts, and fault reports, mapped to differentiated QoS treatment in a simulation.
-    caption: Explanatory schematic of the simulation’s routine diagnostics, maintenance alerts, and fault reporting classes and their differentiated QoS treatment.
-    source: https://doi.org/10.1108/JQME-06-2026-0131
+  file: ev-traffic-classes.svg
+  alt: Three simulated maintenance traffic classes mapped to different quality-of-service treatment and assessed under background load.
+  caption: The simulation tests how different network treatment affects routine diagnostics, maintenance alerts, and fault reports.
+  source: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos#system-design
 evidence:
-  - label: Journal article and DOI record
-    url: https://doi.org/10.1108/JQME-06-2026-0131
-  - label: Publisher abstract and article information
-    url: https://www.emerald.com/jqme/article-abstract/doi/10.1108/JQME-06-2026-0131/1394107/A-reliability-enhancing-framework-for-remote
+  - label: Simulation methodology and traffic models
+    url: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos/blob/main/docs/methodology.md
+  - label: Results and interpretation
+    url: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos/blob/main/docs/results.md
 ---
 
-## Keeping urgent maintenance messages useful
+## From maintenance workflows to communication requirements
 
-An EV motor testbed produces routine diagnostics alongside maintenance alerts and fault reports. Those messages have different urgency, yet they compete for communication resources. My work connected the testbed to the ICPS Lab and examined how differentiated 5G treatment could protect the messages that matter most during congestion.
+For my M.A.Sc. thesis in Industrial Engineering at Polytechnique Montréal, I organized remote electric vehicle maintenance workflows into use cases. I mapped what each one needed from the network, including how quickly messages had to arrive and how much loss the workflow could tolerate. I also compared those needs with the coverage of existing standards.
 
-## My contribution
+## Testing 5G uplink prioritization
 
-At Solutions Serafin, I designed and implemented connectivity for MQTT-based telemetry exchange and analysis between the motor testbed and the lab. I collaborated with R&D, IT, maintenance engineers, and technicians on experiments and communication requirements. The telemetry supported analysis of signals including current, voltage, torque, RPM, vibration, and temperature.
+I modeled routine diagnostics, urgent maintenance alerts, and critical fault reports as three UDP traffic classes. I wrote C++ traffic generators in ns-3 and used 5G-LENA to compare a default proportional-fair scheduler with dedicated QoS flows and QoS-aware scheduling for alerts and faults. The topology, radio conditions, and traffic inputs were held constant across the policy comparison.
 
-I also developed a QoS-aware framework in ns-3/5G-LENA and compared best-effort and slice-aware configurations under controlled background load. This research formed part of my M.A.Sc. thesis and the journal article coauthored with Soumaya Yacout.
+I used Python to analyze packet delivery, latency, and deadline violations across paired runs. Examining delivery and latency together accounted for packets that never arrived.
 
-## Connecting application needs to network behavior
+## Results and scope
 
-The simulation mapped three maintenance traffic classes—routine diagnostics, maintenance alerts, and fault reporting—to differentiated QoS treatment. Message urgency gave the prioritization a concrete purpose.
+Giving alerts and fault reports priority helped preserve their delivery and keep delays low as background load rose. Routine diagnostics remained best effort and degraded under congestion. The result describes how scheduling redistributed capacity within a modeled single-cell uplink with one stationary EV and a non-bottleneck core.
 
-I evaluated delivery reliability alongside the latency of delivered packets. Reading those measures together matters: low latency among the packets that survive can conceal a high loss rate.
-
-The testbed integration and the simulation answer different questions. The first establishes a telemetry path; the second tests communication policies under repeatable modeled conditions.
-
-## What the work showed
-
-Prioritizing maintenance alerts and fault reports improved their delivery reliability during congestion in the evaluated model. Routine diagnostics could receive less favorable service as resources became scarce, making the tradeoff between traffic classes visible.
-
-The resulting framework connects maintenance requirements to network treatment and provides a controlled way to examine that tradeoff. The research was published in the *Journal of Quality in Maintenance Engineering* on September 1, 2026.
-
-## Study conditions
-
-The simulation evaluates uplink communication with one UE, one cell, fixed radio conditions, and abstracted core behavior. Its results describe communication performance within that setup. The published article documents the research; employer telemetry and internal testbed details remain private.
+Soumaya Yacout and I published the uplink study in the *Journal of Quality in Maintenance Engineering*.
