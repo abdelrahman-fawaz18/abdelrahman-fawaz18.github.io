@@ -112,7 +112,13 @@ export const projects = [
     slug: 'industrial-lab-integration', number: '09', title: 'Industrial lab integration', shortTitle: 'Industrial lab integration',
     discipline: 'industrial', category: 'Lab integration · 2024', tools: 'PLC · TIA Portal · Sensors · Interfaces',
     description: 'Supporting the connections between industrial control, robots, RFID, cameras, and sensors in the ICPS Lab.',
-    cover: 'cloud', featured: false, repository: null,
+    cover: 'icps',
+    coverImage: {
+      src: 'images/covers/icps-lab-logo.webp',
+      alt: 'Intelligent Cyber-Physical Systems Lab logo, Polytechnique Montréal.',
+      width: 1440, height: 630,
+    },
+    featured: false, repository: null,
   },
   {
     slug: 'production-line-simulation', number: '10', title: 'Electronics production-line simulation', shortTitle: 'Production-line simulation',
