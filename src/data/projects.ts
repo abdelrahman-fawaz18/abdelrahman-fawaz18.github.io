@@ -88,7 +88,13 @@ export const projects = [
     slug: 'ble-indoor-localization', number: '07', title: 'BLE indoor localization', shortTitle: 'BLE indoor localization',
     discipline: 'embedded', category: 'Embedded systems · 2021', tools: 'ESP32 · BLE · Trilateration',
     description: 'A real-time indoor localization system for tracking medical equipment using ESP32 and Bluetooth Low Energy.',
-    cover: 'ev', featured: false, repository: null,
+    cover: 'ble',
+    coverImage: {
+      src: 'images/covers/ble-hospital-localization.webp',
+      alt: 'Illustrated hospital ward with a doctor wearing a BLE badge and a tagged patient monitor linked to three labeled ESP32 anchors.',
+      width: 1586, height: 992,
+    },
+    featured: false, repository: null,
   },
   {
     slug: 'microstrip-patch-antenna', number: '08', title: 'Antenna design, fabrication & testing', shortTitle: 'Microstrip patch antenna',
