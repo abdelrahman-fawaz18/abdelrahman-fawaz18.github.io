@@ -118,7 +118,13 @@ export const projects = [
     slug: 'production-line-simulation', number: '10', title: 'Electronics production-line simulation', shortTitle: 'Production-line simulation',
     discipline: 'industrial', category: 'Team course project · 2024', tools: 'AnyLogic · OptQuest · Excel',
     description: 'Modeling an eight-station production line and exploring how buffers, pallets, and batch sizes change its performance.',
-    cover: 'ev', featured: false, repository: null,
+    cover: 'production-line',
+    coverImage: {
+      src: 'images/covers/electronics-production-line.webp',
+      alt: 'Illustrated electronics production line with three feeder conveyors merging at a batch-release gate, an eight-station loop, and a finished-parts exit. AnyLogic and Python logos appear below the line.',
+      width: 1585, height: 992,
+    },
+    featured: false, repository: null,
   },
   {
     slug: 'equipment-failure-prediction', number: '11', title: 'Equipment failure prediction', shortTitle: 'Equipment failure prediction',
