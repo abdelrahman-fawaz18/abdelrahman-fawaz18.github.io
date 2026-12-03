@@ -53,8 +53,8 @@ export const projects = [
     description: 'Connecting vehicle telemetry, route energy forecasts, and operator-approved charging in a simulated electric bus.',
     cover: 'drivetwin',
     coverImage: {
-      src: 'images/evidence/drivetwin-dashboard.png',
-      alt: 'DriveTwin dashboard showing the simulated bus route, battery readings, energy forecast, and signal history.',
+      src: 'images/covers/drivetwin-technology.webp',
+      alt: 'DriveTwin dashboard showing the bus route, battery readings, forecast, and charge history. The Technology panel lists Python, React, FastAPI, PostgreSQL, MQTT, Docker, SUMO, and OpenStreetMap.',
       width: 1600, height: 1080,
     },
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/DriveTwin',
