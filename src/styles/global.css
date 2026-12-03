@@ -335,6 +335,9 @@ nav a[aria-current=page] {
 .project-art.project-screenshot.art-scheduler {
   background:#30211f
 }
+.project-art.project-screenshot.art-cv2x {
+  background:#171816
+}
 .project-art.project-screenshot.art-ev {
   background:#fbfcfd
 }

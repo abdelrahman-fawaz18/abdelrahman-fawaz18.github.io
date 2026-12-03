@@ -75,7 +75,14 @@ export const projects = [
     slug: 'cv2x-montreal', number: '06', title: 'C-V2X across Montreal road layouts', shortTitle: 'C-V2X in Montreal',
     discipline: 'communications', category: 'Communication systems · 2026', tools: 'OMNeT++ · Veins · SUMO · Python',
     description: 'Studying how road layout, vehicle count, and fading affect direct vehicle-to-vehicle message reception.',
-    cover: 'cloud', featured: false, repository: 'https://github.com/abdelrahman-fawaz18/cv2x-mode4-montreal',
+    cover: 'cv2x',
+    coverImage: {
+      src: 'images/covers/cv2x-montreal.webp',
+      alt: 'Montréal’s downtown grid and a lower-density corridor, each with 22 illustrative vehicles. Red transmitters and blue receivers are connected by direct links. Orange marks other traffic.',
+      width: 1600, height: 1000,
+      credit: { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+    },
+    featured: false, repository: 'https://github.com/abdelrahman-fawaz18/cv2x-mode4-montreal',
   },
   {
     slug: 'ble-indoor-localization', number: '07', title: 'BLE indoor localization', shortTitle: 'BLE indoor localization',
