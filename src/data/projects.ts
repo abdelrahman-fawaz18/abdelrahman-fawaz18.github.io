@@ -41,8 +41,8 @@ export const projects = [
     description: 'Bringing sensor acquisition, remote monitoring, and fall and sleep classification into a wearable research system.',
     cover: 'wearable',
     coverImage: {
-      src: 'images/covers/wearable-health-cover.webp',
-      alt: 'Concept render of a green wearable with twin graphite mesh bands. The panels show example heart rate and blood oxygen readings, body temperature, motion tracking, fall detection, and sleep stages.',
+      src: 'images/covers/wearable-health-cover-tools.webp',
+      alt: 'Green wearable concept with panels for vitals, motion, fall detection, and sleep stages. A frosted strip shows the Raspberry Pi, Python, Node-RED, MATLAB, and MQTT logos.',
       width: 1585, height: 992,
     },
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/iot-smart-wearable-health-monitor',
