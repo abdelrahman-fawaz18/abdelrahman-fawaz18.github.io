@@ -29,8 +29,8 @@ export const projects = [
     description: 'Testing how 5G scheduling protects urgent electric vehicle maintenance messages when the uplink is congested.',
     cover: 'ev',
     coverImage: {
-      src: 'images/covers/ev-qos-framework.png',
-      alt: 'EV maintenance framework showing routine diagnostics, urgent alerts, and critical faults traveling from an onboard gateway through a QoS-aware 5G network to remote maintenance.',
+      src: 'images/covers/ev-qos-framework-tools.webp',
+      alt: 'EV maintenance framework highlighting the simulated 5G uplink for routine diagnostics, urgent alerts, and critical faults. Logos identify ns-3, 5G-LENA, C++, and Python.',
       width: 1672, height: 941,
     },
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos',
