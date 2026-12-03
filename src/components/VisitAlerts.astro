@@ -1,0 +1,47 @@
+---
+const endpoint = 'https://script.google.com/macros/s/AKfycbyZxljZqryRlvicNqyPLEJ9E5IQ5_edJRBF2Ucd-8C5qUgRvfolxfZGYms7EJ5xeW2xjw/exec';
+---
+
+<script is:inline define:vars={{ endpoint }}>
+  const preferenceKey = 'portfolio-visit-alerts-opt-out';
+
+  function ignoreCurrentBrowser() {
+    if (location.hash !== '#ignore-my-visits') return false;
+
+    try {
+      localStorage.setItem(preferenceKey, '1');
+      history.replaceState(history.state, '', location.pathname + location.search);
+    } catch {
+      // In browsers that block storage, skip at least this page load.
+    }
+    return true;
+  }
+
+  window.addEventListener('hashchange', ignoreCurrentBrowser);
+  window.addEventListener('pageshow', () => {
+    if (ignoreCurrentBrowser()) return;
+
+    try {
+      if (localStorage.getItem(preferenceKey) || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver) return;
+
+      const now = Date.now();
+      const key = 'portfolio-visit';
+      const previous = JSON.parse(sessionStorage.getItem(key) || 'null');
+      const active = previous && now - previous.last < 5 * 60_000 && now - previous.start < 30 * 60_000;
+      const visit = active
+        ? { ...previous, last: now, step: previous.step + 1 }
+        : { id: crypto.randomUUID(), start: now, last: now, step: 1 };
+
+      sessionStorage.setItem(key, JSON.stringify(visit));
+      if (visit.step > 24) return;
+
+      const body = new URLSearchParams({ id: visit.id, path: location.pathname, step: String(visit.step) });
+      void fetch(endpoint, {
+        method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+        keepalive: true, body,
+      }).catch(() => {});
+    } catch {
+      // A blocked request or unavailable browser storage does not affect the page.
+    }
+  });
+</script>

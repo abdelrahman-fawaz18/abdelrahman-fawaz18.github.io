@@ -51,7 +51,7 @@ for (const file of pages) {
     for (const value of match[1].split(',').map(item => item.trim().split(/\s+/)[0])) await resolveTarget(value, file);
   }
 }
-const privateFiles = files.filter(file => /(?:\.docx|\.pcap|\.pcapng|\.env|\.xlsx|\.yaml|\.yml)$/i.test(file));
+const privateFiles = files.filter(file => /(?:\.docx|\.gs|\.pcap|\.pcapng|\.env|\.xlsx|\.yaml|\.yml)$/i.test(file));
 if (privateFiles.length) errors.push('Unexpected source/private-format files in static output');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`PASS: ${pages.length} pages, ${checkedLinks} local links/assets/anchors, unique metadata, image attributes, and output exposure checks.`);
