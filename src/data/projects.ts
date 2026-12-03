@@ -77,8 +77,8 @@ export const projects = [
     description: 'Studying how road layout, vehicle count, and fading affect direct vehicle-to-vehicle message reception.',
     cover: 'cv2x',
     coverImage: {
-      src: 'images/covers/cv2x-montreal.webp',
-      alt: 'Montréal’s downtown grid and a lower-density corridor, each with 22 illustrative vehicles. Red transmitters and blue receivers are connected by direct links. Orange marks other traffic.',
+      src: 'images/covers/cv2x-montreal-tools.webp',
+      alt: 'Montréal’s downtown grid and a lower-density corridor showing direct links between vehicles. Logos identify OMNeT++, SUMO, Veins, Python, and OpenStreetMap.',
       width: 1600, height: 1000,
       credit: { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
     },
