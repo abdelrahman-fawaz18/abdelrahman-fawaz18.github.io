@@ -341,6 +341,9 @@ nav a[aria-current=page] {
 .project-art.project-screenshot.art-ble {
   background:#371128
 }
+.project-art.project-screenshot.art-antenna {
+  background:#f9e6a3
+}
 .project-art.project-screenshot.art-ev {
   background:#fbfcfd
 }

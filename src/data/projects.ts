@@ -100,7 +100,13 @@ export const projects = [
     slug: 'microstrip-patch-antenna', number: '08', title: 'Antenna design, fabrication & testing', shortTitle: 'Microstrip patch antenna',
     discipline: 'embedded', category: 'Electronics · 2020', tools: 'CST Studio · Fabrication · Network analyzer',
     description: 'Taking a microstrip patch antenna from simulation to fabrication, then comparing the measured RF response.',
-    cover: 'core', featured: false, repository: null,
+    cover: 'antenna',
+    coverImage: {
+      src: 'images/covers/microstrip-patch-antenna.webp',
+      alt: 'Exploded microstrip antenna diagram labeling the copper patch, feed line, dielectric substrate, and ground plane, with a spectrum analyzer illustration and CST Studio Suite icon alongside.',
+      width: 1586, height: 992,
+    },
+    featured: false, repository: null,
   },
   {
     slug: 'industrial-lab-integration', number: '09', title: 'Industrial lab integration', shortTitle: 'Industrial lab integration',
