@@ -63,7 +63,13 @@ export const projects = [
     slug: 'nr-scheduler-validation', number: '05', title: '5G NR scheduler validation', shortTitle: '5G NR scheduler validation',
     discipline: 'communications', category: 'Research simulation', tools: 'Python · 3GPP-informed models · QoS',
     description: 'Comparing scheduling policies through controlled, reproducible downlink experiments.',
-    cover: 'ev', featured: false, repository: 'https://github.com/abdelrahman-fawaz18/5g-nr-ran-simulator',
+    cover: 'scheduler',
+    coverImage: {
+      src: 'images/covers/nr-scheduler-urban.webp',
+      alt: 'Illustrated urban 5G scene with three base stations, broadband, command and control, and detection telemetry devices, and panels for channel state, scheduling, and resource allocation.',
+      width: 1600, height: 1000,
+    },
+    featured: false, repository: 'https://github.com/abdelrahman-fawaz18/5g-nr-ran-simulator',
   },
   {
     slug: 'cv2x-montreal', number: '06', title: 'C-V2X across Montreal road layouts', shortTitle: 'C-V2X in Montreal',
