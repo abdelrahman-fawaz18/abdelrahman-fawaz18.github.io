@@ -136,7 +136,13 @@ export const projects = [
     slug: 'equipment-failure-prediction', number: '11', title: 'Equipment failure prediction', shortTitle: 'Equipment failure prediction',
     discipline: 'industrial', category: 'Applied study · 2024', tools: 'Machine learning · Feature engineering · SMOTE',
     description: 'Comparing classification approaches for five industrial equipment-failure modes.',
-    cover: 'core', featured: false, repository: null,
+    cover: 'equipment-failure',
+    coverImage: {
+      src: 'images/covers/equipment-failure-prediction.webp',
+      alt: 'Milling machine illustration with yellow callouts for spindle speed, torque, tool wear, and temperature. A separate panel lists five failure modes.',
+      width: 1586, height: 992,
+    },
+    featured: false, repository: null,
   },
 ];
 

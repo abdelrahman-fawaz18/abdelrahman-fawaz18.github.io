@@ -347,6 +347,9 @@ nav a[aria-current=page] {
 .project-art.project-screenshot.art-production-line {
   background:#bac9d8
 }
+.project-art.project-screenshot.art-equipment-failure {
+  background:#252321
+}
 .project-art.project-screenshot.art-icps {
   background:#fff
 }
