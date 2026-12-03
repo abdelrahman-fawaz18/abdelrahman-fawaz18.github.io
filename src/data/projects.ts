@@ -17,8 +17,8 @@ export const projects = [
     description: 'Deploying a multi-UE 5G platform with isolated data networks, service monitoring, and recovery tests.',
     cover: 'cloud',
     coverImage: {
-      src: 'images/covers/cloud-platform-overview.png',
-      alt: 'Cloud-native 5G platform diagram showing five simulated devices, UERANSIM, an Open5GS core on Kubernetes, and two isolated data networks.',
+      src: 'images/covers/cloud-platform-overview-tools.webp',
+      alt: 'Cloud-native 5G architecture with simulated devices, an Open5GS core, and isolated networks. Logos show Kubernetes, Docker, Open5GS, Helm, Grafana, and Prometheus.',
       width: 1672, height: 941,
     },
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
