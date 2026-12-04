@@ -13,6 +13,11 @@ if (!robots.includes('Allow: /') || robots.includes('Disallow: /') || !robots.in
 for (const url of urls) {
   if (url.origin !== origin || url.search || url.hash) throw new Error(`Unexpected sitemap URL: ${url}`);
   const html = await fs.readFile(path.join(root, url.pathname, 'index.html'), 'utf8');
+  const inlineCss = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
+    .map(match => match[1]).join('\n');
+  if (!inlineCss.includes('.page-shell{') || !inlineCss.includes('.skip-link{')) {
+    throw new Error(`${url.pathname} is missing the inline layout and keyboard navigation styles.`);
+  }
   if (/name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${url.pathname} is still noindex.`);
   if (!html.includes(`rel="canonical" href="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect canonical URL.`);
   if (!html.includes(`property="og:url" content="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect sharing URL.`);
