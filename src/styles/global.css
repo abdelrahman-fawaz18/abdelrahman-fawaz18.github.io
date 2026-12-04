@@ -1970,3 +1970,13 @@ html.image-viewer-open { overflow: hidden; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
 @media print { .image-viewer { display: none!important; } }
+
+.site-header .site-nav ul { max-width: none; }
+.footer-bottom { align-items: center; }
+.footer-links { justify-content: flex-end; margin-inline-start: auto; }
+@media (max-width: 700px) {
+  .site-header .site-nav ul { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 3px; }
+  .site-header .site-nav { width: 100%; max-width: 460px; }
+  .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .footer-links { margin-top: 0; }
+}

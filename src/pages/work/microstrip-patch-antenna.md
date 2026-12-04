@@ -4,7 +4,6 @@ slug: microstrip-patch-antenna
 title: Antenna design, fabrication & testing
 summary: Taking a microstrip patch antenna from electromagnetic simulation to fabrication and RF measurement.
 category: Electronics · RF design
-year: '2020'
 role: Antenna design, simulation, fabrication, and testing
 environment: Fabricated antenna and laboratory measurement
 tools: CST Studio and a network analyzer

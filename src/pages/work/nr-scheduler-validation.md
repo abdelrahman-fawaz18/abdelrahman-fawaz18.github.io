@@ -4,7 +4,6 @@ slug: nr-scheduler-validation
 title: 5G NR scheduler validation
 summary: Comparing throughput, fairness, and packet deadlines through controlled system-level downlink experiments.
 category: Research simulation
-year: '2026'
 role: Simulator implementation, verification, and experiment analysis
 environment: Model-specific 5G NR downlink study
 tools: Python, NumPy, typed scenarios, paired experiments, and deterministic replay
@@ -41,7 +40,7 @@ As load increases, a scheduler must balance aggregate goodput, packet deadlines,
 
 The simulator connects 3GPP-informed propagation and interference models to NR resource accounting, analytical link adaptation, packet queues, and interchangeable scheduling policies. It implements Round Robin, Max-C/I, and EWMA Proportional Fair.
 
-Typed scenarios, explicit units, saved outputs, and deterministic replay keep each run inspectable. This implementation is distinct from the earlier team course artifact that preceded it.
+Typed scenarios, explicit units, saved outputs, and deterministic replay keep each run inspectable. This implementation is distinct from the earlier course model.
 
 ## Designing a useful comparison
 

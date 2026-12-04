@@ -1,0 +1,66 @@
+---
+import { local } from '../lib/urls';
+
+const { active = '', variant = 'glass', demo = false } = Astro.props;
+const links = [
+  { label: 'Projects', href: local('work/'), key: 'work' },
+  { label: 'About', href: local('about/'), key: 'about' },
+  { label: 'Publications', href: local('publications/'), key: 'publications' },
+  { label: 'Outside work', href: local('outside/'), key: 'outside' },
+  { label: 'Resume', href: local('resume/'), key: 'resume' },
+];
+---
+<nav class:list={['site-nav', 'nav-' + variant]} aria-label={demo ? 'Navigation design preview' : 'Main navigation'} data-nav-demo={demo ? '' : undefined}>
+  <ul>{links.map(link => <li><a href={link.href} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a></li>)}</ul>
+</nav>
+
+<style>
+  .site-nav { max-width: 100%; }
+  .site-nav ul { display: flex; flex-wrap: wrap; gap: 3px; list-style: none; padding: 4px; }
+  .site-nav li { display: flex; }
+  .site-nav li > a {
+    display: flex; position: relative; align-items: center; justify-content: center; gap: 7px;
+    min-height: 42px; padding: 8px clamp(11px,1.4vw,21px); color: #d7cec4; border: 1px solid transparent;
+    border-radius: 999px; font-size: 13.5px; font-weight: 550; white-space: nowrap; text-decoration: none;
+    transition: background .22s ease, border-color .22s ease, color .22s ease, transform .16s ease;
+  }
+  .site-nav li > a:active { transform: scale(.95); }
+  .site-nav li > a:hover, .site-nav li > a[aria-current] { color: #f3ece2; }
+  .site-nav li > a[aria-current] { animation: tab-arrive .29s ease both; }
+  @keyframes tab-arrive { from { transform: translateY(2px); opacity: .72; } to { transform: none; opacity: 1; } }
+
+  .nav-glass ul { border: 1px solid #e7d8c321; border-radius: 26px; background: linear-gradient(115deg,#1c2430b0,#151418e8 63%,#2c181dc2); box-shadow: inset 0 1px #ffffff0b, 0 5px 18px #0003; }
+  .nav-glass li > a:hover { background: #f3ece211; border-color: #e7d8c328; }
+  .nav-glass li > a[aria-current] { background: linear-gradient(115deg,#58272d,#33232c); border-color: #c6b7a243; box-shadow: inset 0 1px #fff1; }
+
+  .nav-ink ul { gap: 13px; border-bottom: 1px solid #e7d8c334; }
+  .nav-ink li > a { border-radius: 6px; }
+  .nav-ink li > a::after { content: ''; position: absolute; inset: auto 14px -5px; height: 2px; background: #d1a093; transform: scaleX(0); transform-origin: left; transition: transform .24s ease; }
+  .nav-ink li > a:is(:hover,[aria-current])::after { transform: scaleX(1); }
+
+  .nav-pills ul { gap: 8px; }
+  .nav-pills li > a { border-color: #e7d8c32b; background: #151619; }
+  .nav-pills li > a:hover { background: #252c35; }
+  .nav-pills li > a[aria-current] { color: #301a1d; background: #e7d8c3; }
+
+  .nav-rail ul { gap: 0; padding: 0; border: 1px solid #e7d8c334; border-radius: 10px; overflow: clip; }
+  .nav-rail li > a { border: 0; border-radius: 0; }
+  .nav-rail li + li { border-inline-start: 1px solid #e7d8c334; }
+  .nav-rail li > a:hover { background: #342429; }
+  .nav-rail li > a[aria-current] { background: #4b1e23; box-shadow: inset 0 -2px #d1a093; }
+  .nav-rail li > a:focus-visible { outline-offset: -3px; }
+
+  .nav-signal li > a::before { content: ''; width: 6px; height: 6px; border: 1px solid #c6b7a280; border-radius: 50%; transition: background .2s, box-shadow .2s; }
+  .nav-signal li > a:hover::before { background: #c6b7a2; }
+  .nav-signal li > a[aria-current]::before { background: #f3c0ae; border-color: #f3c0ae; box-shadow: 0 0 11px #d1a093aa; }
+
+  @media (max-width: 700px) {
+    .site-nav ul { justify-content: center; }
+    .site-nav li > a { padding-inline: 10px; font-size: 12px; }
+    .nav-ink ul { row-gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav li > a, .site-nav li > a::before, .site-nav li > a::after { animation: none; transition: none; }
+    .site-nav li > a:active { transform: none; }
+  }
+</style>

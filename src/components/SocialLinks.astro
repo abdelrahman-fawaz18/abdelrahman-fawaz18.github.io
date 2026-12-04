@@ -1,6 +1,6 @@
 ---
 import SocialIcon from './SocialIcon.astro';
-import { github, linkedin, email } from '../lib/urls';
+import { github, linkedin, email, externalLink } from '../lib/urls';
 const { label = 'Find me online' } = Astro.props;
 const links = [
   { name: 'GitHub', icon: 'github', href: github },
@@ -9,5 +9,5 @@ const links = [
 ];
 ---
 <div class="social-links" role="group" aria-label={label}>
-  {links.map(link => <a href={link.href} class="social-link" aria-label={link.name} title={link.name}><SocialIcon name={link.icon} /></a>)}
+  {links.map(link => <a href={link.href} {...externalLink(link.href)} class="social-link" aria-label={link.name} title={link.name}><SocialIcon name={link.icon} /></a>)}
 </div>

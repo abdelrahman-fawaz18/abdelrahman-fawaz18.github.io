@@ -1,10 +1,9 @@
 ---
 layout: ../../layouts/CaseStudyLayout.astro
 slug: ev-connectivity-qos
-title: 5G QoS for remote EV maintenance
+title: 5G QoS-aware network slicing for connected vehicles
 summary: My master’s thesis at Polytechnique Montréal mapped remote EV maintenance needs to communication requirements and evaluated 5G uplink prioritization in simulation.
 category: Master’s thesis
-year: 2024–2026
 role: M.A.Sc. researcher, Polytechnique Montréal
 environment: Controlled single-cell 5G NR uplink simulation
 tools: ns-3, 5G-LENA, C++, and Python

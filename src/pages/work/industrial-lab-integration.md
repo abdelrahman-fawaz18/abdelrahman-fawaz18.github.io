@@ -4,7 +4,6 @@ slug: industrial-lab-integration
 title: ICPS lab integration & EV testbed telemetry
 summary: Validating device interfaces in the ICPS Lab and connecting Serafin’s EV motor testbed to the lab for telemetry and analysis.
 category: Industrial integration
-year: 2024–2026
 role: Graduate Researcher at the ICPS Lab and Wireless Systems Specialist at Solutions Serafin
 environment: ICPS Lab, Polytechnique Montréal, and Solutions Serafin’s EV motor testbed
 tools: Siemens PLC, TIA Portal, MQTT, industrial networks, and sensors

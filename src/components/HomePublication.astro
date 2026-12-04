@@ -1,0 +1,25 @@
+---
+import Arrow from './Arrow.astro';
+import { publications } from '../data/publications';
+import { externalLink, local } from '../lib/urls';
+
+const { variant = 'midnight', headingId = 'publication-heading' } = Astro.props;
+const paper = publications[0];
+---
+<section class:list={['home-publication', 'publication-' + variant]} aria-labelledby={headingId}>
+  <div class="publication-main">
+    <p class="eyebrow">Selected publication</p>
+    <h2 id={headingId}>{paper.title}</h2>
+    <p class="publication-summary">A simulation-based study of QoS-aware 5G communication for remote electric vehicle maintenance.</p>
+    <div class="publication-actions">
+      <a class="home-action" href={paper.url} {...externalLink(paper.url)}>Read the journal article <Arrow diagonal /></a>
+      <a class="quiet-link" href={local('publications/')}>All publications <Arrow /></a>
+    </div>
+  </div>
+  <div class="publication-citation">
+    <div class="citation-mark" aria-hidden="true"><svg viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 6h8a2 2 0 0 1 2 2v17a3 3 0 0 0-3-3H5zM25 6h-8a2 2 0 0 0-2 2v17a3 3 0 0 1 3-3h7zM8 11h4m-4 4h4m6-4h4m-4 4h4"/></svg></div>
+    <p class="citation-venue">{paper.venue.split(' · ')[0]}</p>
+    <p>{paper.authors}</p>
+    <p>{paper.year} <span aria-hidden="true">·</span> DOI {paper.doi}</p>
+  </div>
+</section>

@@ -11,7 +11,7 @@ const frontmatter = {
   title: 'DriveTwin',
   summary: 'An electric vehicle digital twin connecting telemetry, route energy forecasting, and operator-approved charging, with a recorded browser demo.',
   category: 'Electric vehicle digital twin',
-  year: '2026',
+
   role: 'System design, vehicle integration, backend services, forecasting, and dashboard',
   environment: 'One simulated electric bus · SUMO · OpenStreetMap roads and elevation',
   tools: 'Python, FastAPI, React, TypeScript, PostgreSQL, SQLite, MQTT, SUMO, and Docker',
@@ -115,7 +115,7 @@ const tools = [
     source: `${source}/docs/media/charging-story/README.md`,
   }} />
   <p class="source-note">
-    <a href={`${source}/docs/verification/moving-bus-charging.md#connected-montréal-case`}>Read the connected Montréal verification</a>
+    <a href={`${source}/docs/verification/moving-bus-charging.md#connected-montréal-case`} target="_blank" rel="noopener noreferrer">Read the connected Montréal verification</a>
   </p>
 
   <h2>System architecture</h2>
@@ -185,9 +185,9 @@ const tools = [
     The public repository includes the implementation, engineering checks, setup
     guides, and verification records. Geographic launcher trips use a separately
     installed scenario bundle. Original code and documentation use the MIT license.
-    Maps retain <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributor credit and ODbL terms</a>,
+    Maps retain <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributor credit and ODbL terms</a>,
     with elevation and software notices documented in the{' '}
-    <a href={`${source}/docs/rights/README.md`}>source inventory</a> and{' '}
+    <a href={`${source}/docs/rights/README.md`} target="_blank" rel="noopener noreferrer">source inventory</a> and{' '}
     <a href={local('licenses/drivetwin.txt')}>media notice</a>.
   </p>
   <section slot="after-evidence" aria-labelledby="tools-heading">
@@ -195,7 +195,7 @@ const tools = [
     <dl class="tool-list">
       {tools.map(tool => <div><dt>{tool.area}</dt><dd>{tool.names}</dd></div>)}
     </dl>
-    <p class="source-note"><a href={`${source}/docs/engineering/toolkit.md`}>Full toolchain and dependencies <Arrow diagonal /></a></p>
+    <p class="source-note"><a href={`${source}/docs/engineering/toolkit.md`} target="_blank" rel="noopener noreferrer">Full toolchain and dependencies <Arrow diagonal /></a></p>
   </section>
 </CaseStudyLayout>
 

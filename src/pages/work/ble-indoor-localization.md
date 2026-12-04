@@ -4,7 +4,6 @@ slug: ble-indoor-localization
 title: BLE indoor localization
 summary: An ESP32 and Bluetooth Low Energy system for real-time indoor localization of medical equipment.
 category: Embedded systems
-year: '2021'
 role: Localization-system development
 environment: Indoor medical-equipment tracking prototype
 tools: ESP32, Bluetooth Low Energy, and trilateration

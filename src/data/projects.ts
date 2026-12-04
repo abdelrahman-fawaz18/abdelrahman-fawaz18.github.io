@@ -12,9 +12,9 @@ export const projects = [
     featured: false, repository: 'https://github.com/abdelrahman-fawaz18/5g-sa-core-protocol-lab',
   },
   {
-    slug: 'cloud-native-5g', number: '02', title: 'Cloud-native 5G platform', shortTitle: 'Cloud-native 5G platform',
+    slug: 'cloud-native-5g', number: '02', title: 'Cloud-native 5G core platform', shortTitle: 'Cloud-native 5G core platform',
     discipline: 'communications', category: 'Cloud platforms', tools: 'Kubernetes · Helm · Observability',
-    description: 'Deploying a multi-UE 5G platform with isolated data networks, service monitoring, and recovery tests.',
+    description: 'Deploying a multi-UE 5G core platform with isolated data networks, service monitoring, and recovery tests.',
     cover: 'cloud',
     coverImage: {
       src: 'images/covers/cloud-platform-overview-tools.webp',
@@ -24,9 +24,9 @@ export const projects = [
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
   },
   {
-    slug: 'ev-connectivity-qos', number: '03', title: '5G QoS for remote EV maintenance', shortTitle: '5G QoS for EV maintenance',
+    slug: 'ev-connectivity-qos', number: '03', title: '5G QoS-aware network slicing for connected vehicles', shortTitle: '5G network slicing for connected vehicles',
     discipline: 'communications', category: 'Master’s thesis', tools: 'ns-3 · 5G-LENA · C++ · Python',
-    description: 'Testing how 5G scheduling protects urgent electric vehicle maintenance messages when the uplink is congested.',
+    description: 'Testing how 5G QoS-aware network slicing protects urgent vehicle maintenance messages during congestion.',
     cover: 'ev',
     coverImage: {
       src: 'images/covers/ev-qos-framework-tools.webp',
@@ -36,9 +36,9 @@ export const projects = [
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos',
   },
   {
-    slug: 'wearable-health-monitoring', number: '04', title: 'Wearable sensing & health monitoring', shortTitle: 'Wearable sensing',
-    discipline: 'embedded', category: 'Team project · 2021–2023', tools: 'Raspberry Pi · Sensors · Python · Node-RED',
-    description: 'Bringing sensor acquisition, remote monitoring, and fall and sleep classification into a wearable research system.',
+    slug: 'wearable-health-monitoring', number: '04', title: 'Smart wearable health monitoring device', shortTitle: 'Smart wearable health monitoring',
+    discipline: 'embedded', category: 'Wearable sensing', tools: 'Raspberry Pi · Sensors · Python · Node-RED',
+    description: 'Bringing sensor acquisition, remote monitoring, fall detection, and sleep classification into a wearable research system.',
     cover: 'wearable',
     coverImage: {
       src: 'images/covers/wearable-health-cover-tools.webp',
@@ -50,7 +50,7 @@ export const projects = [
   {
     slug: 'drivetwin', number: '12', title: 'DriveTwin', shortTitle: 'DriveTwin',
     discipline: 'industrial', category: 'EV digital twin', tools: 'Python · React · SUMO · MQTT',
-    description: 'Connecting vehicle telemetry, route energy forecasts, and operator-approved charging in a simulated electric bus.',
+    description: 'Connecting live vehicle telemetry, battery state-of-charge forecasts, and automated charging decisions in a digital twin platform.',
     cover: 'drivetwin',
     coverImage: {
       src: 'images/covers/drivetwin-technology.webp',
@@ -73,7 +73,7 @@ export const projects = [
   },
   {
     slug: 'cv2x-montreal', number: '06', title: 'C-V2X across Montreal road layouts', shortTitle: 'C-V2X in Montreal',
-    discipline: 'communications', category: 'Communication systems · 2026', tools: 'OMNeT++ · Veins · SUMO · Python',
+    discipline: 'communications', category: 'Communication systems', tools: 'OMNeT++ · Veins · SUMO · Python',
     description: 'Studying how road layout, vehicle count, and fading affect direct vehicle-to-vehicle message reception.',
     cover: 'cv2x',
     coverImage: {
@@ -86,7 +86,7 @@ export const projects = [
   },
   {
     slug: 'ble-indoor-localization', number: '07', title: 'BLE indoor localization', shortTitle: 'BLE indoor localization',
-    discipline: 'embedded', category: 'Embedded systems · 2021', tools: 'ESP32 · BLE · Trilateration',
+    discipline: 'embedded', category: 'Embedded systems', tools: 'ESP32 · BLE · Trilateration',
     description: 'A real-time indoor localization system for tracking medical equipment using ESP32 and Bluetooth Low Energy.',
     cover: 'ble',
     coverImage: {
@@ -98,7 +98,7 @@ export const projects = [
   },
   {
     slug: 'microstrip-patch-antenna', number: '08', title: 'Antenna design, fabrication & testing', shortTitle: 'Microstrip patch antenna',
-    discipline: 'embedded', category: 'Electronics · 2020', tools: 'CST Studio · Fabrication · Network analyzer',
+    discipline: 'embedded', category: 'Electronics', tools: 'CST Studio · Fabrication · Network analyzer',
     description: 'Taking a microstrip patch antenna from simulation to fabrication, then comparing the measured RF response.',
     cover: 'antenna',
     coverImage: {
@@ -110,7 +110,7 @@ export const projects = [
   },
   {
     slug: 'industrial-lab-integration', number: '09', title: 'ICPS lab integration & EV testbed telemetry', shortTitle: 'ICPS lab integration',
-    discipline: 'industrial', category: 'Industrial integration · 2024–2026', tools: 'Siemens PLC · TIA Portal · MQTT · Sensors',
+    discipline: 'industrial', category: 'Industrial integration', tools: 'Siemens PLC · TIA Portal · MQTT · Sensors',
     description: 'Validating industrial device interfaces at the ICPS Lab and connecting Serafin’s EV motor testbed to the lab over MQTT.',
     cover: 'icps',
     coverImage: {
@@ -122,7 +122,7 @@ export const projects = [
   },
   {
     slug: 'production-line-simulation', number: '10', title: 'Electronics production-line simulation', shortTitle: 'Production-line simulation',
-    discipline: 'industrial', category: 'Team course project · 2024', tools: 'AnyLogic · OptQuest · Excel',
+    discipline: 'industrial', category: 'Systems simulation', tools: 'AnyLogic · OptQuest · Excel',
     description: 'Modeling an eight-station production line and exploring how buffers, pallets, and batch sizes change its performance.',
     cover: 'production-line',
     coverImage: {
@@ -134,7 +134,7 @@ export const projects = [
   },
   {
     slug: 'equipment-failure-prediction', number: '11', title: 'Equipment failure prediction', shortTitle: 'Equipment failure prediction',
-    discipline: 'industrial', category: 'Applied study · 2024', tools: 'Machine learning · Feature engineering · SMOTE',
+    discipline: 'industrial', category: 'Applied study', tools: 'Machine learning · Feature engineering · SMOTE',
     description: 'Comparing classification approaches for five industrial equipment-failure modes.',
     cover: 'equipment-failure',
     coverImage: {

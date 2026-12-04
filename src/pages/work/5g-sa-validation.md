@@ -4,7 +4,6 @@ slug: 5g-sa-validation
 title: 5G core, from setup to fault diagnosis
 summary: Following a 5G Standalone service from registration to user traffic, then using controlled faults to find the exact boundary that breaks.
 category: Protocol validation
-year: '2026'
 role: Lab integration, validation tooling, and protocol analysis
 environment: Single-host Open5GS / UERANSIM lab
 tools: Linux, Python, Bash, Wireshark, and tshark

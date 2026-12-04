@@ -2,9 +2,8 @@
 layout: ../../layouts/CaseStudyLayout.astro
 slug: production-line-simulation
 title: Electronics production-line simulation
-summary: A team simulation project exploring how buffers, pallets, and batch sizes affect an electronics production line.
-category: Systems simulation · Team course project
-year: '2024'
+summary: A discrete-event simulation exploring how buffers, pallets, and batch sizes affect an electronics production line.
+category: Systems simulation
 role: Co-development and verification of the production model
 environment: Eight-station electronics production-line model
 tools: AnyLogic, OptQuest, Excel, and discrete-event simulation
@@ -12,7 +11,7 @@ tools: AnyLogic, OptQuest, Excel, and discrete-event simulation
 
 ## Understanding an electronics production line
 
-In a two-person course project, we co-developed and verified an AnyLogic model of an eight-station electronics production line. Three part streams converged in the process, linking overall throughput to the interaction between stations, buffers, and available pallets.
+I helped develop and verify an AnyLogic model of an eight-station electronics production line. Three part streams converged in the process, linking overall throughput to the interaction between stations, buffers, and available pallets.
 
 ## What we modeled
 

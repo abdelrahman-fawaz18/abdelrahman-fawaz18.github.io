@@ -1,5 +1,5 @@
 ---
-import { local } from '../lib/urls';
+import { local, externalLink } from '../lib/urls';
 import media from '../data/media.json';
 
 interface Props {
@@ -21,5 +21,5 @@ const { width, height } = media[figure.file];
   <a data-image-viewer href={url} aria-label={`Open full-size figure: ${figure.alt}`}>
     <img src={url} alt={figure.alt} width={width} height={height} loading={lead ? 'eager' : 'lazy'} decoding="async" />
   </a>
-  <figcaption>{figure.caption}{figure.source && <> <a href={figure.source}>View source</a>.</>}</figcaption>
+  <figcaption>{figure.caption}{figure.source && <> <a href={figure.source} {...externalLink(figure.source)}>View source</a>.</>}</figcaption>
 </figure>

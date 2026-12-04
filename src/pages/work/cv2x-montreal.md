@@ -4,7 +4,6 @@ slug: cv2x-montreal
 title: C-V2X across Montreal road layouts
 summary: A descriptive simulation study of how road layout, vehicle count, and fading affect direct vehicle-to-vehicle message reception.
 category: Communication systems · Simulation study
-year: '2026'
 role: Experiment design, simulation configuration, and Python analysis
 environment: Two Montreal road layouts · fixed sidelink configuration
 tools: OMNeT++, Veins, SUMO, OpenCV2X, OpenStreetMap, and Python

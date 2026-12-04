@@ -1,0 +1,32 @@
+---
+import Arrow from './Arrow.astro';
+import { roles } from '../data/projects';
+import { local } from '../lib/urls';
+
+const { variant = 'cards', headingId = 'experience-heading' } = Astro.props;
+const roleLocations = ['Solutions Serafin', 'ICPS Lab', 'Egyptian Space Agency'];
+---
+<section class:list={['home-experience', 'experience-' + variant]} aria-labelledby={headingId}>
+  <div class="home-section-head">
+    <h2 id={headingId}>Selected experience</h2>
+    <a class="quiet-link" href={local('resume/#professional')}>View experience <Arrow /></a>
+  </div>
+  <div class="experience-items">
+    {roles.map((role, index) => variant === 'accordion' ? (
+      <details class="experience-item" open={index === 0}>
+        <summary><span><strong>{role.organization}</strong><small>{role.title}</small></span><span class="experience-dates">{role.dates}</span></summary>
+        <p>{role.summary}</p>
+      </details>
+    ) : (
+      <article class="experience-item">
+        {variant === 'marks' && (index === 1 ?
+          <div class="experience-mark experience-logo"><img src={local('images/covers/icps-lab-logo.webp')} width="1440" height="630" alt="ICPS Lab logo" loading="lazy" /></div> :
+          <div class="experience-mark" aria-hidden="true">{roleLocations[index]}</div>
+        )}
+        <div class="experience-meta"><p>{role.organization}</p><span>{role.dates}</span></div>
+        <h3>{role.title}</h3>
+        <p class="experience-summary">{role.summary}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import Arrow from './Arrow.astro';
+import { local } from '../lib/urls';
+
+const { variant = 'campuses', headingId = 'context-heading' } = Astro.props;
+const campuses = [
+  {
+    name: 'E-JUST', place: 'Alexandria, Egypt', degree: 'Electronics and communications',
+    image: 'ejust.webp', width: 1440, height: 837, alt: 'The central E-JUST campus lawn and palm-lined walks in Alexandria, Egypt.',
+  },
+  {
+    name: 'Polytechnique Montréal', place: 'Montreal, Canada', degree: 'Industrial Engineering',
+    image: 'polytechnique.webp', width: 1440, height: 960, alt: 'The illuminated Lassonde pavilions at Polytechnique Montréal on a winter evening.',
+  },
+];
+---
+<section class:list={['home-context', 'context-' + variant]} aria-labelledby={headingId}>
+  <div class="context-copy">
+    <p class="eyebrow">A little context</p>
+    <h2 id={headingId}>From the circuit to the connected system.</h2>
+    <p>I studied electronics and communications at E-JUST, then earned a master’s in Industrial Engineering at Polytechnique Montréal, where I researched communication reliability for EV maintenance.</p>
+    <a class="quiet-link" href={local('about/')}>About my background <Arrow /></a>
+  </div>
+  <div class="campus-pair">
+    {campuses.map(campus => variant === 'path' ? (
+      <div class="degree-stop"><span>{campus.place}</span><h3>{campus.name}</h3><p>{campus.degree}</p></div>
+    ) : (
+      <figure class="campus">
+        <div class="campus-image">
+          <img src={local('images/campus/' + campus.image)} width={campus.width} height={campus.height} alt={campus.alt} loading="lazy" decoding="async" />
+        </div>
+        <figcaption><strong>{campus.name}</strong><span>{campus.place}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

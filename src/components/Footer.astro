@@ -1,7 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import SocialLinks from './SocialLinks.astro';
-import { local, email } from '../lib/urls';
+import { email } from '../lib/urls';
 ---
 <footer class="site-footer" id="contact">
   <div class="footer-main">
@@ -10,6 +10,6 @@ import { local, email } from '../lib/urls';
   </div>
   <div class="footer-bottom">
     <p>Abdelrahman Elsayed <span>· Montreal, Canada</span></p>
-    <div class="footer-links"><SocialLinks /><a class="footer-resume" href={local('resume/')}>Resume <Arrow /></a></div>
+    <div class="footer-links"><SocialLinks /></div>
   </div>
 </footer>

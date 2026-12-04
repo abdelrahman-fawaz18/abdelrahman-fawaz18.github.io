@@ -1,0 +1,28 @@
+---
+import Arrow from './Arrow.astro';
+import { local } from '../lib/urls';
+
+const { variant = 'studio', headingId = 'outside-teaser-heading' } = Astro.props;
+const collections = [
+  { label: 'Paintings', id: 'paintings', image: 'personal/triptych-640.webp', alt: 'Three colorful abstract paintings on a sunlit wall.', width: 640, height: 427 },
+  { label: 'Photographs', id: 'photographs', image: 'personal/photo-autumn-waterfall-640.webp', alt: 'Autumn trees and cliffs framing a waterfall.', width: 640, height: 360 },
+  { label: 'Music', id: 'music', image: 'recommendations/song-sugartown.webp', alt: 'Sugartown album artwork by the Fratellis.', width: 160, height: 160 },
+  { label: 'Films', id: 'films', image: 'recommendations/film-incendies.webp', alt: 'Incendies film poster.', width: 160, height: 240 },
+];
+---
+<section class:list={['home-outside', 'outside-' + variant]} aria-labelledby={headingId}>
+  <div class="outside-copy">
+    <p class="eyebrow">Outside work</p>
+    <h2 id={headingId}>A different side of me.</h2>
+    <p>Paintings, photographs, music, and films.</p>
+    <a class="home-action" href={local('outside/')}>Explore outside work <Arrow /></a>
+  </div>
+  <div class="outside-collection">
+    {(variant === 'photo' ? [collections[1]] : collections).map(item => (
+      <a href={local('outside/#' + item.id)} class:list={['outside-item', 'outside-item-' + item.id]}>
+        <img src={local('images/' + item.image)} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+        <span>{item.label} <Arrow /></span>
+      </a>
+    ))}
+  </div>
+</section>

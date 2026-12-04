@@ -30,3 +30,9 @@ The interface and text are original work prepared for Abdelrahman Elsayed. Upstr
 - **Astro and dependencies**: license notices remain with the installed packages and lockfile. Astro is MIT licensed. No React, CMS, analytics service, paid form provider, external font script, or icon library is required.
 
 Evidence figures link to their exact source revisions from each case-study page. Journal/conference publications are linked through their DOI records; article PDFs and private manuscripts are not redistributed.
+
+## Campus photographs
+
+The E-JUST campus courtyard photograph is sourced from [E-JUST](https://ejust.edu.eg/administration).
+The dusk photograph of the Lassonde pavilions is sourced from [Polytechnique Montréal Student Services via Accueil Plus](https://www.accueilplus.ca/liens-utiles/bienvenue-a-polytechnique-montreal/).
+Both photographs match the supplied references. The local WebP copies were resized and the page crops them for display. Image rights remain with their respective holders.

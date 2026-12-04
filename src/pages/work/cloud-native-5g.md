@@ -1,10 +1,9 @@
 ---
 layout: ../../layouts/CaseStudyLayout.astro
 slug: cloud-native-5g
-title: Cloud-native 5G platform
+title: Cloud-native 5G core platform
 summary: A reproducible local platform for multi-UE service, isolated data networks, observability, and recovery checks that follow the actual 5G service.
 category: Cloud platforms
-year: '2026'
 role: Platform integration, automation, probes, and observability
 environment: Single-node kind cluster · five synthetic UEs · two DNNs
 tools: Kubernetes, Helm, Open5GS, UERANSIM, Prometheus, Grafana, and Python

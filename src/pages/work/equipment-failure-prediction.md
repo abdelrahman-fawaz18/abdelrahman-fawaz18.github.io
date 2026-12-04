@@ -4,7 +4,6 @@ slug: equipment-failure-prediction
 title: Equipment failure prediction
 summary: Comparing classification approaches for five industrial equipment-failure modes.
 category: Applied machine learning
-year: '2024'
 role: Model comparison and data-preparation work
 environment: Industrial equipment-failure classification study
 tools: Neural networks, decision trees, logical analysis, feature engineering, and SMOTE
