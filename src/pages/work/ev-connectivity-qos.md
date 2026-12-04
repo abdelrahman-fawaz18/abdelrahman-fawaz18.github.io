@@ -12,11 +12,6 @@ report: https://doi.org/10.1108/JQME-06-2026-0131
 reportLabel: Read the published article
 finding: Under simulated congestion, dedicated QoS flows and QoS-aware scheduling helped maintenance alerts and fault reports arrive reliably and with lower delay.
 contribution: I mapped maintenance workflows to communication requirements, implemented a controlled 5G NR uplink experiment, and analyzed delivery, latency, and deadline performance.
-leadFigure:
-  file: ev-traffic-classes.svg
-  alt: Three simulated maintenance traffic classes mapped to different quality-of-service treatment and assessed under background load.
-  caption: The simulation tests how different network treatment affects routine diagnostics, maintenance alerts, and fault reports.
-  source: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos#system-design
 evidence:
   - label: Simulation methodology and traffic models
     url: https://github.com/abdelrahman-fawaz18/ev-maintenance-5g-qos/blob/main/docs/methodology.md

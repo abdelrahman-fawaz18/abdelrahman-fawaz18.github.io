@@ -21,18 +21,13 @@ const frontmatter = {
   findingLabel: 'What I built',
   finding: 'A digital twin that follows a simulated electric bus from live telemetry and energy forecasts to an approved charging stop, measured energy delivery, and resumed driving.',
   contribution: 'I designed and built the vehicle adapter, reliable telemetry pipeline, forecasting and command services, and React dashboard around a SUMO vehicle simulation.',
-  leadFigure: {
-    file: 'drivetwin-dashboard.png',
-    alt: 'Recorded DriveTwin dashboard with a Montréal route map, battery charge, speed, motor temperature, energy forecast, and charge history.',
-    caption: 'Dashboard overview from the recorded Montréal demo, paused after approval of a charging stop.',
-    source: `${source}/docs/media/dashboard/README.md`,
-  },
   evidence: [
     { label: 'README, features, and local setup', url: repository },
     { label: 'Architecture and component ownership', url: `${repository}/blob/main/docs/architecture.md` },
     { label: 'Engineering traces through delivery, forecasting, and charging', url: `${repository}/blob/main/docs/engineering/engineering-walkthrough.md` },
     { label: 'Simulation release verification', url: `${repository}/blob/main/docs/release/verification.md` },
     { label: 'Recorded demo verification', url: `${repository}/blob/main/docs/verification/browser-demo.md` },
+    { label: 'Dashboard capture source', url: `${source}/docs/media/dashboard/README.md` },
   ],
 };
 const chargingSteps = [

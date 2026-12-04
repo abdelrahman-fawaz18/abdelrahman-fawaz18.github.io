@@ -11,12 +11,11 @@ repository: https://github.com/abdelrahman-fawaz18/iot-smart-wearable-health-mon
 findingLabel: Prototype and results
 finding: The wrist-worn prototype combined motion and vital-sign sensing with remote monitoring. Three coauthored papers followed on the system, fall detection, and sleep tracking.
 contribution: I contributed to the collaborative sensing and analysis work, connecting embedded acquisition to the preparation of sensor data for classification.
-leadFigure:
-  file: wearable-prototype.webp
-  alt: The green wearable prototype enclosure and black strap on a wrist, with the Raspberry Pi ports visible along one side.
-  caption: The wrist-mounted research prototype.
-  source: https://github.com/abdelrahman-fawaz18/wearable-fall-detection/blob/29dbf97b7e3f6952a3c3550a5f293b04ead65794/docs/assets/device-on-wrist.jpg
 figures:
+  - file: wearable-prototype.webp
+    alt: The green wearable prototype enclosure and black strap on a wrist, with the Raspberry Pi ports visible along one side.
+    caption: The wrist-mounted research prototype.
+    source: https://github.com/abdelrahman-fawaz18/wearable-fall-detection/blob/29dbf97b7e3f6952a3c3550a5f293b04ead65794/docs/assets/device-on-wrist.jpg
   - file: wearable-pcb.webp
     alt: Routing diagrams for the two layers of the wearable prototype's interconnect board.
     caption: The prototype's interconnect board routed the shared I2C bus between the Raspberry Pi and the sensors.

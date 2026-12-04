@@ -6,6 +6,8 @@ import { local, externalLink } from '../lib/urls';
 import { projects } from '../data/projects';
 const front = Astro.props.frontmatter;
 const current = projects.findIndex(project => project.slug === front.slug);
+const cover = projects[current]?.coverImage;
+const coverUrl = cover && local(cover.src);
 const next = projects[(current + 1) % projects.length];
 ---
 <BaseLayout title={`${front.title} — Abdelrahman Elsayed`} description={front.summary} active="work">
@@ -14,17 +16,27 @@ const next = projects[(current + 1) % projects.length];
     <a class="back-link" href={local('work/')}><Arrow /> All projects</a>
     <p class="eyebrow">{front.category}</p>
     <h1>{front.title}</h1>
-    {front.leadFigure ? (
+    {!front.finding && <p class="lead">{front.summary}</p>}
+    {cover && (
+      <figure class="case-cover">
+        <a data-image-viewer href={coverUrl} aria-label={`Open full-size cover for ${front.title}`}>
+          <img src={coverUrl} alt={cover.alt} width={cover.width} height={cover.height} decoding="async" fetchpriority="high" />
+        </a>
+        {cover.credit && <figcaption><a href={cover.credit.url} {...externalLink(cover.credit.url)}>{cover.credit.label}</a></figcaption>}
+      </figure>
+    )}
+    {front.finding && (
       <div class="case-highlight">
         <div class="case-highlight-copy">
           <p class="eyebrow">{front.findingLabel || 'Key finding'}</p>
           <p class="case-finding">{front.finding}</p>
+        </div>
+        {front.contribution && <div class="case-highlight-copy">
           <p class="eyebrow">My contribution</p>
           <p>{front.contribution}</p>
-        </div>
-        <CaseFigure figure={front.leadFigure} lead />
+        </div>}
       </div>
-    ) : <p class="lead">{front.summary}</p>}
+    )}
     <dl class="case-meta"><div><dt>My role</dt><dd>{front.role}</dd></div><div><dt>Environment</dt><dd>{front.environment}</dd></div><div><dt>Tools</dt><dd>{front.tools}</dd></div></dl>
     <div class="case-links">{front.repository && <a class="text-link" href={front.repository} {...externalLink(front.repository)}>Explore the code <Arrow diagonal /></a>}{front.report && <a class="text-link" href={front.report} {...externalLink(front.report)}>{front.reportLabel || 'Read the report'} <Arrow diagonal /></a>}</div>
   </header>
