@@ -2,6 +2,6 @@
   <rect width="64" height="64" rx="15" fill="#121212"/>
   <g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M9 46 20 18l11 28M13.5 35h13" stroke="#faf6f0"/>
-    <path d="M38 18h17M41 32h14M44 46h11" stroke="#9e4550"/>
+    <path d="M38 18h17M41 32h14M44 46h11" stroke="#969874"/>
   </g>
 </svg>
