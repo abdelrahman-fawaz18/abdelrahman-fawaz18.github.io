@@ -5,11 +5,24 @@ import ProjectPreview from '../../components/ProjectPreview.astro';
 import { projects } from '../../data/projects';
 
 const coverSizes = '(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 400px';
+const communicationsOrder: Record<string, number> = {
+  '5g-standalone-deployment': 1,
+  'cloud-native-5g': 2,
+  'ev-connectivity-qos': 3,
+  '5g-sa-validation': 4,
+  'nr-scheduler-validation': 5,
+  'cv2x-montreal': 6,
+};
+const rank = (slug: string) => communicationsOrder[slug] ?? Number.MAX_SAFE_INTEGER;
 const groups = [
   { id: 'communications', title: 'Communications & validation', summary: '5G core and cloud platforms, cellular performance, and vehicle communications.' },
   { id: 'embedded', title: 'Embedded systems & RF', summary: 'Wearable sensors, Bluetooth localization, and antenna design and testing.' },
   { id: 'industrial', title: 'Industrial systems & modeling', summary: 'Vehicle digital twins, lab equipment integration, production-line simulation, and failure prediction.' },
-].map(group => ({ ...group, projects: projects.filter(project => project.discipline === group.id) }));
+].map(group => {
+  const cards = projects.filter(project => project.discipline === group.id);
+  if (group.id === 'communications') cards.sort((a, b) => rank(a.slug) - rank(b.slug));
+  return { ...group, projects: cards };
+});
 ---
 <BaseLayout title="Projects — Abdelrahman Elsayed" description="Projects across electronics, embedded sensing, communication networks, industrial systems, and simulation. Explore the details and available code." active="work">
   <header class="page-heading projects-heading"><p class="eyebrow">Projects · {projects.length.toString().padStart(2, '0')}</p><h1>What I build<span class="name-period">.</span></h1><p class="lead">Electronics, software, and the systems that connect them. A closer look at my projects, from the hardware to the analysis.</p></header>
