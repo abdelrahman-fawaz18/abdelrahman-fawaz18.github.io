@@ -24,12 +24,37 @@ const linkProps = { href: projectUrl, ...externalLink(projectUrl) };
   </a>
   {screenshot?.credit && <a class="project-cover-credit" href={screenshot.credit.url} {...externalLink(screenshot.credit.url)}>{screenshot.credit.label}</a>}
   <div class="project-caption">
-    <div><p class="project-meta">{project.category}<span aria-hidden="true"> · </span>{project.tools}</p><Heading><a {...linkProps}>{project.title}</a></Heading><p class="project-description">{project.description}</p></div>
+    <div>
+      {project.protocols ? (
+        <p class="project-meta grouped-meta"><span>{project.category} · {project.protocols}</span> <span>{project.tools}</span></p>
+      ) : (
+        <p class="project-meta">{project.category}<span aria-hidden="true"> · </span>{project.tools}</p>
+      )}
+      <Heading><a {...linkProps}>{project.title}</a></Heading>
+      <p class="project-description">{project.description}</p>
+    </div>
     <div class="project-actions"><a class="project-cta" {...linkProps} aria-label={`View project: ${project.title}`}>View project <Arrow /></a>{showRepository && project.repository && <a class="repo-link" href={project.repository} {...externalLink(project.repository)} aria-label={`GitHub repository: ${project.title}`}><SocialIcon name="github" /> GitHub <Arrow diagonal /></a>}</div>
   </div>
 </article>
 
 <style>
+  .grouped-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.02em;
+    overflow: hidden;
+    font-weight: 550;
+  }
+  .grouped-meta span { position: relative; }
+  /* Hide the separator when the tools wrap onto their own line. */
+  .grouped-meta span + span::before {
+    content: '·';
+    position: absolute;
+    right: 100%;
+    width: 1.02em;
+    text-align: center;
+  }
+  .grouped-meta ~ .project-description { max-width: 100%; text-wrap: balance; }
   .project-cover-credit {
     align-self: flex-end;
     margin-top: 5px;

@@ -1,8 +1,8 @@
 export const projects = [
   {
     slug: '5g-standalone-deployment', number: '13', title: 'End-to-end 5G Standalone deployment', shortTitle: '5G Standalone deployment',
-    discipline: 'communications', category: 'Network engineering', tools: 'Linux · Docker · C++ · Python',
-    description: 'A 5G testbed spanning simulated radio access, IP transport, and the core. Custom tools verify registration, session setup, and packet delivery.',
+    discipline: 'communications', category: 'Network integration', protocols: 'OSPF · GTP-U · PFCP', tools: 'OAI RFsim · FRRouting · Open5GS',
+    description: 'A 5G deployment spanning radio access, IP transport, and the core network. Custom tools verify registration, session setup, and packet delivery.',
     cover: '5g-standalone',
     coverImage: {
       src: 'images/covers/5g-standalone-deployment.webp',
