@@ -31,7 +31,12 @@ for (const url of urls) {
   if (/name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${url.pathname} is still noindex.`);
   if (!html.includes(`rel="canonical" href="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect canonical URL.`);
   if (!html.includes(`property="og:url" content="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect sharing URL.`);
-  if (!html.includes(`property="og:image" content="${origin}/social-preview.png"`)) throw new Error(`${url.pathname} has an incorrect sharing image URL.`);
+  const imagePath = url.pathname === standalone ? '/images/5g-standalone-deployment/social-preview.png' : '/social-preview.png';
+  if (!html.includes(`property="og:image" content="${origin}${imagePath}"`)) throw new Error(`${url.pathname} has an incorrect sharing image URL.`);
+  await fs.access(path.join(root, imagePath));
+  if (url.pathname === standalone && !html.includes(`name="twitter:image" content="${origin}${imagePath}"`)) {
+    throw new Error('Missing 5G deployment preview for the large image card.');
+  }
   if (/https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?/i.test(html)) throw new Error(`${url.pathname} includes a local preview URL.`);
 }
 console.log(`PASS: ${urls.length} indexable pages, live canonical URLs, sitemap, and robots.txt.`);
