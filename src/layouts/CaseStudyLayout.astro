@@ -3,12 +3,12 @@ import BaseLayout from './BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import CaseFigure from '../components/CaseFigure.astro';
 import { local, externalLink } from '../lib/urls';
-import { projects } from '../data/projects';
+import { caseStudies } from '../data/projects';
 const front = Astro.props.frontmatter;
-const current = projects.findIndex(project => project.slug === front.slug);
-const cover = projects[current]?.coverImage;
+const current = caseStudies.findIndex(project => project.slug === front.slug);
+const cover = caseStudies[current]?.coverImage;
 const coverUrl = cover && local(cover.src);
-const next = projects[(current + 1) % projects.length];
+const next = caseStudies[(current + 1) % caseStudies.length];
 ---
 <BaseLayout title={`${front.title} — Abdelrahman Elsayed`} description={front.summary} active="work">
   <div data-viewer-gallery>

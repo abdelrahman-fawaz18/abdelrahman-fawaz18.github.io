@@ -1,5 +1,17 @@
 export const projects = [
   {
+    slug: '5g-standalone-deployment', number: '13', title: 'End-to-end 5G Standalone deployment', shortTitle: '5G Standalone deployment',
+    discipline: 'communications', category: 'Network engineering', tools: 'Linux · Docker · C++ · Python',
+    description: 'A 5G testbed spanning simulated radio access, IP transport, and the core. Custom tools verify registration, session setup, and packet delivery.',
+    cover: '5g-standalone',
+    coverImage: {
+      src: 'images/covers/5g-standalone-deployment.webp',
+      alt: 'OpenAirInterface UE and gNB linked by RFsim. Two FRRouting routers carry N2 signaling to the AMF and N3 traffic to the UPF in the Open5GS core. The SMF controls the UPF over N4. N6 connects the UPF to a private UDP server.',
+      width: 1600, height: 1000,
+    },
+    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/5g-standalone-deployment', readmeOnly: true,
+  },
+  {
     slug: '5g-sa-validation', number: '01', title: '5G core, from setup to fault diagnosis', shortTitle: '5G SA protocol validation',
     discipline: 'communications', category: 'Protocol validation', tools: 'Open5GS · UERANSIM · Linux · Python',
     description: 'Following the service path from registration to user traffic—and finding where it breaks.',
@@ -146,7 +158,8 @@ export const projects = [
   },
 ];
 
-const highlightOrder = ['drivetwin', 'cloud-native-5g', 'ev-connectivity-qos', 'wearable-health-monitoring'];
+export const caseStudies = projects.filter(project => !project.readmeOnly);
+const highlightOrder = ['drivetwin', '5g-standalone-deployment', 'cloud-native-5g', 'ev-connectivity-qos', 'wearable-health-monitoring'];
 export const featuredProjects = projects.filter(project => project.featured).sort((a, b) => highlightOrder.indexOf(a.slug) - highlightOrder.indexOf(b.slug));
 const profileOrder = ['ev-connectivity-qos', 'cloud-native-5g', 'wearable-health-monitoring', 'nr-scheduler-validation', 'cv2x-montreal'];
 export const profileProjects = projects.filter(project => profileOrder.includes(project.slug)).sort((a, b) => profileOrder.indexOf(a.slug) - profileOrder.indexOf(b.slug));
