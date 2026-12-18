@@ -1,0 +1,142 @@
+---
+import { local } from '../../lib/urls';
+---
+<section id="reference" class="chapter" aria-labelledby="reference-name">
+  <h2 id="reference-name">Implementation reference</h2>
+  <p class="lead">The deployment combines OpenAirInterface, FRRouting and Open5GS with a Python controller, C++ traffic tools and packet analysis. Each source map connects a network operation to the files that implement it.</p>
+  <div class="maps">
+    <details id="map-deployment">
+      <summary><span>Deployment controller</span><small>Startup, workload and resource ownership</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="Deployment controller source map">
+          <div class="figtop">
+            <h4>Deployment controller source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand Deployment controller source map" title="Expand Deployment controller source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="938" srcset={local('images/5g-standalone-deployment/source-deployment-narrow.svg')} />
+            <img alt="The controller acquires a lease, starts the core and routed radio service, and starts probes after all eight captures are ready. Scope.discover() identifies owned containers, networks and volumes. Scope.release() handles cleanup after completion or error." width="1040" height="624" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-deployment.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/reference_pilot.py">reference_pilot.py<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/implementation/controller.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+    <details id="map-radio">
+      <summary><span>Radio access</span><small>Radio settings, NG Setup and registration</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="Radio access source map">
+          <div class="figtop">
+            <h4>Radio access source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand Radio access source map" title="Expand Radio access source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="772" srcset={local('images/5g-standalone-deployment/source-radio-narrow.svg')} />
+            <img alt="rfsim_config.py configures n78 and rfsim.py starts the radio peers. The gNB sets up N2 with the AMF. UE radio access, NAS registration and IPv4 session setup follow. rfsim_trace.py correlates UE log milestones with NGAP signaling." width="1040" height="622" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-radio.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/rfsim_config.py">rfsim_config.py<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/architecture/routed-service.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+    <details id="map-probe">
+      <summary><span>C++ probe</span><small>Encoding, socket timing and echo validation</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="C++ probe source map">
+          <div class="figtop">
+            <h4>C++ probe source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand C++ probe source map" title="Expand C++ probe source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="777" srcset={local('images/5g-standalone-deployment/source-probe-narrow.svg')} />
+            <img alt="The UE encodes the payload before the timer starts. socket.cpp samples the same UE clock just before sendto and just after recvmsg. echo.cpp returns the same 128 bytes. wire.cpp and exchange.cpp validate and classify the reply. Trial B RTT was 9.836 ms." width="1040" height="616" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-probe.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/src/probe/sender.cpp">sender.cpp<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/implementation/probe.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+    <details id="map-failover">
+      <summary><span>Transport failover</span><small>Link state, forwarding tables and packet correlation</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="Transport failover source map">
+          <div class="figtop">
+            <h4>Transport failover source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand Transport failover source map" title="Expand Transport failover source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="977" srcset={local('images/5g-standalone-deployment/source-failover-narrow.svg')} />
+            <img alt="In trial B the link guard changed p0. Both routers selected p1 within 134.050 ms. The analyzer combined the link clock, forwarding samples and packet records. Reply 303 started ten qualifying backup exchanges, with a recovery upper bound of 208.804 ms from link loss." width="1040" height="636" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-failover.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_control.py">transport_control.py<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/transport-failover.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+    <details id="map-n3">
+      <summary><span>N3 interruption</span><small>Rule timing and session continuity</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="N3 interruption source map">
+          <div class="figtop">
+            <h4>N3 interruption source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand N3 interruption source map" title="Expand N3 interruption source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="898" srcset={local('images/5g-standalone-deployment/source-n3-narrow.svg')} />
+            <img alt="n3_control.py authorizes the interruption and n3_guard.py blocks GTP-U at the base station from 30 to 35 seconds. The original signaling association, PDU session, tunnel identifiers and primary route persist. Both trials count reply 352 as the first recovery reply after rule removal." width="1040" height="636" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-n3.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/n3_control.py">n3_control.py<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/n3-interruption.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+    <details id="map-uplink">
+      <summary><span>Uplink load</span><small>Traffic generation, delivery and latency</small></summary>
+      <div class="fold">
+        <figure class="plate mapplate" aria-label="Uplink load source map">
+          <div class="figtop">
+            <h4>Uplink load source map</h4>
+            <button type="button" class="enlarge" aria-label="Expand Uplink load source map" title="Expand Uplink load source map"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+          </div>
+          <picture>
+            <source media="(max-width:660px)" width="520" height="895" srcset={local('images/5g-standalone-deployment/source-uplink-narrow.svg')} />
+            <img alt="One-way UDP load and round-trip echo probes traverse the same session on the primary path. The four 1 Mbit/s runs each delivered 7,500 of 7,500 background datagrams and 600 of 600 probes on time in the central minute. load_review.py compares delivery with probe RTT." width="1040" height="656" loading="lazy" decoding="async" src={local('images/5g-standalone-deployment/source-uplink.svg')} />
+          </picture>
+        </figure>
+        <div class="refs">
+          <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/load_profile.py">load_profile.py<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/uplink-results.md#source-map">Source walkthrough<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="pair">
+    <div>
+      <h3>Design choices</h3>
+      <p>One host keeps radio access, routing and core state observable within a single deployment. The two transit paths protect against the loss of a link. Both still share the same routers and host.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/decisions.md">Engineering decisions<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/sources.md">Components and credits<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div>
+      <h3>Build and operation</h3>
+      <p>The C++17 tools build with CMake and Ninja. Python tests check the analyzers against controlled inputs. The operating guide covers subscriber provisioning, service startup, capture collection and cleanup on Linux.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/operations/build-and-test.md">Build and test<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/operations/routed-service.md">Routed deployment<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="closing">
+    <a href={local('work/#communications')}>← All projects</a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment">Project repository<span aria-hidden="true">↗</span></a><a href="#main">Back to top ↑</a>
+  </div>
+</section>

@@ -24,7 +24,7 @@ const groups = [
   return { ...group, projects: cards };
 });
 ---
-<BaseLayout title="Projects — Abdelrahman Elsayed" description="Projects across electronics, embedded sensing, communication networks, industrial systems, and simulation. Explore the details and available code." active="work">
+<BaseLayout title="Projects | Abdelrahman Elsayed" description="Projects across electronics, embedded sensing, communication networks, industrial systems, and simulation. Explore the details and available code." active="work">
   <header class="page-heading projects-heading"><p class="eyebrow">Projects · {projects.length.toString().padStart(2, '0')}</p><h1>What I build<span class="name-period">.</span></h1><p class="lead">Electronics, software, and the systems that connect them. A closer look at my projects, from the hardware to the analysis.</p></header>
   <nav class="project-jump-links" aria-label="Project categories">
     {groups.map(group => <a class="quiet-link" href={`#${group.id}`}>{group.title}<span class="group-count" aria-hidden="true">{group.projects.length}</span><Arrow /></a>)}

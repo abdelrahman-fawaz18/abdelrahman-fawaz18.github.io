@@ -1,0 +1,109 @@
+<section id="verification" class="chapter" aria-labelledby="verification-name">
+  <h2 id="verification-name">Service verification</h2>
+  <p class="lead">The uninterrupted runs established a baseline for normal service. The probe sent a request every 100 ms. In each run, all 900 requests crossed the primary route and received an exact reply within two seconds.</p>
+  <div class="article">
+    <h3>Session continuity during interruptions</h3>
+    <p>One test disabled the primary transport link. Another blocked the user plane tunnel at the base station. In both cases, the original session stayed active. The analyzer confirmed this by comparing N2 signaling identifiers, N4 forwarding state and both N3 tunnel IDs before and after each interruption.</p>
+  </div>
+  <figure class="plate replies" aria-label="Replies by request number">
+    <div class="figtop">
+      <h4>Replies by request number</h4>
+      <button type="button" class="enlarge" aria-label="Expand Replies by request number" title="Expand Replies by request number"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <div class="key">
+      <span class="k0">Primary</span><span class="k1">Backup</span><span class="km">No reply</span>
+    </div>
+    <div class="history">
+      <div class="hx">
+        <b>Uninterrupted control</b><span>All answered</span>
+      </div>
+      <div class="ticks" role="img" aria-label="Uninterrupted control from request 295 through 360. All answered">
+        <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i>
+      </div>
+    </div>
+    <div class="history">
+      <div class="hx">
+        <b>Primary link down · Trial B</b><span>301–302 unanswered</span>
+      </div>
+      <div class="ticks" role="img" aria-label="Primary link down · Trial B from request 295 through 360. 301–302 unanswered">
+        <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="lost"></i><i class="lost"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i><i class="rerouted"></i>
+      </div>
+    </div>
+    <div class="history">
+      <div class="hx">
+        <b>N3 interrupted · Trial B</b><span>302–350 unanswered</span>
+      </div>
+      <div class="ticks" role="img" aria-label="N3 interrupted · Trial B from request 295 through 360. 302–350 unanswered">
+        <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="lost"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i>
+      </div>
+    </div>
+    <div class="tick-axis">
+      <span>295</span><span>310</span><span>325</span><span>340</span><span>355</span><span>360</span>
+    </div>
+    <figcaption>Each mark represents one request. The rows show the same range of request numbers from separate runs.</figcaption>
+  </figure>
+  <div class="pair">
+    <div id="failover">
+      <h3>Loss of the primary link</h3>
+      <p>The site router disabled the primary link (p0) for 20 seconds. Both routers detected the loss of carrier and switched to the backup (p1). Two requests went unanswered during the switch. Traffic then continued over the backup until the primary route returned.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/transport-failover.md">Failover investigation<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_fib.py">Route samples<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div id="interruption">
+      <h3>Interruption at the gNB</h3>
+      <p>The base station blocked the N3 tunnel for five seconds. Requests left the device but stopped before the site router, so neither route could carry them. Replies resumed over the original primary link after the block was lifted.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/n3-interruption.md">N3 investigation<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/n3_trace.py">Session checks<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <details id="link-data">
+    <summary>Link loss, route selection and the first confirmed reply</summary>
+    <div class="fold">
+      <p>The recovery check required ten consecutive requests and replies to cross the backup link at both routers. The first reply in that sequence marks the return of service. The following nine confirm that delivery continued.</p>
+      <p>In trial B, both routers selected the backup within 134.050 ms of link loss. The first reply in the confirmed sequence, for <a href="#recorded-packet">request 303</a>, arrived within 208.804 ms of link loss. The request itself took 9.836 ms round trip.</p>
+      <div class="sheet" tabindex="0" role="region" aria-label="Transport interruption results in milliseconds">
+        <table>
+          <thead>
+            <tr><th scope="col">Time in ms</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">First backup reply ≤</th><td>205.366</td><td>208.804</td><td>204.817</td></tr>
+            <tr><th scope="row">Longest reply gap</th><td>300.646</td><td>303.771</td><td>300.578</td></tr>
+            <tr><th scope="row">First reply on restored p0 ≤</th><td>207.194</td><td>10,205.730</td><td>204.616</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The return clock starts when p0 comes back up. In trial B, the first OSPF Hellos omitted the peer. Database exchange began about one Hello interval later. The backup carried traffic throughout that wait.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_incident.py">Recovery scoring<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_series.py">Trial comparison<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </details>
+  <details id="n3-data">
+    <summary>Recovery after the N3 block was lifted</summary>
+    <div class="fold">
+      <div class="sheet" tabindex="0" role="region" aria-label="N3 interruption results">
+        <table>
+          <thead>
+            <tr><th scope="col">Observation</th><th scope="col">A</th><th scope="col">B</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Timely replies</th><td>849 / 900</td><td>851 / 900</td></tr>
+            <tr><th scope="row">Unanswered requests</th><td>301–351</td><td>302–350</td></tr>
+            <tr><th scope="row">Longest gap in ms</th><td>5,196.991</td><td>5,002.048</td></tr>
+            <tr><th scope="row">Reply after removal in ms ≤</th><td>104.305</td><td>105.270</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>To isolate requests sent while the block was fully active, the analysis excluded half a second at each end of the interval. The device sent 79 requests in the remaining windows. None appeared at either router, the UPF or the server.</p>
+      <p>In trial B, request 351 succeeded while the guard was removing the rule. It counted toward delivery. Request 352 was the first sent clearly after removal, so its reply set the recovery bound. Reply 361 confirmed the ten-exchange sequence.</p>
+      <p>For N3, recovery timing starts when the guard removes the block. For transport failover it starts when the link goes down.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/method.md">Timing method<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/n3_guard.py">N3 guard<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </details>
+</section>

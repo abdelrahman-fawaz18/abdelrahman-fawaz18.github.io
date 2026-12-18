@@ -27,11 +27,11 @@ figures:
 evidence:
   - label: Fall-detection code and experiment notes
     url: https://github.com/abdelrahman-fawaz18/wearable-fall-detection
-  - label: IoT-based wearable system — 2021 publication
+  - label: IoT-based wearable system · 2021 publication
     url: https://doi.org/10.1109/JAC-ECC54461.2021.9691431
-  - label: Fall detection — 2023 publication
+  - label: Fall detection · 2023 publication
     url: https://doi.org/10.11159/icbb23.111
-  - label: Sleep tracking — 2023 publication
+  - label: Sleep tracking · 2023 publication
     url: https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf
 ---
 

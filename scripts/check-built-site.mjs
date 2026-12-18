@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { checkExternalLinks } from './check-external-links.mjs';
 
 const root = process.env.PORTFOLIO_CHECK_DIR ? path.resolve(process.env.PORTFOLIO_CHECK_DIR) : path.resolve(import.meta.dirname, '../dist');
 const base = (process.env.PORTFOLIO_BASE_PATH || '/').replace(/\/$/, '');
@@ -8,7 +9,12 @@ const files = await walk(root);
 const pages = files.filter(file => file.endsWith('.html'));
 const errors = [];
 const titles = new Set();
+const hasEmDash = text => /\u2014|&(?:mdash|#0*8212|#x0*2014);/i.test(text);
+for (const file of files.filter(file => /\/demos\/drivetwin\/assets\/demo-[\w-]+\.js$/.test(file.split(path.sep).join('/')))) {
+  if (hasEmDash(await fs.readFile(file, 'utf8'))) errors.push(`${path.relative(root, file)}: remove em dashes from demo labels`);
+}
 let checkedLinks = 0;
+let externalCount = 0;
 async function resolveTarget(value, file) {
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(value)) return;
   const [rawPath, fragment] = value.split('#');
@@ -29,6 +35,10 @@ async function resolveTarget(value, file) {
 for (const file of pages) {
   const html = await fs.readFile(file, 'utf8');
   const relative = path.relative(root, file);
+  const external = checkExternalLinks(html, relative);
+  externalCount += external.count;
+  errors.push(...external.errors);
+  if (hasEmDash(html)) errors.push(`${relative}: remove em dashes from the page`);
   const runtimeShell = ['demos/drivetwin/index.html', 'demos/drivetwin/demo.html'].includes(relative.split(path.sep).join('/'));
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
   if (!title || (!runtimeShell && titles.has(title))) errors.push(`${relative}: missing or duplicate title`);
@@ -54,4 +64,5 @@ for (const file of pages) {
 const privateFiles = files.filter(file => /(?:\.docx|\.gs|\.pcap|\.pcapng|\.env|\.xlsx|\.yaml|\.yml)$/i.test(file));
 if (privateFiles.length) errors.push('Unexpected source/private-format files in static output');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log('PASS: ' + externalCount + ' external links open in a new tab with opener protection.');
 console.log(`PASS: ${pages.length} pages, ${checkedLinks} local links/assets/anchors, unique metadata, image attributes, and output exposure checks.`);

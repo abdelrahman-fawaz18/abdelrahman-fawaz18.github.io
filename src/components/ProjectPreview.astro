@@ -10,8 +10,7 @@ const {
 } = Astro.props;
 const Heading = headingLevel;
 const screenshot = project.coverImage;
-const projectUrl = project.readmeOnly ? `${project.repository}#readme` : local(`work/${project.slug}/`);
-const linkProps = { href: projectUrl, ...externalLink(projectUrl) };
+const linkProps = { href: local(`work/${project.slug}/`) };
 ---
 <article class="project-preview">
   <a class:list={['project-art', `art-${project.cover}`, { 'project-screenshot': screenshot }]} {...linkProps} aria-label={`Read about ${project.title}`} tabindex="-1">

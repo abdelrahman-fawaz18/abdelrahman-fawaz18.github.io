@@ -10,7 +10,7 @@ const cover = caseStudies[current]?.coverImage;
 const coverUrl = cover && local(cover.src);
 const next = caseStudies[(current + 1) % caseStudies.length];
 ---
-<BaseLayout title={`${front.title} — Abdelrahman Elsayed`} description={front.summary} active="work">
+<BaseLayout title={`${front.title} | Abdelrahman Elsayed`} description={front.summary} active="work">
   <div data-viewer-gallery>
   <header class="page-heading case-heading">
     <a class="back-link" href={local('work/')}><Arrow /> All projects</a>

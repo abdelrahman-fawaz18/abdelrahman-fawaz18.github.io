@@ -1,0 +1,303 @@
+<section id="performance" class="chapter" aria-labelledby="performance-name">
+  <h2 id="performance-name">Performance measurements</h2>
+  <p class="lead">The uplink tests measured round-trip time while the device sent background traffic over the same 5G session. An iperf3 stream supplied the load. Both the stream and the probe traffic followed the primary route.</p>
+  <div class="split ">
+    <div class="aside">
+      <h3>Latency under uplink traffic</h3>
+      <p>Each run lasted 90 seconds. The middle minute contained 600 probe requests. All received timely replies, and every background datagram sent in that minute reached the server.</p>
+      <p>The 95th-percentile round trip varied by 0.708 ms across four runs at 1 Mbit/s. That spread exceeded the 0.258 ms difference between 0.25 and 0.5 Mbit/s.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/uplink-results.md">Uplink measurements<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/load_review.py">Latency analysis<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div>
+      <figure class="plate loadplot" aria-label="Probe round trip">
+        <div class="figtop">
+          <h4>Probe round trip</h4>
+          <div class="picker" role="group" aria-label="Round-trip sample">
+            <button type="button" data-pick="minute" aria-pressed="true">Middle 60 s</button>
+            <button type="button" data-pick="full" aria-pressed="false">Full 90 s</button>
+          </div>
+          <button type="button" class="enlarge" aria-label="Expand Probe round trip" title="Expand Probe round trip"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+        <div data-show="minute" >
+          <div class="plot" role="table" aria-label="Probe round-trip time by run">
+            <div class="plothead" role="row">
+              <span role="columnheader">Run</span><span role="columnheader">Mbit/s</span>
+              <div class="plotaxis" role="columnheader" aria-label="Milliseconds">
+                <span>7.5</span><span>8.0</span><span>8.5</span><span>9.0</span>
+              </div>
+              <span role="columnheader">p95 ms</span>
+            </div>
+            <div class="plotrow quiet" role="row">
+              <span role="cell">1</span><span role="cell">0</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:58.26667%"></i>
+              </div>
+              <b role="cell">8.374</b>
+            </div>
+            <div class="plotrow " role="row">
+              <span role="cell">2</span><span role="cell">0.25</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:53.20000%"></i>
+              </div>
+              <b role="cell">8.298</b>
+            </div>
+            <div class="plotrow " role="row">
+              <span role="cell">3</span><span role="cell">0.5</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:36.00000%"></i>
+              </div>
+              <b role="cell">8.040</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">4</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:17.26667%"></i>
+              </div>
+              <b role="cell">7.759</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">5</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:10.80000%"></i>
+              </div>
+              <b role="cell">7.662</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">6</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:58.00000%"></i>
+              </div>
+              <b role="cell">8.370</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">7</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:13.40000%"></i>
+              </div>
+              <b role="cell">7.701</b>
+            </div>
+            <div class="plotrow quiet" role="row">
+              <span role="cell">8</span><span role="cell">0</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:87.26667%"></i>
+              </div>
+              <b role="cell">8.809</b>
+            </div>
+          </div>
+          <figcaption>Middle 60 seconds. Each dot marks the 570th value among 600 sorted round trips.</figcaption>
+        </div>
+        <div data-show="full" hidden>
+          <div class="plot" role="table" aria-label="Probe round-trip time by run">
+            <div class="plothead" role="row">
+              <span role="columnheader">Run</span><span role="columnheader">Mbit/s</span>
+              <div class="plotaxis" role="columnheader" aria-label="Milliseconds">
+                <span>7.5</span><span>8.0</span><span>8.5</span><span>9.0</span>
+              </div>
+              <span role="columnheader">p95 ms</span>
+            </div>
+            <div class="plotrow quiet" role="row">
+              <span role="cell">1</span><span role="cell">0</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:58.86667%"></i>
+              </div>
+              <b role="cell">8.383</b>
+            </div>
+            <div class="plotrow " role="row">
+              <span role="cell">2</span><span role="cell">0.25</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:56.26667%"></i>
+              </div>
+              <b role="cell">8.344</b>
+            </div>
+            <div class="plotrow " role="row">
+              <span role="cell">3</span><span role="cell">0.5</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:41.40000%"></i>
+              </div>
+              <b role="cell">8.121</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">4</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:30.26667%"></i>
+              </div>
+              <b role="cell">7.954</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">5</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:30.66667%"></i>
+              </div>
+              <b role="cell">7.960</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">6</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:58.06667%"></i>
+              </div>
+              <b role="cell">8.371</b>
+            </div>
+            <div class="plotrow rep" role="row">
+              <span role="cell">7</span><span role="cell">1</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:20.93333%"></i>
+              </div>
+              <b role="cell">7.814</b>
+            </div>
+            <div class="plotrow quiet" role="row">
+              <span role="cell">8</span><span role="cell">0</span>
+              <div class="plottrack" role="cell" aria-hidden="true">
+                <i style="left:79.80000%"></i>
+              </div>
+              <b role="cell">8.697</b>
+            </div>
+          </div>
+          <figcaption>Full 90 seconds. Each dot marks the 855th value among 900 sorted round trips.</figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+  <details id="load-data">
+    <summary>Offered traffic and delivered datagrams</summary>
+    <div class="fold">
+      <p>The background sender paced 1,000-byte UDP payloads. At 1 Mbit/s, the server received 7,500 distinct datagrams in the central minute. The offered rate excludes the probe and tunnel headers. Runs 1 and 8 used the probe alone.</p>
+      <div class="sheet" tabindex="0" role="region" aria-label="Distinct background datagrams during each central minute">
+        <table>
+          <thead>
+            <tr><th scope="col">Run</th><th scope="col">Mbit/s</th><th scope="col">Sent</th><th scope="col">Received</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>0</td><td>N/A</td><td>N/A</td></tr>
+            <tr><th scope="row">2</th><td>0.25</td><td>1,875</td><td>1,875</td></tr>
+            <tr><th scope="row">3</th><td>0.5</td><td>3,750</td><td>3,750</td></tr>
+            <tr><th scope="row">4</th><td>1</td><td>7,500</td><td>7,500</td></tr>
+            <tr><th scope="row">5</th><td>1</td><td>7,500</td><td>7,500</td></tr>
+            <tr><th scope="row">6</th><td>1</td><td>7,500</td><td>7,500</td></tr>
+            <tr><th scope="row">7</th><td>1</td><td>7,500</td><td>7,500</td></tr>
+            <tr><th scope="row">8</th><td>0</td><td>N/A</td><td>N/A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/load_profile.py">Load profile<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/load_trace.py">Packet accounting<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </details>
+  <div class="article">
+    <h3>Where fragmentation begins</h3>
+    <p>The primary path has a maximum transmission unit (MTU) of 1,500 bytes. The outer IPv4, UDP and GTP-U headers use 44 of those bytes. That leaves 1,456 bytes for the entire inner packet. Independent sends in both directions located the boundary one byte at a time.</p>
+  </div>
+  <figure class="plate mtu" aria-label="Inner IPv4 size in bytes">
+    <div class="figtop">
+      <h4>Inner IPv4 size in bytes</h4>
+      <div class="picker" role="group" aria-label="Inner IPv4 size in bytes">
+        <button type="button" data-pick="s0" aria-pressed="false">1,456</button>
+        <button type="button" data-pick="s1" aria-pressed="true">1,457</button>
+        <button type="button" data-pick="s2" aria-pressed="false">1,500</button>
+        <button type="button" data-pick="s3" aria-pressed="false">1,501</button>
+      </div>
+      <button type="button" class="enlarge" aria-label="Expand Inner IPv4 size in bytes" title="Expand Inner IPv4 size in bytes"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <div data-show="s0" hidden>
+      <div class="frag">
+        <div class="fragpart">
+          <div>
+            <b>1,500 B</b><span>Outer IPv4 packet</span>
+          </div>
+          <div class="length">
+            <i style="width:100%"></i>
+          </div>
+          <small>20 B header + 1,480 B</small>
+        </div>
+      </div>
+      <figcaption>1,428 bytes of application data fit in a single outer IPv4 packet. The inner IP and UDP headers use another 28 bytes.</figcaption>
+    </div>
+    <div data-show="s1" >
+      <div class="frag">
+        <div class="fragpart">
+          <div>
+            <b>1,500 B</b><span>First fragment</span>
+          </div>
+          <div class="length">
+            <i style="width:100%"></i>
+          </div>
+          <small>20 B header + 1,480 B</small>
+        </div>
+        <div class="fragpart">
+          <div>
+            <b>21 B</b><span>Second fragment</span>
+          </div>
+          <div class="length">
+            <i style="width:1.4%"></i>
+          </div>
+          <small>20 B header + 1 B</small>
+        </div>
+      </div>
+      <figcaption>One byte spills into a second fragment. That fragment needs its own 20-byte IPv4 header, so it occupies 21 bytes on the path.</figcaption>
+    </div>
+    <div data-show="s2" hidden>
+      <div class="frag">
+        <div class="fragpart">
+          <div>
+            <b>1,500 B</b><span>First fragment</span>
+          </div>
+          <div class="length">
+            <i style="width:100%"></i>
+          </div>
+          <small>20 B header + 1,480 B</small>
+        </div>
+        <div class="fragpart">
+          <div>
+            <b>64 B</b><span>Second fragment</span>
+          </div>
+          <div class="length">
+            <i style="width:4.266666666666667%"></i>
+          </div>
+          <small>20 B header + 44 B</small>
+        </div>
+      </div>
+      <figcaption>The second fragment contains 44 remaining bytes and a new 20-byte IPv4 header. The receiver recovers the complete inner datagram.</figcaption>
+    </div>
+    <div data-show="s3" hidden>
+      <div class="frag">
+        <div class="unsent">
+          EMSGSIZE · no transmission
+        </div>
+      </div>
+      <figcaption>The inner packet exceeds the device interface MTU. The kernel returns EMSGSIZE before any packet reaches N3.</figcaption>
+    </div>
+  </figure>
+  <details id="size-data">
+    <summary>Packet sizes and device MTU</summary>
+    <div class="fold">
+      <p>The SMF configuration specified 1,400 bytes. The session exchange carried no IPv4 MTU value, and the device tunnel reported 1,500. The sender set Don’t Fragment on the inner packet. The outer IPv4 header allowed fragmentation.</p>
+      <div class="sheet" tabindex="0" role="region" aria-label="Packet sizes in bytes">
+        <table>
+          <thead>
+            <tr><th scope="col">Inner IPv4</th><th scope="col">Outer IPv4</th><th scope="col">Uplink</th><th scope="col">Downlink</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">156</th><td>200</td><td>6/6</td><td>6/6</td></tr>
+            <tr><th scope="row">1,399</th><td>1,443</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,400</th><td>1,444</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,401</th><td>1,445</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,455</th><td>1,499</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,456</th><td>1,500</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,457</th><td>1,500 + 21</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,499</th><td>1,500 + 63</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,500</th><td>1,500 + 64</td><td>3/3</td><td>3/3</td></tr>
+            <tr><th scope="row">1,501</th><td>Local rejection</td><td>0/3</td><td>0/3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The 156-byte packets opened and closed each repetition. At 1,501 bytes, all attempts stopped at the sending host.</p>
+    </div>
+  </details>
+  <div class="refs">
+    <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/verification/packet-size.md">Packet size study<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/src/probe/mtu.cpp">Size generator<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_mtu.py">Fragment checks<span aria-hidden="true">↗</span></a>
+  </div>
+</section>

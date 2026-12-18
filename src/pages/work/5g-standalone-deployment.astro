@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { local } from '../../lib/urls';
+import NetworkOverview from '../../components/standalone/NetworkOverview.astro';
+import Architecture from '../../components/standalone/Architecture.astro';
+import Deployment from '../../components/standalone/Deployment.astro';
+import PacketJourney from '../../components/standalone/PacketJourney.astro';
+import Software from '../../components/standalone/Software.astro';
+import Verification from '../../components/standalone/Verification.astro';
+import Performance from '../../components/standalone/Performance.astro';
+import Reference from '../../components/standalone/Reference.astro';
+import '../../styles/standalone-deployment.css';
+import '../../styles/deployment-motion.css';
+---
+<BaseLayout
+  title="End-to-end 5G Standalone deployment | Abdelrahman Elsayed"
+  description="A 5G Standalone deployment on Linux with simulated radio access, routed IP transport, Open5GS and packet verification."
+  active="work"
+>
+  <header class="open-intro">
+    <div>
+      <a href={local('work/#communications')} class="back-link"><svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 12h15m-6-6 6 6-6 6"/></svg> All projects</a>
+      <h1>End-to-end 5G<br />Standalone deployment</h1>
+      <p class="intro-copy">A software device registers with the 5G core, establishes a data session, and exchanges packets with a private server. The network runs on one Linux host with a simulated radio link.</p>
+      <div class="intro-links">
+        <a class="home-action" href="#network">Explore paths <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment" target="_blank" rel="noopener noreferrer">View on GitHub <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 19 18 6M6 6h12v12"/></svg></a>
+      </div>
+    </div>
+    <div class="site-image">
+      <img alt="Illustration of a 5G cell site overlooking a city at dusk." width="1586" height="992" fetchpriority="high" src={local('images/5g-standalone-deployment/blue-hour.webp')} />
+    </div>
+  </header>
+  <nav class="jumpbar" aria-label="On this page">
+    <div>
+      <a href="#network" aria-current="location">Overview</a><a href="#architecture" >Architecture</a><a href="#activation" >Deployment</a><a href="#packet" >Packet journey</a><a href="#software" >Software</a><a href="#verification" >Verification</a><a href="#performance" >Performance</a><a href="#reference" >Reference</a>
+    </div>
+    <a class="up" href="#main" aria-label="Back to top" title="Back to top">↑</a>
+  </nav>
+
+  <NetworkOverview />
+  <Architecture />
+  <Deployment />
+  <PacketJourney />
+  <Software />
+  <Verification />
+  <Performance />
+  <Reference />
+  <dialog id="detail-view"><button class="exit" type="button" aria-label="Close expanded figure">×</button></dialog>
+</BaseLayout>
+
+<script>
+  import '../../scripts/standalone-overview.js';
+  import '../../scripts/deployment-motion.js';
+</script>

@@ -9,12 +9,12 @@ export const projects = [
       alt: 'OpenAirInterface UE and gNB linked by RFsim. Two FRRouting routers carry N2 signaling to the AMF and N3 traffic to the UPF in the Open5GS core. The SMF controls the UPF over N4. N6 connects the UPF to a private UDP server.',
       width: 1600, height: 1000,
     },
-    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/5g-standalone-deployment', readmeOnly: true,
+    featured: true, repository: 'https://github.com/abdelrahman-fawaz18/5g-standalone-deployment',
   },
   {
     slug: '5g-sa-validation', number: '01', title: '5G core, from setup to fault diagnosis', shortTitle: '5G SA protocol validation',
     discipline: 'communications', category: 'Protocol validation', tools: 'Open5GS · UERANSIM · Linux · Python',
-    description: 'Following the service path from registration to user traffic—and finding where it breaks.',
+    description: 'Tracing service from registration to user traffic and locating failures along the path.',
     cover: 'core',
     coverImage: {
       src: 'images/covers/5g-core-frosted-glass.webp',
@@ -158,14 +158,14 @@ export const projects = [
   },
 ];
 
-export const caseStudies = projects.filter(project => !project.readmeOnly);
+export const caseStudies = projects;
 const highlightOrder = ['drivetwin', '5g-standalone-deployment', 'cloud-native-5g', 'ev-connectivity-qos', 'wearable-health-monitoring'];
 export const featuredProjects = projects.filter(project => project.featured).sort((a, b) => highlightOrder.indexOf(a.slug) - highlightOrder.indexOf(b.slug));
 const profileOrder = ['ev-connectivity-qos', 'cloud-native-5g', 'wearable-health-monitoring', 'nr-scheduler-validation', 'cv2x-montreal'];
 export const profileProjects = projects.filter(project => profileOrder.includes(project.slug)).sort((a, b) => profileOrder.indexOf(a.slug) - profileOrder.indexOf(b.slug));
 
 export const roles = [
-  { organization: 'Solutions Serafin', title: 'Wireless Systems Specialist — EV Connectivity', dates: 'Jan 2024 – Oct 2026', summary: 'Connected an EV motor testbed to the lab over MQTT for maintenance telemetry and analysis.' },
+  { organization: 'Solutions Serafin', title: 'Wireless Systems Specialist, EV Connectivity', dates: 'Jan 2024 – Oct 2026', summary: 'Connected an EV motor testbed to the lab over MQTT for maintenance telemetry and analysis.' },
   { organization: 'ICPS Lab · Polytechnique Montréal', title: 'Graduate Researcher', dates: '2024 – Oct 2026', summary: 'Validated PLC interfaces and investigated connectivity faults across industrial lab equipment.' },
   { organization: 'Egyptian Space Agency', title: 'Electronics and Communications Engineering Intern', dates: 'Jun – Oct 2021', summary: 'Built a Raspberry Pi prototype to model onboard computing and telemetry for satellite swarms.' },
 ];

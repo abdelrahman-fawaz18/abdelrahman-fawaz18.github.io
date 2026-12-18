@@ -1,0 +1,232 @@
+<section id="architecture" class="chapter" aria-labelledby="architecture-name">
+  <h2 id="architecture-name">Network architecture</h2>
+  <p class="lead">A pair of IP routers connects the radio site to the 5G core over primary and backup links. On the core side, the user plane function (UPF) connects the subscriber’s data session to the private network hosting the echo server.</p>
+  <div class="split ">
+    <div class="aside">
+      <h3>Separating the networks</h3>
+      <p>On the Linux host, Docker gives each part of the deployment its own interfaces and routes through network namespaces. The traffic probe shares the device’s namespace so its requests enter the tunnel created by the modem.</p>
+      <p>OpenAirInterface (OAI) runs the software device (UE) and base station (gNB). RFsim carries digital radio samples between them over TCP. The gNB reaches the core through the site router.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/rfsim_config.py">Radio configuration<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/architecture/routed-service.md">Network layout<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div>
+      <div class="hostmap">
+        <div class="host-label">
+          Linux host <span>Process placement</span>
+        </div>
+        <div class="placement">
+          <div>
+            <b>UE namespace</b><span>OAI nrUE</span><span>C++ sender</span><code>oaitun_ue1</code>
+          </div>
+          <div class="connector">
+            <span>RFsim</span>↔
+          </div>
+          <div>
+            <b>gNB namespace</b><span>OAI gNB</span><span>Base station</span><code>N2 + N3</code>
+          </div>
+        </div>
+        <div class="host-row">
+          <strong>IP transport</strong><span>Site and core router namespaces, each running FRRouting</span>
+        </div>
+        <div class="host-row">
+          <strong>Open5GS</strong><span>Core functions on a private network, with the UPF attached to N6</span>
+        </div>
+        <div class="host-row">
+          <strong>Data network</strong><span>C++ echo server in its own namespace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <details id="addressing">
+    <summary>Radio settings and IP addressing</summary>
+    <div class="fold">
+      <div class="sheet" tabindex="0" role="region" aria-label="Configured networks">
+        <table>
+          <thead>
+            <tr><th scope="col">Network</th><th scope="col">Subnet</th><th scope="col">Endpoints</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Radio samples</th><td>10.63.0.0/24</td><td>UE .3 ↔ gNB .2 · TCP 4043</td></tr>
+            <tr><th scope="row">Site</th><td>10.64.0.0/24</td><td>gNB .2 ↔ site router .1</td></tr>
+            <tr><th scope="row">Transit p0</th><td>10.65.0.0/30</td><td>Site .1 ↔ core .2</td></tr>
+            <tr><th scope="row">Transit p1</th><td>10.65.0.4/30</td><td>Site .5 ↔ core .6</td></tr>
+            <tr><th scope="row">Core</th><td>172.28.0.0/24</td><td>Router .30 · AMF .12 · SMF .18 · UPF .19</td></tr>
+            <tr><th scope="row">UE address pool</th><td>10.60.0.0/24</td><td>UPF .1 · observed device address .2</td></tr>
+            <tr><th scope="row">Private data network</th><td>10.62.0.0/24</td><td>UPF .2 ↔ echo server .10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The simulated carrier uses band n78, time-division duplexing, 106 physical resource blocks and numerology 1. The UE and core use PLMN 999-70 and tracking area 1. The data network name <code>internet</code> selects the private IPv4 service.</p>
+      <div class="refs">
+        <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_plan.py">Address plan<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/rfsim.py">Radio launcher<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </details>
+  <div class="article">
+    <h3>Two routes between the same gateways</h3>
+    <p>The routers use OSPF to choose between two point-to-point links. FRRouting assigns a lower cost to the primary link, so both routers prefer it while keeping the backup available. The base station and core keep the same gateways on either path.</p>
+  </div>
+  <figure class="plate routing" aria-label="OSPF forwarding">
+    <div class="figtop">
+      <h4>OSPF forwarding</h4>
+      <div class="picker" role="group" aria-label="Transit link state">
+        <button type="button" data-pick="normal" aria-pressed="true">Both links up</button>
+        <button type="button" data-pick="backup" aria-pressed="false">Primary down</button>
+      </div>
+      <button type="button" class="enlarge" aria-label="Expand OSPF forwarding" title="Expand OSPF forwarding"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <div data-show="normal" >
+      <div class="route ">
+        <div class="edge">
+          <b>gNB</b><small>10.64.0.2</small>
+        </div>
+        <div class="hop">
+          <span>Site LAN</span>
+        </div>
+        <div class="router">
+          <strong>Site router</strong><small>10.64.0.1</small>
+        </div>
+        <div class="legs">
+          <div class="primary">
+            <span>p0 · Cost 10</span>
+            <div class="wire"></div>
+            <small>10.65.0.0/30</small>
+          </div>
+          <div class="backup">
+            <span>p1 · Cost 100</span>
+            <div class="wire"></div>
+            <small>10.65.0.4/30</small>
+          </div>
+        </div>
+        <div class="router">
+          <strong>Core router</strong><small>172.28.0.30</small>
+        </div>
+        <div class="hop">
+          <span>Core LAN</span>
+        </div>
+        <div class="edge">
+          <b><em>AMF</em> / <i>UPF</i></b><small>N2 / N3</small>
+        </div>
+      </div>
+      <figcaption>Both OSPF adjacencies are up. The lower cost selects p0. The site router forwards to <code>10.65.0.2</code> and the core router returns traffic via <code>10.65.0.1</code>.</figcaption>
+    </div>
+    <div data-show="backup" hidden>
+      <div class="route p1">
+        <div class="edge">
+          <b>gNB</b><small>10.64.0.2</small>
+        </div>
+        <div class="hop">
+          <span>Site LAN</span>
+        </div>
+        <div class="router">
+          <strong>Site router</strong><small>10.64.0.1</small>
+        </div>
+        <div class="legs">
+          <div class="primary">
+            <span>p0 · Cost 10</span>
+            <div class="wire"></div>
+            <small>10.65.0.0/30</small>
+          </div>
+          <div class="backup">
+            <span>p1 · Cost 100</span>
+            <div class="wire"></div>
+            <small>10.65.0.4/30</small>
+          </div>
+        </div>
+        <div class="router">
+          <strong>Core router</strong><small>172.28.0.30</small>
+        </div>
+        <div class="hop">
+          <span>Core LAN</span>
+        </div>
+        <div class="edge">
+          <b><em>AMF</em> / <i>UPF</i></b><small>N2 / N3</small>
+        </div>
+      </div>
+      <figcaption>With p0 unavailable, the site router forwards to <code>10.65.0.6</code> and the core router returns traffic via <code>10.65.0.5</code>. The gNB, AMF and UPF keep their original gateways.</figcaption>
+    </div>
+  </figure>
+  <div class="refs">
+    <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/architecture/transport.md">Routing design<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_ospf.py">OSPF configuration<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/transport_routing.py">Route checks<span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="article">
+    <h3>Inside the 5G core</h3>
+    <p>When the device connects, the AMF coordinates registration with the authentication and subscriber services. The SMF then sets up the data session and tells the UPF how to forward packets between the base station and the server.</p>
+  </div>
+  <figure class="plate core-figure" aria-label="Open5GS network functions">
+    <div class="figtop">
+      <h4>Open5GS network functions</h4>
+      <span class="core-hint">Select a function to see its role</span>
+      <button type="button" class="enlarge" aria-label="Expand Open5GS network functions" title="Expand Open5GS network functions"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="1.7" aria-hidden="true">
+      <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+    <div class="core-graph" role="group" aria-label="Explore a core network function">
+      <div class="nf-services">
+        <button class="nf nf-nrf" type="button" data-pick="nf-NRF" aria-pressed="false" aria-label="NRF, Network Repository Function"><b>NRF</b><span>Discovery</span></button>
+        <button class="nf nf-scp" type="button" data-pick="nf-SCP" aria-pressed="false" aria-label="SCP, Service Communication Proxy"><b>SCP</b><span>Service routing</span></button>
+        <button class="nf nf-ausf" type="button" data-pick="nf-AUSF" aria-pressed="false" aria-label="AUSF, Authentication Server Function"><b>AUSF</b><span>Authentication</span></button>
+        <button class="nf nf-udm" type="button" data-pick="nf-UDM" aria-pressed="false" aria-label="UDM, Unified Data Management"><b>UDM</b><span>Subscription</span></button>
+        <button class="nf nf-udr" type="button" data-pick="nf-UDR" aria-pressed="false" aria-label="UDR, Unified Data Repository"><b>UDR</b><span>Data storage</span></button>
+        <button class="nf nf-nssf" type="button" data-pick="nf-NSSF" aria-pressed="false" aria-label="NSSF, Network Slice Selection Function"><b>NSSF</b><span>Slice selection</span></button>
+        <button class="nf nf-pcf" type="button" data-pick="nf-PCF" aria-pressed="false" aria-label="PCF, Policy Control Function"><b>PCF</b><span>Policy</span></button>
+      </div>
+      <div class="nf-bus">
+        <span>Service-based interfaces</span>
+      </div>
+      <div class="nf-paths">
+        <div class="nf-edge n2-edge">
+          <span>gNB</span><i>N2</i>
+        </div>
+        <button class="nf nf-amf" type="button" data-pick="nf-AMF" aria-pressed="true" aria-label="AMF, Access and Mobility Management Function"><b>AMF</b><span>Access & mobility</span></button>
+        <button class="nf nf-smf" type="button" data-pick="nf-SMF" aria-pressed="false" aria-label="SMF, Session Management Function"><b>SMF</b><span>Session control</span></button>
+        <div class="nf-n4">
+          <span>N4 · PFCP</span>
+        </div>
+        <div class="nf-edge n3-edge">
+          <span>gNB</span><i>N3</i>
+        </div>
+        <button class="nf nf-upf" type="button" data-pick="nf-UPF" aria-pressed="false" aria-label="UPF, User Plane Function"><b>UPF</b><span>Packet forwarding</span></button>
+        <div class="nf-edge n6-edge">
+          <i>N6</i><span>Server</span>
+        </div>
+      </div>
+    </div>
+    <figcaption aria-live="polite">
+      <div data-show="nf-AMF" >
+        <strong>Access and Mobility Management Function (AMF)</strong> Terminates N2 signaling from the base station, handles device registration and relays session requests to the SMF.
+      </div>
+      <div data-show="nf-SMF" hidden>
+        <strong>Session Management Function (SMF)</strong> Establishes the IPv4 session and installs forwarding rules in the UPF over N4.
+      </div>
+      <div data-show="nf-UPF" hidden>
+        <strong>User Plane Function (UPF)</strong> Removes the N3 tunnel headers on the way to the server and adds the downlink tunnel headers for the return trip.
+      </div>
+      <div data-show="nf-NRF" hidden>
+        <strong>Network Repository Function (NRF)</strong> Maintains a registry of available network functions and the services they offer.
+      </div>
+      <div data-show="nf-SCP" hidden>
+        <strong>Service Communication Proxy (SCP)</strong> Relays service requests between control plane functions.
+      </div>
+      <div data-show="nf-AUSF" hidden>
+        <strong>Authentication Server Function (AUSF)</strong> Authenticates the subscriber during registration using information obtained through the UDM.
+      </div>
+      <div data-show="nf-UDM" hidden>
+        <strong>Unified Data Management (UDM)</strong> Supplies authentication and subscription information to the functions handling access and session setup.
+      </div>
+      <div data-show="nf-UDR" hidden>
+        <strong>Unified Data Repository (UDR)</strong> Stores subscriber records and makes them available to the UDM.
+      </div>
+      <div data-show="nf-NSSF" hidden>
+        <strong>Network Slice Selection Function (NSSF)</strong> Supports the AMF in selecting a network slice for the subscriber. The deployment uses a single service profile.
+      </div>
+      <div data-show="nf-PCF" hidden>
+        <strong>Policy Control Function (PCF)</strong> Provides policy decisions for access and session management.
+      </div>
+    </figcaption>
+  </figure>
+  <div class="refs">
+    <a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/tools/reference_config.py">Core configuration<span aria-hidden="true">↗</span></a><a class="reflink" target="_blank" rel="noopener noreferrer" href="https://github.com/abdelrahman-fawaz18/5g-standalone-deployment/blob/main/docs/architecture/routed-service.md">Service interfaces<span aria-hidden="true">↗</span></a>
+  </div>
+</section>
