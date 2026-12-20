@@ -76,11 +76,15 @@ const fits = [['Lognormal','−2,483,796','0.177','0.134'],['Gamma','−2,305,92
     <details class="ev-note"><summary>Timing distributions, payload rates and packet overhead</summary>
       <p>Fixed reporting windows preserve the same overlap in both configurations. Alert intervals average 100 ms with a coefficient of variation of 0.50. Fault intervals average 10 ms with a coefficient of variation of 0.25. The minimum intervals are 1 ms and 0.5 ms, respectively.</p>
       <p>At 100 packets per second, the fault stream generates 844.80 kbps of payload. The UDP and IPv4 headers add 28 bytes per packet, bringing the nominal IP rate to 867.20 kbps. The flow uses that rate as its guaranteed bit rate, with a maximum of 1,300.80 kbps to accommodate bursts.</p>
-      <div class="ev-actions"><a href={repo+'/blob/main/config/paper-traffic.yaml'} {...ext}>Traffic configuration <Arrow diagonal /></a><a href={repo+'/tree/main/src/apps'} {...ext}>C++ traffic generators <Arrow diagonal /></a><a href={repo+'/blob/main/docs/parameter-provenance.md'} {...ext}>Datasets and rate calculations <Arrow diagonal /></a></div>
+      <div class="ev-actions"><a href={repo+'/blob/main/config/paper-traffic.yaml'} {...ext}>Traffic configuration <Arrow diagonal /></a><a href={repo+'/blob/main/docs/parameter-provenance.md'} {...ext}>Datasets and rate calculations <Arrow diagonal /></a></div>
     </details>
+    <div class="ev-actions">
+      <a href={repo+'/blob/main/docs/traffic-path.md'} {...ext}>Fault report generation <Arrow diagonal /></a>
+      <a href={repo+'/tree/main/src/apps'} {...ext}>C++ traffic generators <Arrow diagonal /></a>
+    </div>
   </section>
   <Radio repo={repo}/>
-  <Scheduler />
+  <Scheduler repo={repo}/>
   <Results repo={repo}/>
   <section id="research" class="ev-block">
     <div class="ev-heading"><div><p class="ev-kicker">Research</p><h2>Journal publication</h2></div><p>The article presents the traffic models, radio configuration, and uplink results.</p></div>

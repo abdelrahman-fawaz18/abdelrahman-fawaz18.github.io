@@ -110,7 +110,10 @@ const comparison = [['FAULT','Fault reports'],['ALERT','Alerts'],['DIAG','Diagno
     <div>
       <p>At 40 Mbps, the maintenance center received every alert under the QoS-aware policy but missed nearly nine in ten scheduled diagnostic updates. A dashboard displaying the last battery temperature could therefore show an outdated value. Displaying the time since the last update would make that gap visible to the operator.</p>
       <p>The experiment increased the volume of background uploads while holding the maintenance demand constant. Simultaneous faults across multiple vehicles would introduce competition among the protected flows themselves. That case requires a multi-vehicle experiment.</p>
-      <a href={repo+'/blob/main/docs/results.md'} {...ext}>Results and uncertainty <Arrow diagonal /></a>
+      <div class="ev-actions">
+        <a href={repo+'/blob/main/docs/measurement-path.md'} {...ext}>Packet accounting and delivery changes <Arrow diagonal /></a>
+        <a href={repo+'/blob/main/docs/results.md'} {...ext}>Results and uncertainty <Arrow diagonal /></a>
+      </div>
     </div>
   </div>
 </section>

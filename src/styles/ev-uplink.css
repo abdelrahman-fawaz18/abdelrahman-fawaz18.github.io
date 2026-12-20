@@ -238,7 +238,7 @@
 .ev-notes h3:not(:first-child){margin-top:28px}
 .ev-conclusion{margin-top:44px;display:grid;grid-template-columns:1fr 2fr;gap:6%;padding-top:36px;border-top:1px solid var(--line)}
 .ev-conclusion p:first-child{margin:0}
-.ev-conclusion a{margin-top:17px}
+.ev-conclusion .ev-actions{margin-top:17px}
 @media(max-width:1050px){
  .ev-policies{gap:12px}.ev-model{padding:15px 10px}
  .ev-model small{font-size:11px}.ev-model b{font-size:13px}

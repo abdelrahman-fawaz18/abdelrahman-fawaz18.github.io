@@ -1,5 +1,7 @@
 ---
 import Arrow from '../Arrow.astro';
+const { repo } = Astro.props;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const src = 'https://gitlab.com/cttc-lena/nr/-/blob/v4.2/model/';
 const steps = [
   ['Buffer status report','Queued bytes by logical channel group','UE','gNB'],
@@ -53,7 +55,8 @@ const steps = [
     <p>The upload and all three maintenance streams originate at one UE. It has no competing vehicle to outrank. The reported gains therefore describe the combined configuration. A separate comparison with the flow mapping held fixed would isolate the effect of changing schedulers.</p>
   </div>
   <div class="ev-actions">
-    <a href={src+'nr-mac-scheduler-ue-info-qos.h#L220-236'} target="_blank" rel="noopener noreferrer">Uplink metric <Arrow diagonal /></a>
-    <a href={src+'nr-ue-mac.cc#L907-1050'} target="_blank" rel="noopener noreferrer">UE grant handling <Arrow diagonal /></a>
+    <a href={repo+'/blob/main/docs/policy-path.md'} {...ext}>Packet classification and scheduling <Arrow diagonal /></a>
+    <a href={src+'nr-mac-scheduler-ue-info-qos.h#L220-236'} {...ext}>Uplink metric <Arrow diagonal /></a>
+    <a href={src+'nr-ue-mac.cc#L907-1050'} {...ext}>UE grant handling <Arrow diagonal /></a>
   </div>
 </section>
