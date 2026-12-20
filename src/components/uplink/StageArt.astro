@@ -1,0 +1,53 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+
+// The SVGs share drawing primitives. Scope every paint server to its station.
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const stroke=(d,color='currentColor',w=2.3)=>`<path d="${d}" stroke="${color}" stroke-width="${w}" fill="none"/>`;
+const path=(d,fill)=>`<path d="${d}" fill="${fill}"/>`;
+const rect=(x,y,w,h,r,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+const dot=(x,y,r,fill)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+function stageArt(i) {
+ const id=k=>'ev-mini-'+i+'-'+k, paint=k=>'url(#'+id(k)+')';
+ const grad=(k,colors,x=0,y=1)=>`<linearGradient id="${id(k)}" x2="${x}" y2="${y}">${colors.map((c,n)=>`<stop offset="${n/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+ const defs=`<defs>${grad('pearl',['#fff','#e1e9f8','#b3c6e4'],.35)}${grad('edge',['#a8bde0','#718aaf','#506787'],.5)}${grad('glass',['#5887a9','#1a3953','#0c2339'],.6)}${grad('sea',['#67ffe0','#2ab2a6','#127684'],.35)}${grad('lid',['#fff','#e8f2ff'],.8)}${grad('chip',['#68daf9','#3168aa','#29306b'],.7)}${grad('gold',['#ffdb88','#ef9346'],.3)}</defs>`;
+ const w=paint('pearl'), side=paint('edge'), top=paint('lid'), screen=paint('glass'), green=paint('sea'),accent=paint('chip'),gold=paint('gold'),led='#68fddd',navy='#112a41';
+ // front at (x,y), width a, depth b. Slopes kept consistent for adjoining planes.
+ const box=(x,y,a,b,h,F=w,S=side,T=top)=>`<g transform="translate(${x} ${y})">${path(`M0 0l${a} ${a*.34}v${h}l-${a} -${a*.34}Z`,F)}${path(`M${a} ${a*.34}l${b} -${b*.48}v${h}l-${b} ${b*.48}Z`,S)}${path(`M0 0l${b} -${b*.48} ${a} ${a*.34} -${b} ${b*.48}Z`,T)}${stroke('M0 0l'+a+' '+(a*.34)+' '+b+' -'+b*.48,'#ffffff99',.9)}</g>`;
+ const face=(x,y,s)=>`<g transform="translate(${x} ${y}) skewY(18.78)">${s}</g>`;
+ const right=(x,y,s)=>`<g transform="translate(${x} ${y}) skewY(-25.64)">${s}</g>`;
+ const wheel=(x,y)=>right(x,y,dot(0,0,8.5,'#10243b')+dot(1,0,5.3,side)+dot(1,0,3,w)+dot(1,0,1,navy));
+ const lights=(n)=>repeat(n,j=>dot(j*5,0,1.4,j===n-1?'#ffc576':led));
+ const support=box(25,82,41,30,6,side,navy,w);
+ const wave=(x,y)=>`<g transform="translate(${x} ${y})">${[10,17,24].map(r=>stroke(`M${-r*.75} ${-r*.7}q${-r*.74} ${r*.7} 0 ${r*1.4}M${r*.75} ${-r*.7}q${r*.74} ${r*.7} 0 ${r*1.4}`,led,2.6)).join('')}</g>`;
+ const art=[
+   box(7,48,36,69,35)+right(43,60.24,rect(0,2,69,22,1,screen)+repeat(8,n=>rect(3+n*8.35,3,6.7,19,.5,paint('glass')))+rect(0,25,69,6,0,green)+rect(4,4,11,31,1,navy)+rect(5,5,4,26,.6,screen)+rect(10,5,4,26,.6,screen)+rect(30,4,11,31,1,navy)+rect(31,5,4,26,.6,screen)+rect(36,5,4,26,.6,screen)+stroke('M68 7v15','#fba259',1.7))+
+   face(7,48,rect(0,2,36,22,2,screen)+path('M3 4h18l-9 17H2Z','#ffffff22')+rect(8,4,19,3,1,navy)+rect(11,5,13,1,0,'#f0c274')+rect(1,25,34,6,1,green)+rect(3,27,5,2,1,'white')+rect(28,27,5,2,1,'white')+rect(14,29,8,3,0,navy))+
+   wheel(65,84)+wheel(99,68)+box(27,41,21,28,4)+box(64,26,18,13,3)+stroke('M6 59v-5h4m34 18v-7h5',navy,2.5),
+   box(9,62,61,43,7,green,'#126568','#288c86')+
+   repeat(7,n=>box(15+7*n,62+2.38*n,3,6,2,side,navy,gold))+
+   repeat(6,n=>box(73+6*n,78-2.88*n,4,3,2,side,navy,gold))+
+   repeat(5,n=>box(44+8*n,45+2.72*n,3,4,4,side,navy,w))+
+   box(21,57,42,30,7,screen,navy,'#556580')+box(26,51,35,25,8,screen,navy,'#263951')+
+   box(30,48,29,21,3,side,navy,accent)+path('M45 43l15 5-8 4-15-5Z',led)+
+   repeat(4,n=>box(25+6*n,54-2.88*n,3,3,3,screen,navy,gold))+
+   repeat(4,n=>box(67+6*n,66-2.88*n,5,2,3,side,navy,w)),
+   stroke('M43 48V12m57 48V31',side,5)+stroke('M42 46V12m57 42V32','#deecfc',1.4)+
+   box(11,57,64,33,21,side,navy,w)+box(10,51,65,34,15,w,side,top)+
+   face(11,52,rect(2,2,60,11,2,screen)+repeat(3,n=>rect(6+11*n,4,8,6,1,'#0a1729')+rect(7+11*n,8,6,1,0,'#86c1d7'))+`<g transform="translate(46 7)">${lights(3)}</g>`)+
+   right(75,73,repeat(7,n=>rect(4+n*4,4,1.7,13,1,navy)))+repeat(4,n=>stroke('M'+(33+n*4)+' '+(49+n*1.36)+'l19 6.46','#7391ab',1.6)),
+   box(29,25,48,14,65,w,side,top)+face(29,25,rect(4,4,40,46,4,screen)+repeat(4,n=>rect(11+n*7,33-6*n,4,8+n*6,1,green))+rect(14,57,19,2,1,'#476685')+dot(39,58,2,'#008e86'))+
+   right(77,41,rect(3,12,7,14,1,'#445b7b')+rect(4,13,5,4,.6,navy)+rect(4,19,5,4,.6,navy))+
+   stroke('M88 12q14 9 14 21m-13-11q5 4 5 10',led,3),
+   support+box(31,78,33,24,5)+stroke('M60 26 41 81m19-55L78 84M60 26v50',side,4)+stroke('M60 27 42 80m18-53 17 56M50 55 73 72 43 79 68 53 51 56M40 79l23 8 14-5','#e1effa',2.6)+
+   wave(60,27)+box(52,21,9,7,28,side,navy,w)+box(46,24,8,6,23)+box(62,28,8,7,21)+stroke('M60 19V7','#e1e9f8',3)+dot(60,6,2,'#ffa980'),
+   [2,1,0].map(n=>box(14,34+n*19,55,37,16)+face(14,34+n*19,rect(3,2,49,12,2,screen)+repeat(6,j=>rect(7+j*3,5,1.4,6,.4,'#577b92'))+`<g transform="translate(35 8)">${lights(3)}</g>`)+right(69,53+n*19,repeat(9,j=>rect(5+j*3,3,1.3,9,.6,'#486382')))).join('')+path('M44 30l12-6 19 6.5-12 6Z',green),
+   box(34,86,30,19,4)+box(49,67,11,8,21,side,navy,w)+box(16,21,78,9,53,side,navy,w)+face(16,21,rect(0,0,78,53,3,w)+rect(3,3,72,44,2,screen)+rect(7,8,12,34,1,'#41607e')+
+   repeat(4,n=>rect(9,11+n*7,8,2,.5,n===0?led:'#9fb5cd'))+
+   stroke('M23 22h7l4-7 6 14 6-18 7 11h15',led,2)+repeat(9,n=>rect(24+n*5,40-(n%4+1)*2,3,(n%4+1)*2,.4,'#739cd6'))+dot(65,35,5,gold)+dot(39,50,1,navy))
+ ];
+ return defs+`<ellipse cx="60" cy="95" rx="46" ry="6" fill="#02081e" opacity=".26"/>${art[i]}`;
+}
+---
+<svg class="ev-stage-art" viewBox="0 0 120 120" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={stageArt(index)} />

@@ -1,0 +1,59 @@
+---
+import Arrow from '../Arrow.astro';
+const src = 'https://gitlab.com/cttc-lena/nr/-/blob/v4.2/model/';
+const steps = [
+  ['Buffer status report','Queued bytes by logical channel group','UE','gNB'],
+  ['Uplink grant','Time allocation, modulation, and coding','gNB','UE'],
+  ['Transport block','Data from the scheduled vehicle','UE','gNB']
+];
+---
+<section class="ev-block" id="scheduler">
+  <div class="ev-heading">
+    <div><p class="ev-kicker">Medium access control</p><h2>QoS-aware uplink scheduling</h2></div>
+    <p>The vehicle reports its backlog to the base station. The base station assigns uplink symbols and signals the grant in downlink control information. The modem then assembles a transport block from its queues.</p>
+  </div>
+  <div class="ev-duo ev-scheduling">
+    <figure class="ev-exchange ev-glass">
+      <h3>Uplink grant cycle</h3>
+      <div class="ev-ends"><b>Vehicle (UE)</b><b>Base station</b></div>
+      {steps.map(([title,desc,from,to],i)=><div class:list={['ev-message',{reply:i===1}]}>
+        <b>{title}</b>
+        <span><small>{from}</small><i aria-hidden="true"></i><small>{to}</small></span>
+        <p>{desc}</p>
+      </div>)}
+      <figcaption>The next buffer report reflects the data still waiting at the vehicle.</figcaption>
+    </figure>
+    <div class="ev-metric">
+      <h3>Device ranking at the gNB</h3>
+      <p>For each vehicle with queued data, the scheduler estimates the payload it could send per symbol at its current modulation and coding rate. Proportional fair scheduling divides that estimate by the vehicle’s recent average throughput. A device that has received less service gains weight.</p>
+      <p>The QoS-aware scheduler multiplies that ratio by a priority factor. In the uplink model, the base station tracks one logical channel per group. The smallest priority level among those with data waiting sets the factor.</p>
+      <div class="ev-formula" aria-label="Uplink score at the default fairness exponent of one equals 100 minus the minimum active priority level, times potential throughput divided by average throughput.">
+        <b>Score</b><span>=</span><b>(100 − p<sub>min</sub>)</b><span>×</span>
+        <span><span>Potential throughput</span><span>Average throughput</span></span>
+      </div>
+      <p>A minimum priority level of 22 gives a factor of <strong>78</strong>. With only priority 90 active, the factor is <strong>10</strong>. A higher score moves a vehicle ahead of other candidates. The packet delay budget does not enter this uplink score.</p>
+    </div>
+  </div>
+  <div class="ev-allocation">
+    <div>
+      <h3>Grant allocation inside the modem</h3>
+      <p>The modem first accounts for status messages, retransmissions, and header overhead. Its medium access control (MAC) layer divides the remaining new-data budget by the number of logical channels with data waiting. Each channel can use up to that share.</p>
+      <p>In a shared queue, a fault report waits behind earlier uploads. A separate logical channel gives the report its own opportunity to transmit, even while the upload queue is full.</p>
+    </div>
+    <figure class="ev-budget ev-glass">
+      <h3>Example grant · 1,500 bytes available</h3>
+      <div class="ev-counts" role="group" aria-label="Active logical channels">
+        {[1,2,3].map(n=><button data-count={n} type="button" aria-pressed={n===3}>{n} active</button>)}
+      </div>
+      <div class="ev-shares">{['Default','Alert','Fault'].map((label,i)=><div class={['DIAG','ALERT','FAULT'][i]}><span>{label}</span><b>500 B</b></div>)}</div>
+      <figcaption aria-live="polite">1,500 B ÷ 3 active channels = 500 B per channel. A channel with less data can send fewer bytes.</figcaption>
+    </figure>
+  </div>
+  <div class="ev-reading ev-verdict"><h3>Single-vehicle results</h3>
+    <p>The upload and all three maintenance streams originate at one UE. It has no competing vehicle to outrank. The reported gains therefore describe the combined configuration. A separate comparison with the flow mapping held fixed would isolate the effect of changing schedulers.</p>
+  </div>
+  <div class="ev-actions">
+    <a href={src+'nr-mac-scheduler-ue-info-qos.h#L220-236'} target="_blank" rel="noopener noreferrer">Uplink metric <Arrow diagonal /></a>
+    <a href={src+'nr-ue-mac.cc#L907-1050'} target="_blank" rel="noopener noreferrer">UE grant handling <Arrow diagonal /></a>
+  </div>
+</section>

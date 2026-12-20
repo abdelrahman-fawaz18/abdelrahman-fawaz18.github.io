@@ -1,0 +1,28 @@
+---
+const services = [
+  ['DIAG','Routine diagnostics','The gateway sends battery charge, temperature, and motor speed every 100 ms. Long gaps between updates leave the operator with an outdated view of vehicle health.','1,136 B · Periodic','M2 12h4l3-8 5 16 3-8h5'],
+  ['ALERT','Maintenance alerts','An overheating warning flags a change in battery condition. During the alert window, the gateway sends updates at a mean interval of 100 ms.','350 B · Event driven','M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Z M10 20a2 2 0 0 0 4 0M12 2v1'],
+  ['FAULT','Fault reports','A fault code identifies the event. Current, voltage, and temperature samples sent every 10 ms on average help reconstruct the moments around it.','1,056 B · Event driven','M12 2 1 21h22ZM12 9v5m0 3v.2'],
+  ['','Service coordination','The maintenance center recommends an inspection and proposes a workshop appointment. A booking confirmation closes the exchange.','Appointment request','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4'],
+  ['','Remote intervention','An authorized reset or calibration goes to the target control unit. The vehicle returns the execution status so the operator can verify the outcome.','Control command','M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8ZM12 14h4v6h-4Z'],
+  ['','Over-the-air updates','The service sends a software package to the vehicle. An interrupted transfer can resume, and the vehicle reports whether verification and installation succeeded.','Software package','M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5']
+];
+---
+<section id="requirements" class="ev-block">
+  <div class="ev-heading"><div><p class="ev-kicker">Maintenance services</p><h2>EV maintenance traffic classification</h2></div>
+    <p>A battery temperature reading can update a trend, trigger a warning, or help reconstruct a fault. Each use places different demands on reporting frequency, message size, and delivery time.</p>
+  </div>
+  {['Uplink','Downlink'].map((group,i)=><div class:list={['ev-group',{returning:i===1}]}>
+    <div class="ev-direction"><h3><span aria-hidden="true">{i?'↓':'↑'}</span>{group}</h3>
+      <span>{i?'Maintenance center to vehicle':'Vehicle to maintenance center'}</span>
+      <small>{i?'Service actions':'Modeled in ns-3'}</small>
+    </div>
+    <div class="ev-services">
+      {services.slice(i*3,i*3+3).map(([code,label,copy,meta,path])=><div class={'ev-service '+code}>
+        <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg>
+          <span>{code||'DL'}</span></div>
+        <h4>{label}</h4><p>{copy}</p><small>{meta}</small>
+      </div>)}
+    </div>
+  </div>)}
+</section>

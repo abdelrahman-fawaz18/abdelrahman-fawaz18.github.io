@@ -1,0 +1,116 @@
+---
+import data from '../../data/ev-uplink.json';
+import Arrow from '../Arrow.astro';
+import {local} from '../../lib/urls';
+const { repo } = Astro.props;
+const ext = {target:'_blank',rel:'noopener noreferrer'};
+const tables = repo+'/blob/main/results/tables/';
+const classes = Object.keys(data.series) as (keyof typeof data.series)[];
+const pc=(x:number)=>x.toFixed(2).replace(/\.00$/,'')+'%';
+const last = data.loads.length - 1;
+const signed = (x:number) => Math.abs(x) < .005 ? '0.00' : (x>0?'+':'−')+Math.abs(x).toFixed(2);
+const comparison = [['FAULT','Fault reports'],['ALERT','Alerts'],['DIAG','Diagnostics']] as const;
+---
+<section id="results" class="ev-block">
+  <div class="ev-heading"><div><p class="ev-kicker">Simulation results</p><h2>Packet delivery and delay under congestion</h2></div>
+    <p>The experiment covers 26 background upload rates from 0 to 40 Mbps. At each load, both configurations receive matching traffic. The Python analysis compares packet delivery and mean delay at the maintenance server.</p>
+  </div>
+  <p class="ev-origin">These charts use the <a href={repo+'/blob/main/results/metadata.yaml'} {...ext}>repository dataset <Arrow diagonal /></a>. Values differ from the paper’s figures.</p>
+  <div class="ev-lab">
+    <div class="ev-enhanced">
+      <div class="ev-tools">
+        <div class="ev-seg" role="group" aria-label="Results for traffic class">{classes.map((c,i)=><button type="button" aria-pressed={c==='FAULT'?'true':'false'} data-class={c}><i class={'ev-shape '+c}></i>{['Diagnostics','Alerts','Faults'][i]}</button>)}</div>
+        <div class="ev-aux"><button type="button" id="ev-reset">Reset</button><button type="button" id="ev-share">Copy link</button></div>
+      </div>
+      <div class="ev-choose">
+        <div><label for="ev-load">Background load</label><div><button type="button" id="ev-prev" aria-label="Previous recorded load">−</button><output for="ev-load" id="ev-value">40 Mbps</output><button type="button" id="ev-next" aria-label="Next recorded load">+</button></div></div>
+        <div class="ev-scale">
+          <input id="ev-load" type="range" min="0" max="25" step="1" value="25" aria-valuetext="40 Mbps" />
+          <div><span>0 Mbps</span><span>26 recorded loads</span><span>40 Mbps</span></div>
+        </div>
+      </div>
+      <div class="ev-charts">
+        {['Packet delivery','Mean delay'].map((name,i)=><figure>
+          <div class="ev-chart-label"><h3>{name}</h3><span>{i===0?'Received / sent':'Delivered packets'}</span></div>
+          <div class="ev-key"><span>Baseline <b></b></span><span>QoS-aware <b></b></span></div>
+          <svg role="img" class="ev-chart" data-plot={i} aria-label={name}></svg>
+          <figcaption>Offered background load (Mbps)</figcaption>
+        </figure>)}
+      </div>
+      <div class="ev-zoom"><button type="button" id="ev-zoom" aria-pressed="false">Magnify delay · 0 to 15 ms</button><span id="ev-zoom-note">Shading shows 95% confidence intervals. Select a point to change the load.</span></div>
+      <div class="ev-examples"><span>Compare</span><button type="button" data-example="ALERT:0">Alert delay · 0 Mbps</button><button type="button" data-example="ALERT:23">Alert delay · 23 Mbps</button><button type="button" data-example="FAULT:40">Fault reports · 40 Mbps</button><button type="button" data-example="DIAG:28">Routine traffic · 28 Mbps</button></div>
+      <div class="ev-sr" id="ev-live" role="status" aria-atomic="true"></div>
+    </div>
+    <div class="ev-fallback">
+      <picture><source media="(max-width: 620px)" srcset={local('images/ev-uplink/fault-mobile.svg')} />
+      <img src={local('images/ev-uplink/fault.svg')} width="920" height="407" alt="Fault delivery and delivered delay across the shared uplink. At 40 Mbps, baseline delivery drops to 62.53% while QoS-aware delivery stays at 100%." /></picture>
+    </div>
+    <div class="ev-table-head"><h3 id="ev-load-title">All traffic at 40 Mbps</h3><span>50 runs per policy</span></div>
+    <table class="ev-grid" aria-labelledby="ev-load-title">
+      <thead><tr><th rowspan="2" scope="col">Traffic</th><th colspan="2" scope="colgroup">Delivery</th><th colspan="2" scope="colgroup">Delay (ms)</th></tr>
+      <tr>{[0,1].map(()=><><th scope="col">Baseline</th><th scope="col">QoS</th></>)}</tr></thead>
+      <tbody>{classes.map(c=>{const {base,qos}=data.series[c].at(-1)!;return <tr data-row={c}><th scope="row">{c}</th><td>{pc(base[0])}</td><td>{pc(qos[0])}</td><td>{base[3].toFixed(2)}</td><td>{qos[3].toFixed(2)}</td></tr>})}</tbody>
+    </table>
+    <details class="ev-note">
+      <summary>Measurement and confidence intervals</summary>
+      <div id="ev-ci"><b>FAULT at 40 Mbps · 95% bootstrap intervals</b><p>Delivery rose by 37.47 percentage points (35.53 to 39.94). Mean delay for delivered packets fell from 1,668.87 ms to 3.05 ms.</p></div>
+      <p>Each run contributes a delivery ratio (received packets divided by transmitted packets) and a mean delay for received packets. Each point averages 50 runs. The delivery change is the mean of the differences within matched runs. The 95% confidence intervals use 10,000 bootstrap resamples.</p>
+      <p>The points mark the tested loads. The shaded bands show uncertainty in the means. The paired intervals measure uncertainty in the change between configurations.</p>
+      <div class="ev-actions"><a href={tables+'paper_summary_bootstrap_ci.csv'} {...ext}>Absolute values <Arrow diagonal /></a><a href={tables+'paired_policy_effects_bootstrap_ci.csv'} {...ext}>Paired effects <Arrow diagonal /></a><a href={repo+'/blob/main/docs/methodology.md'} {...ext}>Methods <Arrow diagonal /></a></div>
+    </details>
+  </div>
+</section>
+
+<section id="comparison" class="ev-block">
+  <div class="ev-heading">
+    <div><p class="ev-kicker">Traffic priority</p><h2>Delivery by traffic class</h2></div>
+    <p>The delivery gap widened as the background upload grew. At 40 Mbps, the gain reached 37.47 percentage points for fault reports and 11.88 points for alerts.</p>
+  </div>
+  <figure class="dl-panel">
+    <div class="dl-intro">
+      <div><h3>Change in delivery across all {data.loads.length} loads</h3><p>QoS-aware delivery minus best effort, in percentage points (pp)</p></div>
+      <div class="dl-focus">
+        <button aria-label="Previous upload rate" type="button" data-step="-1">−</button>
+        <output for="dl-index">{data.loads[last]} Mbps</output>
+        <button aria-label="Next upload rate" type="button" data-step="1" disabled>+</button>
+      </div>
+    </div>
+    <div class="gain-readouts" aria-live="polite">
+      {comparison.map(([code,label])=>{
+        const {base,qos,gain}=data.series[code][last];
+        return <div class={code} data-series={code}>
+          <span class="name-class"><i class={'ev-shape '+code}></i>{label}</span>
+          <div>
+            <b>{signed(gain[0])} pp</b>
+            <span>{pc(base[0])} → {pc(qos[0])}</span>
+            <small>95% CI &nbsp; {signed(gain[1])} to {signed(gain[2])} pp</small>
+          </div>
+        </div>
+      })}
+    </div>
+    <div class="ev-enhanced">
+      <div class="ev-gain-plot">
+        <svg role="img" id="gain-chart" aria-label="Change in delivery at 26 background loads"></svg>
+        <input type="range" id="dl-index" min="0" max={last} value={last} aria-label="Selected upload rate" />
+      </div>
+      <div class="ev-gain-label">Background upload (Mbps)</div>
+    </div>
+    <figcaption>Each pair shows best effort → QoS-aware delivery. Values above zero favor QoS-aware service. <span class="ev-select-hint">Select a measured load to see delivery rates and paired 95% confidence intervals.</span></figcaption>
+  </figure>
+  <div class="ev-notes">
+    <h3>Alert delay without background traffic</h3>
+    <p>With the background upload off, both configurations delivered over 99.9% of packets in every class. Alerts took longer with the dedicated flow, averaging 13.12 ms versus 7.53 ms with best effort.</p>
+    <h3>Alert delay at 23 Mbps</h3>
+    <p>The baseline delivered 99% of alerts with an average delay of 305 ms, about three times the mean interval between updates. A warning could still be in transit when the vehicle generated its next update. The dedicated alert flow averaged 2.94 ms.</p>
+    <h3>Fault delivery at 40 Mbps</h3>
+    <p>At 40 Mbps of background traffic, the server received <strong>62.53% of fault packets</strong> with best effort and <strong>100%</strong> with dedicated flows and QoS-aware scheduling. Mean delay for delivered fault packets fell from 1.67 seconds to 3.05 ms. Routine delivery stayed near 11% in both cases.</p>
+  </div>
+  <div class="ev-conclusion">
+    <h3>Implications for fleet monitoring</h3>
+    <div>
+      <p>At 40 Mbps, the maintenance center received every alert under the QoS-aware policy but missed nearly nine in ten scheduled diagnostic updates. A dashboard displaying the last battery temperature could therefore show an outdated value. Displaying the time since the last update would make that gap visible to the operator.</p>
+      <p>The experiment increased the volume of background uploads while holding the maintenance demand constant. Simultaneous faults across multiple vehicles would introduce competition among the protected flows themselves. That case requires a multi-vehicle experiment.</p>
+      <a href={repo+'/blob/main/docs/results.md'} {...ext}>Results and uncertainty <Arrow diagonal /></a>
+    </div>
+  </div>
+</section>

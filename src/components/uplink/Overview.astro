@@ -1,0 +1,61 @@
+---
+import StageArt from './StageArt.astro';
+const stages = [
+  ['EV sensors','Battery · Motor','Battery and drive measurements','Voltage, current, cell temperature, and motor speed describe the operating state of the vehicle. A temperature reading can feed both a periodic summary and an overheating alert.','Sensors supply the next set of measurements after service. Battery temperature and motor speed give the maintenance center a way to check the effect of an intervention.'],
+  ['ECUs','Fault detection','Electronic control units','The battery management system checks cell readings for abnormal conditions. A control unit can flag an alert or record a diagnostic trouble code with a trace of the signals around the fault.','The target control unit checks the request, applies an authorized operation, and reports its status. A calibration, for example, needs an execution result.'],
+  ['Gateway','Report assembly','Onboard gateway','The gateway groups readings by purpose. In the simulation, three C++ applications generate UDP reports with separate packet sizes, reporting intervals, and destination ports.','The gateway routes a command or software package to the intended controller. Service recommendations go to the operator. An acknowledgment travels back on the uplink.'],
+  ['5G UE','UDP · IP','Vehicle modem','The vehicle sends reports and a background upload through one radio connection. Port filters can move alerts and fault reports onto dedicated logical channels before transmission.','The onboard modem receives the downlink packets over the air and passes the application data to the gateway.'],
+  ['5G RAN','gNB · 10 MHz','Radio access network','The gNB grants uplink resources according to buffered demand and radio conditions. Seven of every ten slots carry uplink traffic on a 3.5 GHz carrier.','The base station schedules downlink data for the vehicle. Control signaling for uplink grants also travels from the gNB to the modem.'],
+  ['Core network','Packet routing','Core and backhaul','The evolved packet core (EPC) routes traffic from the base station to the maintenance server. A 100 Gbps wired link with zero configured propagation delay keeps the radio uplink as the bottleneck.','The core routes packets from the maintenance service toward the base station that serves the vehicle.'],
+  ['Maintenance center','Monitor · Diagnose','Remote maintenance server','The server receives diagnostics on UDP port 4000, alerts on 4001, and fault reports on 4002. FlowMonitor records the packet count and sums the delay of delivered packets for each IP flow.','The service team can send a booking recommendation, an authorized command, or a software update. A return message confirms receipt or reports the outcome.']
+] as const;
+const routes = [
+  ['all','All paths','EV maintenance over 5G','A battery temperature rise can trigger an alert and a burst of fault reports. The maintenance center uses the measurements to diagnose the problem and coordinate service with the vehicle.'],
+  ['up','Uplink','Vehicle to maintenance center','Routine readings, alerts, and fault reports share a radio link with a background upload. The experiment measures the fraction of packets that arrive at the server and the delay of those that arrive.'],
+  ['down','Downlink','Maintenance center to vehicle','Service recommendations, commands, and updates travel back through the core and the radio network. The gateway delivers each message to the operator or the relevant control unit.']
+];
+---
+<section class="ev-block" id="overview">
+  <div class="ev-board">
+    <div class="ev-board-head">
+      <h2 id="ev-overview-title">System overview</h2>
+      <div class="ev-map-controls" role="group" aria-label="Traffic direction">
+        {routes.map(([key,label,title,detail])=><button type="button" data-route={key} data-title={title} data-detail={detail} aria-pressed={key==='all'}>{label}</button>)}
+        <button class="ev-expand" type="button" aria-label="Expand system diagram" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <figure class="ev-map" data-direction="all">
+      <div class="ev-field">
+        <div class="ev-map-key ev-up">
+          <b>Uplink <span>→</span></b>
+          {['Diagnostics','Alerts','Fault reports'].map((name,i)=><span><i class={'ev-shape '+['DIAG','ALERT','FAULT'][i]}></i>{name}</span>)}
+        </div>
+        <div class="ev-stations">
+          {stages.map(([label,sub,title,up,down],i)=><button type="button" data-stage={i} data-title={title} data-up={up} data-down={down} aria-pressed="false" aria-controls="ev-detail" disabled>
+            <span class="ev-top-rail ev-up" aria-hidden="true"><i></i><i></i><i></i></span>
+            <StageArt index={i}/>
+            <span class="ev-part"><b>{label}</b><small>{sub}</small></span>
+            <svg class="ev-inspect" role="presentation" aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="10" cy="10" r="9" fill="#102234"/><path d="M6 10h8"/><path d="M10 6v8"/>
+            </svg>
+            <span class="ev-bottom-rail ev-down" aria-hidden="true"></span>
+          </button>)}
+        </div>
+        <div class="ev-map-key ev-down">
+          <b><span>←</span> Downlink</b>
+          <span>Service coordination</span><span>Commands</span><span>Software updates</span>
+        </div>
+      </div>
+      <figcaption id="ev-detail" aria-live="polite" aria-atomic="true">
+        <b>{routes[0][2]}</b><span>{routes[0][3]}</span>
+      </figcaption>
+    </figure>
+  </div>
+  <dialog class="ev-modal" aria-labelledby="ev-overview-title"></dialog>
+  <div class="ev-duo ev-reading">
+    <div><h3>Vehicle-to-server model</h3><p>Three C++ applications in ns-3 generate the reports that leave the vehicle gateway. The 5G-LENA model follows the uplink from a single stationary vehicle through the base station to the server. FlowMonitor measures each IP flow from the modem to the server. The sensor and service stages provide context for these measurements.</p></div>
+    <div><h3>Uplink congestion</h3><p>A background upload from the same vehicle competes for radio capacity. The experiment varies its rate from 0 to 40 Mbps and compares a shared best-effort queue with dedicated flows for alerts and fault reports under QoS-aware scheduling.</p></div>
+  </div>
+</section>

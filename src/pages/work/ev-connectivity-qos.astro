@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import Results from '../../components/uplink/Results.astro';
+import Overview from '../../components/uplink/Overview.astro';
+import Services from '../../components/uplink/Services.astro';
+import Scheduler from '../../components/uplink/Scheduler.astro';
+import Radio from '../../components/uplink/Radio.astro';
+import { local } from '../../lib/urls';
+import { projects } from '../../data/projects';
+import { publications } from '../../data/publications';
+import '../../styles/ev-uplink.css';
+import '../../styles/ev-diagrams.css';
+import '../../styles/ev-delivery.css';
+
+const slug = 'ev-connectivity-qos';
+const project = projects.find(p => p.slug === slug)!;
+const article = publications.find(p => p.project === slug)!;
+const cover = project.coverImage!;
+const repo = project.repository!;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const contents = [['overview','Overview'],['requirements','Maintenance'],['traffic','Traffic model'],['radio','5G uplink'],['scheduler','Scheduler'],['results','Results'],['comparison','Trade-offs'],['research','Publication']];
+const windows = [
+  ['DIAG','0–60 s','1,136 B · fixed 100 ms',0,60,'90.88'],
+  ['ALERT','15–35 s','350 B · mean 100 ms',15,35,'28.00'],
+  ['FAULT','20–50 s','1,056 B · mean 10 ms',20,50,'844.80']
+] as const;
+const fits = [['Lognormal','−2,483,796','0.177','0.134'],['Gamma','−2,305,924','0.292','0.412'],['Weibull','−2,279,588','0.302','0.637']];
+---
+<BaseLayout title={project.title + ' | Abdelrahman Elsayed'} description="A 5G uplink study of packet delivery and delay for electric vehicle diagnostics, maintenance alerts, and fault reports under congestion." active="work"
+  socialPreview={{src:'images/ev-uplink/social.png',alt:'An electric bus sends maintenance reports through a shared 5G uplink to a remote server.',width:1280,height:640}}>
+<article class="ev">
+  <header class="ev-lead">
+    <div>
+      <a class="ev-back" href={local('work/#communications')}><Arrow /> All projects</a>
+      <h1>{project.title}</h1>
+      <p>An electric vehicle sends routine diagnostic updates, alerts, and detailed fault reports over a shared 5G uplink. A large background upload can delay a battery warning long after the vehicle detects a problem.</p>
+      <div class="ev-actions">
+        <a class="home-action" href="#overview">Explore system <Arrow /></a>
+        <a href={repo} {...ext}>GitHub <Arrow diagonal /></a>
+        <a href={article.url} {...ext}>Paper <Arrow diagonal /></a>
+      </div>
+    </div>
+    <figure>
+      <a href={local(cover.src)} data-image-viewer aria-label="Enlarge the EV maintenance diagram"><img src={local(cover.src)} width={cover.width} height={cover.height} alt={cover.alt} fetchpriority="high" /></a>
+    </figure>
+  </header>
+  <nav class="ev-nav" aria-label="Sections in the EV maintenance study"><div>{contents.map(([id,name])=><a href={'#'+id}>{name}</a>)}</div><a href="#main" aria-label="Back to top">↑</a></nav>
+  <Overview />
+  <Services />
+  <section id="traffic" class="ev-block">
+    <div class="ev-heading"><div><p class="ev-kicker">Workload design</p><h2>Vehicle gateway traffic model</h2></div><p>The available datasets record vehicle signals and operating conditions. They lack complete cellular packet traces for each maintenance event, so the model estimates report size and transmission timing separately.</p></div>
+    <div class="ev-duo ev-method">
+      <div><h3>Signal selection and aggregation</h3><p>Electric drive test bench data characterize routine monitoring. Driving and charging records establish the reporting rate for detailed measurements, while battery fault records identify abnormal operating conditions.</p><p>Each UDP packet represents a report assembled by the gateway. Payload sizes reflect representative groups of signals from the COVESA Vehicle Signal Specification.</p><p class="ev-rate-example">A fault report carries 1,056 bytes, slightly less than a 1,136-byte routine update. At 100 packets per second, the fault stream requires about nine times the payload bandwidth of the 10 Hz routine stream.</p></div>
+      <div><h3>Packet timing</h3><p>Routine updates follow a fixed 100 ms interval. During alert and fault reporting, the gaps between packets vary. Of the three distributions evaluated for alert timing, the lognormal model gave the closest fit on all three measures.</p>
+        <figure class="ev-fit">
+          <table class="ev-grid"><caption>Distribution fit for alert interarrival times</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col"><abbr title="Bayesian information criterion">BIC</abbr></th><th scope="col"><abbr title="Kolmogorov–Smirnov statistic">KS</abbr></th><th scope="col">Quantile error</th></tr></thead>
+          <tbody>{fits.map(([name,...vals],i)=><tr class:list={{current:i===0}}><th scope="row">{name}</th>{vals.map(v=><td>{v}</td>)}</tr>)}</tbody></table>
+          <figcaption>Lower values indicate a closer fit. The last column gives the mean relative error across the selected quantiles.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <figure class="ev-timeline ev-glass">
+      <div class="ev-time-title"><b>Traffic over 60 seconds</b><span>Mean payload rate while active</span></div>
+      <div class="ev-tracks">
+        {windows.map(([code,range,rate,start,end,kbps])=><div class="ev-track">
+          <div><b><i class={'ev-shape '+code}></i>{code}</b><span>{range}</span><small>{rate}</small></div>
+          <div class="ev-lane"><i class={code} style={'left:'+start/.6+'%;width:'+(end-start)/.6+'%'}></i></div>
+          <span class={'ev-rate '+code}>{kbps} kbps</span>
+        </div>)}
+        <div class="ev-axis" aria-hidden="true"><span></span><div>{[0,10,20,30,40,50,60].map(n=><b style={'left:'+n/.6+'%'}>{n} s</b>)}</div></div>
+      </div>
+      <figcaption><b>20–35 s</b><span>During the overlap, maintenance traffic alone averages <strong>963.68 kbps</strong> of application payload. Fault reports account for nearly 88% of it.</span></figcaption>
+    </figure>
+    <details class="ev-note"><summary>Timing distributions, payload rates and packet overhead</summary>
+      <p>Fixed reporting windows preserve the same overlap in both configurations. Alert intervals average 100 ms with a coefficient of variation of 0.50. Fault intervals average 10 ms with a coefficient of variation of 0.25. The minimum intervals are 1 ms and 0.5 ms, respectively.</p>
+      <p>At 100 packets per second, the fault stream generates 844.80 kbps of payload. The UDP and IPv4 headers add 28 bytes per packet, bringing the nominal IP rate to 867.20 kbps. The flow uses that rate as its guaranteed bit rate, with a maximum of 1,300.80 kbps to accommodate bursts.</p>
+      <div class="ev-actions"><a href={repo+'/blob/main/config/paper-traffic.yaml'} {...ext}>Traffic configuration <Arrow diagonal /></a><a href={repo+'/tree/main/src/apps'} {...ext}>C++ traffic generators <Arrow diagonal /></a><a href={repo+'/blob/main/docs/parameter-provenance.md'} {...ext}>Datasets and rate calculations <Arrow diagonal /></a></div>
+    </details>
+  </section>
+  <Radio repo={repo}/>
+  <Scheduler />
+  <Results repo={repo}/>
+  <section id="research" class="ev-block">
+    <div class="ev-heading"><div><p class="ev-kicker">Research</p><h2>Journal publication</h2></div><p>The article presents the traffic models, radio configuration, and uplink results.</p></div>
+    <div class="ev-journal"><div><p class="ev-kicker">{article.venue.split(' · ')[0]}</p><h3>{article.title}</h3><p>{article.authors} · {article.year}</p></div><a href={article.url} {...ext}>Read the article <Arrow diagonal /></a></div>
+    <div class="ev-actions"><a href={repo+'/blob/main/docs/README.md'} {...ext}>Technical guides <Arrow diagonal /></a><a href={repo+'/blob/main/docs/reproducibility.md'} {...ext}>Reproduce the experiment <Arrow diagonal /></a><a href={local('work/')}>All projects <Arrow /></a></div>
+  </section>
+</article>
+</BaseLayout>
+<script>
+  import '../../scripts/ev-uplink.js';
+</script>

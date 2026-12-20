@@ -1,0 +1,58 @@
+/* Delivery differences across the measured loads */
+.ev:not(.ready) .ev-select-hint,.ev:not(.ready) .dl-focus button{display:none}
+.ev .dl-panel{padding:clamp(22px,2.6vw,36px);background:#191a1cf7;border:1px solid #ffffff21;border-radius:21px;font-variant-numeric:tabular-nums;color:#eae9e5}
+.ev .dl-panel h3{font-size:clamp(21px,1.9vw,28px);font-weight:570;letter-spacing:-.035em}
+.dl-panel .dl-intro p{color:#aeafb0;font-size:15px;margin-top:7px}
+.dl-panel .dl-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.dl-panel figcaption{font-size:13px;color:#bcbcb9;padding-top:18px;line-height:1.55;border-top:1px solid #ffffff1c}
+.dl-panel .name-class{font-weight:570;display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.2}
+.dl-focus{display:flex;gap:10px;align-items:center;line-height:1.1}
+.dl-focus output{font-weight:550;font-size:21px;text-align:center;min-width:112px}
+.ev .dl-focus button{background:#ffffff10;color:#ddd;border-radius:50%;width:36px;height:36px;font-size:20px}
+.gain-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0 15px}
+.gain-readouts>div{padding:17px 19px;background:#ffffff06;border:1px solid #ffffff14;border-radius:14px}
+.gain-readouts>div>div{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-top:6px}
+.gain-readouts b{color:var(--tint);font-size:clamp(19px,1.7vw,26px);font-weight:550;letter-spacing:-.03em}
+.gain-readouts>div>div span{font-size:14px;color:#dfdedc}
+.gain-readouts small{width:100%;font-size:12px;color:#aeafb6}
+.ev-gain-plot{position:relative}
+#gain-chart{width:100%;display:block;cursor:crosshair;touch-action:pan-y;overflow:visible}
+#dl-index{position:absolute;width:1px;height:1px;opacity:0}
+.ev-gain-plot:focus-within{outline:2px solid #ece0c7;outline-offset:5px;border-radius:4px}
+.ev-gain-label{text-align:center;font-size:14px;color:#bdbcb6;margin:8px 0 17px}
+.ev #comparison .ev-notes{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:column;grid-template-rows:auto 1fr;gap:6px 32px;margin-top:42px}
+.ev #comparison .ev-notes h3{margin:0}
+@media(max-width:1120px){
+ .dl-panel .name-class{font-size:14px;gap:7px}
+}
+@media(max-width:940px){
+ .ev #comparison .ev-notes{display:block}
+ .ev #comparison .ev-notes h3{margin-top:26px}
+}
+@media(max-width:780px){
+ .ev .dl-panel{padding:20px 16px;margin-inline:-6px}
+ .dl-panel .dl-intro{margin-bottom:15px}
+ .dl-panel .dl-intro p{font-size:14px}
+ .dl-panel h3{line-height:1.2}
+ .gain-readouts{grid-template-columns:1fr;gap:6px}
+ .gain-readouts>div{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:10px;gap:5px}
+ .gain-readouts>div>div{justify-content:flex-end;margin:0;gap:0 10px}
+ .gain-readouts small{text-align:right;font-size:11px}
+ .gain-readouts>div>div span{font-size:12px}
+ .gain-readouts b{font-size:14px}
+ .gain-readouts .name-class{font-size:13px}
+ .dl-focus{justify-content:space-between;width:100%}
+}
+@media(max-width:540px){
+ .gain-readouts>div{grid-template-columns:1fr auto;padding:10px 9px;gap:5px}
+ .gain-readouts>div>div{display:contents}
+ .gain-readouts b{grid-area:1/2/2/3;justify-self:end}
+ .gain-readouts>div>div span{grid-area:2/1}
+ .gain-readouts small{grid-area:2/2;font-size:10.5px}
+ .gain-readouts .name-class{font-size:14px}
+ .dl-panel figcaption{font-size:12px}
+}
+@media(max-width:375px){
+ .gain-readouts>div>div span{font-size:10px}
+ .gain-readouts small{font-size:10px;letter-spacing:-.03em}
+}

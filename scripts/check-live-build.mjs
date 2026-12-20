@@ -8,7 +8,14 @@ const robots = await fs.readFile(path.join(root, 'robots.txt'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
 if (urls.length !== 19) throw new Error(`Expected 19 sitemap URLs; found ${urls.length}.`);
 const standalone = '/work/5g-standalone-deployment/';
-if (!urls.some(url => url.pathname === standalone)) throw new Error('Missing 5G deployment in sitemap.');
+const uplink = '/work/ev-connectivity-qos/';
+const projectPreviews = new Map([
+  [standalone, { cover: '5g-standalone-deployment.webp', image: '/images/5g-standalone-deployment/social-preview.png' }],
+  [uplink, { cover: 'ev-qos-framework-tools.webp', image: '/images/ev-uplink/social.png' }],
+]);
+for (const route of projectPreviews.keys()) {
+  if (!urls.some(url => url.pathname === route)) throw new Error('Missing project in sitemap ' + route);
+}
 if (!robots.includes('Allow: /') || robots.includes('Disallow: /') || !robots.includes(`${origin}/sitemap.xml`)) {
   throw new Error('The public robots.txt must allow indexing and reference the live sitemap.');
 }
@@ -16,11 +23,13 @@ for (const url of urls) {
   if (url.origin !== origin || url.search || url.hash) throw new Error(`Unexpected sitemap URL: ${url}`);
   const html = await fs.readFile(path.join(root, url.pathname, 'index.html'), 'utf8');
   if (url.pathname === '/' || url.pathname === '/work/') {
-    const card = [...html.matchAll(/<article\b[^>]*class="project-preview"[^>]*>[\s\S]*?<\/article>/g)]
-      .find(([markup]) => markup.includes('5g-standalone-deployment.webp'))?.[0] || '';
-    const links = card.match(/<a\s[^>]*>/g)?.filter(tag => !tag.includes('class="repo-link"')) || [];
-    if (links.length !== 3 || links.some(tag => !tag.includes(`href="${standalone}"`) || tag.includes('target='))) {
-      throw new Error(`${url.pathname} must link the 5G artwork, title and project action to the local project page.`);
+    const cards = [...html.matchAll(/<article\b[^>]*class="project-preview"[^>]*>[\s\S]*?<\/article>/g)];
+    for (const [route, { cover }] of projectPreviews) {
+      const card = cards.find(([markup]) => markup.includes(cover))?.[0] || '';
+      const links = card.match(/<a\s[^>]*>/g)?.filter(tag => !tag.includes('class="repo-link"')) || [];
+      if (links.length !== 3 || links.some(tag => !tag.includes(`href="${route}"`) || tag.includes('target='))) {
+        throw new Error(`${url.pathname} must link the artwork, title and project action to ${route}.`);
+      }
     }
   }
   const inlineCss = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)]
@@ -31,11 +40,11 @@ for (const url of urls) {
   if (/name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${url.pathname} is still noindex.`);
   if (!html.includes(`rel="canonical" href="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect canonical URL.`);
   if (!html.includes(`property="og:url" content="${url.href}"`)) throw new Error(`${url.pathname} has an incorrect sharing URL.`);
-  const imagePath = url.pathname === standalone ? '/images/5g-standalone-deployment/social-preview.png' : '/social-preview.png';
+  const imagePath = projectPreviews.get(url.pathname)?.image ?? '/social-preview.png';
   if (!html.includes(`property="og:image" content="${origin}${imagePath}"`)) throw new Error(`${url.pathname} has an incorrect sharing image URL.`);
   await fs.access(path.join(root, imagePath));
-  if (url.pathname === standalone && !html.includes(`name="twitter:image" content="${origin}${imagePath}"`)) {
-    throw new Error('Missing 5G deployment preview for the large image card.');
+  if (projectPreviews.has(url.pathname) && !html.includes(`name="twitter:image" content="${origin}${imagePath}"`)) {
+    throw new Error('Missing project preview for the large image card on ' + url.pathname);
   }
   if (/https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?/i.test(html)) throw new Error(`${url.pathname} includes a local preview URL.`);
 }

@@ -1,0 +1,62 @@
+---
+import Arrow from '../Arrow.astro';
+const {repo}=Astro.props;
+const ext={target:'_blank',rel:'noopener noreferrer'};
+const streams=[['BG','Other traffic','5000'],['DIAG','Diagnostics','4000'],['ALERT','Alerts','4001'],['FAULT','Faults','4002']];
+const policies=[
+  {title:'Best effort',scheduler:'Proportional fair',groups:[['All traffic','QFI 1','Default',['BG','DIAG','ALERT','FAULT']]]},
+  {title:'QoS-aware slicing',scheduler:'QoS-aware',groups:[['Default','QFI 1','5QI 9',['BG','DIAG']],['Alert','QFI 3','5QI 3',['ALERT']],['Fault','QFI 4','5QI 83',['FAULT']]]}
+] as const;
+---
+<section id="radio" class="ev-block">
+  <div class="ev-heading"><div><p class="ev-kicker">5G radio access network</p><h2>Packet classification and QoS flows</h2></div>
+    <p>The vehicle generates both maintenance traffic and the competing upload. The two configurations differ in the mapping of packets to transmit buffers and in the scheduler at the base station.</p>
+  </div>
+  <figure class="ev-policy ev-glass" data-stream="FAULT">
+    <div class="ev-tools">
+      <b>Vehicle transmit buffers</b>
+      <div class="ev-seg ev-enhanced" role="group" aria-label="Highlight a message in both queue configurations">{streams.slice(1).map(([c,name])=><button type="button" data-path={c} aria-pressed={c==='FAULT'?'true':'false'}><i class={'ev-shape '+c}></i>{name}</button>)}</div>
+    </div>
+    <div class="ev-policies">
+      {policies.map(({title,scheduler,groups},index)=><div class="ev-model">
+        <h3>{title}</h3>
+        <div class="ev-sources">{streams.map(([c,_,port])=><div class={c} data-packet={c}><i class={'ev-shape '+c}></i><b>{c}</b><small>UDP {port}</small></div>)}</div>
+        <svg class="ev-wires" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+          {streams.map(([c],j)=>{
+            const from=50+j*100, to=index===0 ? 200 : [100,100,250,350][j];
+            return <path class={c} data-packet={c} d={'M'+from+' 0 C'+from+' 26 '+to+' 14 '+to+' 45'}/>;
+          })}
+        </svg>
+        <div class="ev-bearers">{groups.map(([label,qfi,profile,codes])=><div class="ev-bearer" data-members={codes.join(' ')} style={'grid-column:span '+codes.length}>
+          <b>{qfi}</b><small>{profile}</small>
+          <div class="ev-queue" aria-label={label+' buffer'}>{codes.map(c=><i class={c} data-packet={c}></i>)}</div>
+        </div>)}</div>
+        <svg class="ev-wires" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
+          {(index===0?[200]:[100,250,350]).map(x=><path d={'M'+x+' 0 V14 Q'+x+' 23 '+(x===200?200:x<200?x+9:x-9)+' 23 H200 V46'}/>)}
+        </svg>
+        <div class="ev-mac"><span>gNB scheduler</span><b>{scheduler}</b></div>
+      </div>)}
+    </div>
+    <figcaption><p id="ev-explain" aria-live="polite">The fault generator sends to UDP port 4002. With best effort its packets enter the default buffer. The dedicated rule sends them to QFI 4 with a delay-critical 5QI 83 profile.</p>
+    <small>BG is the vehicle’s background upload. Each color represents a traffic class. Buffer lengths are schematic.</small></figcaption>
+  </figure>
+  <div class="ev-duo ev-reading">
+    <div><h3>Packet classification at the vehicle</h3><p>Under best effort, all four streams share a default bearer. An alert can wait behind a backlog of uploads. In the QoS-aware configuration, destination port filters assign alerts and fault reports to separate QoS flows and logical channels.</p></div>
+    <div><h3>Shared radio capacity</h3><p>All streams draw on a single 10 MHz carrier. The slicing configuration separates traffic through QoS flows on that carrier. Routine reports still share a buffer with the background upload, leaving them exposed to congestion.</p></div>
+  </div>
+  <div class="ev-profiles"><h3>Flow identifiers, priority levels, and delay budgets</h3>
+    <p>The QoS flow identifier (QFI) distinguishes traffic flows within the connection. The 5G QoS identifier (5QI) specifies the forwarding profile. Lower priority numbers receive preferential service. The fault profile (5QI 83) has priority level 22, ahead of the alert profile (5QI 3) at level 30.</p>
+    <div class="ev-scroll"><table class="ev-grid ev-spec">
+      <thead><tr><th scope="col">Traffic</th><th scope="col">QFI</th><th scope="col">5QI</th><th scope="col">Priority level</th><th scope="col">Packet delay budget</th><th scope="col">Resource type</th></tr></thead>
+      <tbody>{[['DIAG + BG','1','9','90','300 ms','Non-GBR'],['ALERT','3','3','30','50 ms','GBR'],['FAULT','4','83','22','10 ms','Delay-critical GBR']].map(([c,...vals])=><tr><th scope="row">{c}</th>{vals.map((v,i)=><td data-label={['QFI','5QI','Priority level','Packet delay budget','Resource type'][i]}>{v}</td>)}</tr>)}</tbody>
+    </table></div>
+    <p>The 10 ms fault budget applies to packet forwarding. Detecting a fault and processing the report also take time. A mean delay below 10 ms can still include late packets.</p>
+    <a href={repo+'/blob/main/src/examples/maintenance-nr-single-run.cc#L815-L842'} {...ext}>Port filters and flow activation <Arrow diagonal /></a>
+  </div>
+  <details class="ev-note"><summary>Experiment controls and radio configuration</summary>
+    <p>The stationary vehicle sits 50 m from the base station. Both configurations use a 3.5 GHz urban microcell channel with line of sight, shadowing, and hybrid automatic repeat request (HARQ) retransmissions. A 100 Gbps link with zero configured propagation delay keeps the radio uplink as the bottleneck.</p>
+    <div class="ev-frame"><b>TDD slot pattern · numerology 1</b><div aria-label="Ten slots, seven uplink and three downlink">{'DUUUDUUDUU'.split('').map(v=><span class:list={{up:v==='U'}}>{v}L</span>)}</div><small>UL = uplink · DL = downlink</small></div>
+    <p>The baseline uses the proportional-fair scheduler in 5G-LENA v4.2 with ns-3.47. The second configuration enables dedicated flows and the QoS-aware scheduler together. The measured differences reflect both changes. The scheduler allocates airtime dynamically across the shared carrier.</p>
+    <div class="ev-actions"><a href={repo+'/blob/main/config/paper-baseline.yaml'} {...ext}>Baseline configuration <Arrow diagonal /></a><a href={repo+'/blob/main/config/paper-slicing.yaml'} {...ext}>QoS configuration <Arrow diagonal /></a></div>
+  </details>
+</section>

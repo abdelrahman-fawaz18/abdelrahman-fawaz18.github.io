@@ -36,9 +36,9 @@ export const projects = [
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/cloud-native-5g-core-platform',
   },
   {
-    slug: 'ev-connectivity-qos', number: '03', title: '5G QoS-aware network slicing for connected vehicles', shortTitle: '5G network slicing for connected vehicles',
+    slug: 'ev-connectivity-qos', number: '03', title: '5G QoS-aware network slicing for remote EV maintenance', shortTitle: '5G network slicing for remote EV maintenance',
     discipline: 'communications', category: 'Master’s thesis', tools: 'ns-3 · 5G-LENA · C++ · Python',
-    description: 'Testing how 5G QoS-aware network slicing protects urgent vehicle maintenance messages during congestion.',
+    description: 'A 5G uplink study of packet delivery and delay for EV diagnostics, alerts, and fault reports under congestion.',
     cover: 'ev',
     coverImage: {
       src: 'images/covers/ev-qos-framework-tools.webp',
