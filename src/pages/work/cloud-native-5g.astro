@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Arrow from '../../components/Arrow.astro'
+import Architecture from '../../components/cloud/Architecture.astro'
+import Deployment from '../../components/cloud/Deployment.astro'
+import Service from '../../components/cloud/Service.astro'
+import {projects} from '../../data/projects'
+import {local} from '../../lib/urls'
+import '../../styles/cloud-core.css'
+const project=projects.find(p=>p.slug==='cloud-native-5g')!
+const cover=project.coverImage!
+const repo=project.repository!
+const evidence=repo+'/blob/ecee35be2025cb37e78e481f4bb05eb440264406'
+const items=[
+ {id:'overview',nav:'Overview',title:'Network overview',
+ body:'Open5GS runs on a single Kubernetes node. UERANSIM simulates a base station and five devices. Three devices connect to “internet” and two to “enterprise.” Both lab networks share a slice and a User Plane Function (UPF).',
+ links:[['System architecture','docs/architecture/complete-system-architecture.md'],['Core functions','docs/architecture/complete-system-architecture.md#5g-core-function-responsibilities'],['Network model','docs/adr/0003-network-model.md']]},
+ {id:'deployment',nav:'Deployment',title:'Helm deployment and service checks',
+ body:'The deployment script installs the 5G network and monitoring services with Helm. The selected profile determines which services run and how many devices connect.',
+ links:[['Deployment command','scripts/cn5g-platform.sh#L135-L205'],['Profile definitions','profiles/README.md'],['Operations guide','docs/platform-operations.md']]},
+ {id:'isolation',nav:'Isolation',title:'Subscriber routing and isolation',
+ body:'Each device has a Kubernetes Pod address and a separate mobile session address. The validator binds its requests to the mobile tunnel so the test cannot pass through the ordinary Pod network.',
+ after:'The core also denied service to a sixth device with no subscriber record. When a managed record was removed, rerunning the provisioning Job restored it and all five paths recovered.',
+ links:[['Routing rules','charts/cn5g/templates/deployments-open5gs.yaml#L83-L91'],['Tunnel checks','scripts/validate-platform.sh#L255-L405'],['Validation report','reports/platform-validation.md']]},
+ {id:'monitoring',nav:'Monitoring',title:'Service monitoring',
+ body:'Prometheus records HTTP probe results, session counts and Pod health. Grafana displays these metrics together with logs that Alloy sends to Loki.',
+ after:'The tests simulated an unavailable monitoring target, a missing device registration and a failed tunnel probe. Prometheus raised each alert and cleared it when the corresponding metric returned to normal.',
+ links:[['Device probe','charts/cn5g/templates/configmap-ue-metrics.yaml'],['Dashboard gallery','docs/dashboard-gallery.md'],['Alert tests','reports/observability-validation.md']]},
+ {id:'performance',nav:'Load testing',title:'TCP throughput under load',
+ body:'During repeated traffic tests, a data server restarted with a new address. The UPF still had a route to the old one. Changing the startup order let the servers acquire their addresses before the UPF rebuilt its routes.',
+ after:'After the fix, all nine runs completed without a container restart. All devices shared the same host, and the forward TCP test had no rate cap.',
+ links:[['Test procedure','docs/architecture/performance-engineering.md'],['Measurements','benchmarks/performance/results/condition-summary.csv'],['Performance report','reports/performance-results.md']]},
+ {id:'recovery',nav:'Recovery',title:'Pod replacement and session recovery',
+ body:'Each trial removed the AMF, SMF or UPF Pod. Kubernetes brought the replacement Pod online within seven seconds. All nine trials still required a repair script to restore service to all five devices.',
+ after:'The repair script paused the devices, restarted the core functions and base station in dependency order, then checked the service registry. It reconnected all five devices and updated the return routes before validation.',
+ links:[['Trial records','benchmarks/resilience/results/attempt-summary.csv'],['Session repair','scripts/platform-lifecycle.sh#L392-L424'],['Recovery report','reports/resilience-results.md']]},
+ {id:'reference',nav:'Implementation',title:'Implementation and verification',
+ body:'The Helm charts configure Open5GS and UERANSIM. Shell scripts deploy the services and test network isolation. Python scripts run the recovery trials and analyze the traffic measurements.',
+ links:[['Documentation','docs/README.md'],['Design decisions','docs/adr/README.md'],['Release checks','reports/release-qualification.md']]}
+]
+---
+<BaseLayout active="work" title={project.title+' | Abdelrahman Elsayed'} description={project.description} socialPreview={cover}>
+<article class="cc" id="cc-top">
+ <header class="cc-opening"><div>
+ <a class="cc-back" href={local('work/#communications')}><Arrow/> All projects</a>
+ <h1>{project.title}</h1>
+ <p>Five devices share a 5G core on Kubernetes. Each connects to its assigned server through a mobile tunnel. Automated tests verify network isolation, measure throughput and track how long service takes to recover after a core failure.</p>
+ <div class="cc-links"><a class="home-action" href="#overview">Explore platform <Arrow/></a><a href={repo} target="_blank" rel="noopener noreferrer">View on GitHub <Arrow diagonal/></a></div>
+ </div>
+ <a href={local(cover.src)} data-image-viewer aria-label="Enlarge platform diagram"><img src={local(cover.src)} width={cover.width} height={cover.height} alt={cover.alt} fetchpriority="high"/></a>
+ </header>
+ <nav class="cc-nav" aria-label="Platform sections"><div>{items.map(it=><a href={'#'+it.id}>{it.nav}</a>)}</div><a href="#main" aria-label="Back to top">↑</a></nav>
+ {items.map(it=><section class="cc-section" id={it.id}><h2>{it.title}</h2><p class="cc-intro">{it.body}</p>
+ {it.id==='overview'? <Architecture/>:it.id==='deployment'? <Deployment/>:<Service section={it.id==='monitoring'?'signals':it.id} repo={evidence}/>}
+ {it.after&&<p class="cc-after">{it.after}</p>}
+ <div class="cc-links">{it.links.map(([label,url])=><a href={evidence+'/'+url} target="_blank" rel="noopener noreferrer">{label} <Arrow diagonal/></a>)}</div>
+ </section>)}
+</article>
+</BaseLayout>
+<script>
+ const nav=document.querySelector<HTMLElement>('.cc-nav>div')!
+ const links=Array.from(nav.querySelectorAll('a'))
+ const sections=Array.from(document.querySelectorAll<HTMLElement>('.cc-section'))
+ let last=-1
+ const update=()=>{
+ let active=0
+ sections.forEach((sec,i)=>{if(sec.getBoundingClientRect().top<135)active=i})
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=sections.length-1
+ if(active===last)return
+ last=active
+ links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+ const link=links[active]
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=link.offsetLeft-(nav.clientWidth-link.clientWidth)/2
+ }
+ update()
+ addEventListener('scroll',update,{passive:true})
+ addEventListener('resize',update)
+</script>

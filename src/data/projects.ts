@@ -26,7 +26,7 @@ export const projects = [
   {
     slug: 'cloud-native-5g', number: '02', title: 'Cloud-native 5G core platform', shortTitle: 'Cloud-native 5G core platform',
     discipline: 'communications', category: 'Cloud platforms', tools: 'Kubernetes · Helm · Observability',
-    description: 'Deploying a multi-UE 5G core platform with isolated data networks, service monitoring, and recovery tests.',
+    description: 'Deploying a 5G core on Kubernetes and testing network isolation, throughput, and service recovery across five devices.',
     cover: 'cloud',
     coverImage: {
       src: 'images/covers/cloud-platform-overview-tools.webp',

@@ -1,0 +1,70 @@
+---
+import {iso,icon} from './art.js'
+const nodes = [
+ ['NRF','Service registry',90,147,'rs','db'],['AUSF','Authentication',270,147,'r','shield'],
+ ['UDM','Subscriber identity',450,147,'rs','phone'],['UDR','Subscriber data',630,147,'rs','db'],
+ ['PCF','Policy rules',810,147,'rs','layers'],['NSSF','Slice selection',990,147,'s','flow'],
+ ['MongoDB','Subscriber storage',630,38,'rs','db'],
+ ['SCP','Service routing',540,252,'rs','net'],
+ ['AMF','Access and mobility',290,357,'rs','core'],['SMF','Session control',680,357,'s','rack']
+] as const
+const stations = [
+ ['5 devices','UERANSIM','fleet',0,74,527,'rsu'],
+ ['gNB','Base station','tower',2,290,527,'rsu'],
+ ['UPF','Packet forwarding','rack',0,680,527,'su'],
+ ['internet','3 devices','net',1,984,446,'u'],
+ ['enterprise','2 devices','net',0,984,589,'u']
+] as const
+const paths = [
+ ['all','All paths','The service communication proxy (SCP) routes requests between core services. The SMF installs forwarding rules in the UPF. Once the session is active, packets travel from the base station through the UPF to the assigned server.'],
+ ['r','Registration','The base station passes the device’s registration request to the AMF over N2. The AMF uses the SCP to reach the authentication and subscriber services. The NRF maintains the service registry. After authentication, the AMF establishes signaling security.'],
+ ['s','Session setup','The AMF forwards the session request to the SMF. The core uses subscriber data, slice selection and policy rules to determine the session parameters. The SMF assigns an address and programs the UPF over N4.'],
+ ['u','User traffic','The base station encapsulates a packet in GTP-U on N3. The UPF removes the tunnel header and selects a route using the mobile session address. Replies return through the UPF and the same base station.']
+]
+const pos=(x:number,y:number)=>`--x:${100*x/1080}%;--y:${100*y/670}%`
+---
+<div class="fog cc-map" data-phase="all">
+ <div class="cc-caption"><h3>Open5GS architecture</h3><div role="group" aria-label="Trace network activity" class="cc-switch enhanced">
+ {paths.map(([value,title],i)=><button data-trace={value} aria-pressed={i===0?'true':'false'}>{title}</button>)}
+ </div></div>
+ <div class="cc-topology">
+  <svg class="cc-wiring" viewBox="0 0 1080 670" aria-hidden="true" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+   <g stroke="#b7d692" data-in="rs" stroke-dasharray="4 5">
+    <path d="M450 115V51Q450 38 463 38H545 M630 115V70 M810 115V51Q810 38 797 38H715"/>
+   </g>
+   <g stroke="#f4bf86">
+    <path data-in="rs" d="M90 187V237Q90 252 105 252H456 M540 252H975Q990 252 990 237V187"/>
+    {nodes.slice(1,5).map(([, ,x,,states])=><path data-in={states} d={`M${x} 187V252`}/>)}
+    <path data-in="rs" d="M290 252V324 M290 390V482"/>
+    <path data-in="s" d="M680 252V324 M680 390V482"/>
+    {[270,450,630,810,290,680].map((x,i)=><circle cx={x} cy="252" r="4" fill="#f4bf86" data-in={['r','rs','rs','rs','rs','s'][i]}/>)}
+   </g>
+   <path stroke="#c4d1df" stroke-dasharray="3 6" data-in="rsu" d="M128 510H236"/>
+   <path stroke="#89d7ff" stroke-width="3" data-in="u" d="M346 510H624 M736 510H830Q844 510 844 496V444Q844 430 858 430H924 M830 510Q844 510 844 524V558Q844 572 858 572H924"/>
+   <path stroke="#89d7ff" stroke-width="2.6" data-in="u" d="M614 502l9 8-9 8M914 422l9 8-9 8M914 564l9 8-9 8"/>
+  </svg>
+  <b class="cc-lane cc-lane-core">Control plane</b>
+  <b class="cc-lane cc-lane-data">User plane</b>
+  {nodes.map(([name,role,x,y,activity,symbol],i)=><div style={pos(x,y)} data-in={activity} class={'cc-fn fn-'+name}><b><Fragment set:html={icon(symbol,17)} />{name}</b><span>{role}</span></div>)}
+  <div class="cc-dbline cc-mobile">UDM, UDR and PCF access MongoDB</div>
+  <div class="cc-sbiline cc-mobile">Core services exchange requests through the SCP</div>
+  <div class="cc-tag cc-sbi" data-in="rs">SBI · TCP 7777</div>
+  <div class="cc-tag cc-n2" data-in="rs">N2 · NGAP</div>
+  <div class="cc-tag cc-n4" data-in="s">N4 · PFCP</div>
+  <div class="cc-tag cc-n3" data-in="u">N3 · GTP-U</div>
+  <div class="cc-tag cc-radio" data-in="rsu">Radio</div>
+  <div class="cc-tag cc-n6" data-in="u">N6 · IP</div>
+  {stations.map(([name,role,part,c,x,y,activity],i)=><div class={'cc-station st-'+i} data-in={activity} style={pos(x,y)}><Fragment set:html={iso(part,c)}/><b>{name}</b><span>{role}</span></div>)}
+ </div>
+ <div aria-live="polite" class="cc-maptext">{paths.map(([id,label,body],i)=><p data-caption={id} hidden={i!==0}>{body}</p>)}</div>
+</div>
+<script>
+ const map = document.querySelector<HTMLElement>('.cc-map')!
+ map.querySelectorAll<HTMLButtonElement>('[data-trace]').forEach(btn=>btn.addEventListener('click',()=>{
+  const phase=btn.dataset.trace!
+  map.dataset.phase=phase
+  map.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
+  map.querySelectorAll<HTMLElement>('[data-caption]').forEach(p=>p.hidden=p.dataset.caption!==phase)
+  map.querySelectorAll<HTMLElement>('[data-in]').forEach(n=>n.classList.toggle('subdued',phase!=='all'&&!n.dataset.in!.includes(phase)))
+ }))
+</script>

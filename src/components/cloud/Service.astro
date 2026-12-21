@@ -1,0 +1,95 @@
+---
+import {devices, runs, trials} from './measurements.json'
+import {icon} from './art.js'
+import {local} from '../../lib/urls'
+const {section,repo}=Astro.props
+const images=[
+ ['service','Service overview','All five devices registered and reached their servers. The UPF reported five active sessions. The table shows which core functions are ready and which have restarted.','service-overview-healthy'],
+ ['sessions','Subscriber sessions','Devices 0–2 connect to “internet” and devices 3–4 to “enterprise.” Each row shows the device’s network, probe response time and tunnel traffic.','telecom-sessions-and-dnns-healthy'],
+ ['performance','Performance','Each test measured TCP throughput for 15 seconds. Three runs at each load covered one, three and five active devices. No containers restarted during the tests.','performance-reviewed'],
+ ['recovery','Recovery','Kubernetes replaced the failed Pod in every trial. Restoring all five connections required a repair script. MongoDB retained the subscriber records throughout.','resilience-reviewed']
+]
+const modes=['AMF','SMF','UPF']
+const net=['internet','enterprise']
+const median=(values:number[])=>values.sort((a,b)=>a-b)[1]
+const rates=[1,3,5].map(n=>{const r=runs.filter(t=>t.n===n);return [n,median(r.map(t=>t.total)),median(r.map(t=>t.per))]})
+const trail=[
+ ['Deployment','layers','The active profile determines which network and monitoring scripts run.','scripts/cn5g-platform.sh','L135-L205'],
+ ['Isolation','shield','Each tunnel must reach its assigned server, increase both traffic counters and fail the cross-network HTTP check.','scripts/validate-platform.sh','L255-L405'],
+ ['Metrics','pulse','A sidecar binds its request to the device’s session address and exports the HTTP result and timing.','charts/cn5g/templates/configmap-ue-metrics.yaml',''],
+ ['Traffic tests','graph','The analyzer groups accepted runs by device count and computes throughput, retransmissions and resource use.','scripts/analyze-performance.py',''],
+ ['Recovery','flow','The runner deletes one Pod, samples service health, records the new Pod identity and invokes session repair.','scripts/run-resilience-matrix.py','L417-L521']
+]
+---
+{section==='isolation'&&<div class="fog">
+ <div class="cc-caption"><h3>Endpoint access</h3><span class="cc-meta enhanced">Select a result to inspect the route</span></div>
+ <div class="cc-matrix">
+ <b>Device</b><b class="cc-address">Session address</b><b>internet</b><b>enterprise</b>
+ {devices.map((addr,i)=><><span>UE {i}</span><code class="cc-address">{addr}</code>
+ {net.map((network,j)=>{
+ const ok=Number(i>=3)===j
+ const desc=ok?`${addr} selects table ${i<3?1060:1061}. Its route to the ${network} server permits the request. HTTP and ICMP both succeeded.`:`${addr} selects table ${i<3?1060:1061}. There is no route to the ${network} server. The unreachable default blocks the request.`
+ return <button class={ok?'allowed':'blocked'} data-route={desc} data-device={'UE '+i+' → '+network} aria-label={`Device ${i} to ${network}, ${ok?'allowed':'blocked'}`} aria-pressed={i===3&&j===1?'true':'false'}><Fragment set:html={icon(ok?'ok':'no',17)}/>{ok?'Allowed':'Blocked'}</button>})}</>)}
+ </div>
+ <div class="cc-summary" aria-live="polite"><b id="cc-dest">UE 3 → enterprise</b><p id="cc-reason">10.61.0.3 selects table 1061. Its route to the enterprise server permits the request. HTTP and ICMP both succeeded.</p></div>
+</div>}
+{section==='signals'&&<div class="fog" data-panels>
+ <div class="cc-caption"><h3>Grafana dashboards</h3><div class="cc-switch enhanced" role="group" aria-label="Dashboard">{images.map(([,title],i)=><button aria-pressed={i===0?'true':'false'}>{title}</button>)}</div></div>
+ <div class="cc-gallery" data-viewer-gallery>{images.map(([name,title,caption,file],i)=><figure class="cc-capture" data-panel>
+ <a class="cc-image" href={local('images/cloud-core/'+name+'.png')} data-image-viewer aria-label={'Enlarge '+title}><img loading="lazy" width="1265" height={[557,515,519,485][i]} src={local('images/cloud-core/'+name+'.png')} alt={'Grafana · '+title+'. '+caption}/><i set:html={icon('expand',17)}/></a>
+ <figcaption><h4>{title}</h4><p>{caption}</p>
+ <a href={repo+'/docs/images/dashboards/'+file+'.png'} target="_blank" rel="noopener noreferrer">Original capture <Fragment set:html={icon('out',14)}/></a></figcaption>
+ </figure>)}</div></div>}
+{section==='performance'&&<div class="fog cc-test">
+ <div class="cc-caption"><h3>Uplink throughput (Mbit/s)</h3></div>
+ <div class="cc-chart"><b>Devices</b><b>All devices combined</b><b>Typical device</b>
+ {rates.map(([n,total,per])=><><span>{n}</span>{[total,per].map((rate,j)=><div class={j===1?'per':'total'}><strong>{rate.toFixed(2)}</strong><span><i style={'width:'+rate/120*100+'%'}></i></span></div>)}</>)}
+ </div>
+ <p class="cc-note">Each row shows the median of three runs. The typical device rate is the median across devices within each run. Both columns use the same scale.</p>
+ <div class="cc-summary"><b>Per-device throughput</b><p>With five devices, the two enterprise connections joined the three internet connections. Combined throughput rose from {rates[1][1].toFixed(2)} to {rates[2][1].toFixed(2)} Mbit/s. The median per device fell from {rates[1][2].toFixed(2)} to {rates[2][2].toFixed(2)} Mbit/s.</p></div>
+</div>}
+{section==='recovery'&&<div class="fog" data-panels>
+ <div class="cc-caption"><h3>Recovery after Pod deletion</h3><div class="cc-switch enhanced" role="group" aria-label="Removed function">{modes.map((f,i)=><button aria-pressed={i===2?'true':'false'}>{f}</button>)}</div></div>
+ {modes.map((f,i)=><div data-panel data-panels>
+ <div class="cc-caption"><b>{['Access and Mobility Management Function','Session Management Function','User Plane Function'][i]}</b><div class="cc-switch enhanced" role="group" aria-label="Trial">{[1,2,3].map(k=><button aria-pressed={k===2?'true':'false'}>Trial {k}</button>)}</div></div>
+ {trials.filter(t=>t.name===f).map(t=><div data-panel class="cc-clock">
+ <span class="cc-meta">{f} · Trial {t.run} · First eight seconds</span>
+ <div class="cc-axis"><i style={'left:'+t.detected/8*100+'%'}></i><i style={'left:'+t.ready/8*100+'%'}></i></div>
+ <div class="cc-ticks"><span>Detected · {t.detected.toFixed(3)} s</span><span>Pod ready · {t.ready.toFixed(3)} s</span></div>
+ <span class="cc-meta">Deletion to service validation</span>
+ <div class="cc-times"><span style={'width:'+9000/t.repaired+'%'}>Observation</span><span>Assisted repair and checks</span></div>
+ <div class="cc-ticks"><span>0 s</span><span style={'position:absolute;left:'+9000/t.repaired+'%;transform:translateX(-50%)'}>90 s</span><span>{t.repaired.toFixed(3)} s</span></div>
+ <div class="cc-summary"><b>{t.disrupted.toFixed(3)} s of path disruption</b><p>This interval starts when a probe first reports fewer than five working paths. It ends when all five respond again. The longer validation clock includes the observation window, repair and final checks.</p></div>
+ </div>)}</div>)}
+</div>}
+{section==='reference'&&<div class="fog cc-trail" data-panels>
+ <div class="cc-stack enhanced" role="group" aria-label="Implementation area">{trail.map(([label,sym],i)=><button aria-pressed={i===0?'true':'false'}><Fragment set:html={icon(sym,20)}/>{label}<Fragment set:html={icon('right',16)}/></button>)}</div>
+ {trail.map(([label,,caption,file,lines])=><div data-panel><code>{file}</code><h3>{label}</h3><p>{caption}</p><a href={repo+'/'+file+(lines?'#'+lines:'')} target="_blank" rel="noopener noreferrer">View implementation <Fragment set:html={icon('out',15)}/></a></div>)}
+</div>}
+<script>
+ const root=document.querySelector<HTMLElement>('.cc')!
+ for(const box of root.querySelectorAll<HTMLElement>('[data-panels]')){
+ const buttons=Array.from(box.querySelectorAll('button')).filter(b=>b.closest('[data-panels]')===box)
+ const panels=Array.from(box.querySelectorAll<HTMLElement>('[data-panel]')).filter(p=>p.parentElement!.closest('[data-panels]')===box)
+ const select=(i:number)=>{
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ panels.forEach((p,j)=>{
+   // Keep all dashboard sizes in the grid while exposing only the selected links.
+   if(p.classList.contains('cc-capture')) p.inert=i!==j
+   else p.hidden=i!==j
+ })
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+   box.classList.add('cc-switched')
+   select(i)
+ }))
+ select(buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true'))
+ }
+ const cells=root.querySelectorAll<HTMLButtonElement>('[data-route]')
+ cells.forEach(b=>b.addEventListener('click',()=>{
+ cells.forEach(c=>c.setAttribute('aria-pressed',String(c===b)))
+ root.querySelector('#cc-dest')!.textContent=b.dataset.device!
+ root.querySelector('#cc-reason')!.textContent=b.dataset.route!
+ }))
+ root.classList.add('interactive')
+</script>

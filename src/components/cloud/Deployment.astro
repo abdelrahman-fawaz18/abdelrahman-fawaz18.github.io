@@ -1,0 +1,21 @@
+---
+import {icon} from './art.js'
+const stages=[
+ ['layers','Cluster preparation','The deployment script checks the host, Helm charts and selected profile, then creates a local kind cluster and loads the container images.'],
+ ['db','Subscriber provisioning','A Kubernetes Job stores each device’s credentials in MongoDB. Each device waits for its subscriber record before starting.'],
+ ['core','Service startup','The base station connects to the AMF. Each device authenticates and requests a session, and the SMF sends forwarding rules to the UPF.'],
+ ['flow','Return routes','The script looks up the UPF Pod’s address and adds a return route on the cluster node for each network’s device address pool.'],
+ ['pulse','Monitoring','Helm installs Prometheus, Grafana, Alloy and Loki. A probe on each device checks whether its server responds over the mobile tunnel.'],
+ ['shield','Service validation','The validator checks registration, unique session addresses and traffic in both directions. Each device must reach only its assigned server.']
+]
+---
+<div class="fog cc-deployment">
+ <div class="cc-caption"><h3>Default deployment</h3></div>
+ <ol class="cc-stages">{stages.map(([symbol,name,body])=><li>
+ <span class="cc-mark"><Fragment set:html={icon(symbol,22)}/></span><div><h4>{name}</h4><p>{body}</p></div></li>)}</ol>
+ <div class="cc-profiles"><h4>Deployment profiles</h4>
+ <div class="cc-profile-row"><code>default</code><span>Five devices on two networks with monitoring</span></div>
+ <div class="cc-profile-row"><code>core-only</code><span>The same mobile network without the monitoring release</span></div>
+ <div class="cc-profile-row"><code>resource-limited</code><span>Core only with a smaller memory reservation for MongoDB</span></div>
+ <div class="cc-profile-row"><code>single-ue</code><span>One device and one network for tracing an individual connection</span></div></div>
+</div>

@@ -11,6 +11,7 @@ const standalone = '/work/5g-standalone-deployment/';
 const uplink = '/work/ev-connectivity-qos/';
 const projectPreviews = new Map([
   [standalone, { cover: '5g-standalone-deployment.webp', image: '/images/5g-standalone-deployment/social-preview.png' }],
+  ['/work/cloud-native-5g/', { cover: 'cloud-platform-overview-tools.webp', image: '/images/covers/cloud-platform-overview-tools.webp' }],
   [uplink, { cover: 'ev-qos-framework-tools.webp', image: '/images/ev-uplink/social.png' }],
 ]);
 for (const route of projectPreviews.keys()) {
