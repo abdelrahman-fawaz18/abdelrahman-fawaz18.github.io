@@ -1,0 +1,321 @@
+.cc{--gold:#fed29b;--sky:#a4dcfe;--mint:#b7edcd;--dim:#c7beb4;--edge:#e6ecfa29;--space:clamp(18px,3vw,38px);color:var(--bone);font-size:17px;line-height:1.58;letter-spacing:-.01em}
+.cc :is(h1,h2,h3,h4){font-weight:630;line-height:1.12;margin:0;letter-spacing:-.036em}
+.cc button,.cc a{font:inherit;color:inherit}
+.cc a{display:inline-flex;align-items:center;gap:9px}
+.cc button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:8px 14px;border:1px solid transparent;background:transparent;cursor:pointer;line-height:1.25}
+.cc :is(div,section,figure,li,button,a){min-width:0}
+.cc p{color:var(--dim)}
+.cc-opening{display:grid;grid-template-columns:1fr 1.08fr;gap:5%;align-items:center;padding:clamp(40px,5vw,74px) 0 62px}
+.cc .cc-back{color:var(--muted);text-decoration:none;margin-bottom:28px;font-size:15px}
+.cc-back svg{transform:rotate(180deg)}
+.cc h1{font-size:clamp(42px,4.55vw,65px);letter-spacing:-.057em;margin-bottom:23px;line-height:1.045}
+.cc-opening img{width:100%;border-radius:23px}
+.cc-opening>a{cursor:zoom-in}
+.cc-opening p{font-size:clamp(17px,1.45vw,21px)}
+.cc-links,.cc-caption,.cc-nav,.cc-nav div,.cc-switch,.cc-ticks{display:flex;align-items:center;gap:14px}
+.cc-links{gap:12px 25px;flex-wrap:wrap;margin-top:25px;color:#d4c5b5;font-size:15px;font-weight:530}
+.cc-links a:hover,.fog a:hover{color:white}
+.cc-links .arrow{width:15px;height:15px}
+.cc-opening .cc-links{font-size:16px;color:var(--bone)}
+.cc-opening .home-action{padding:14px 22px;gap:16px}
+.cc-opening .home-action svg{transform:rotate(90deg)}
+.cc-nav{position:sticky;top:0;z-index:10;border-block:1px solid var(--line);background:#111111f5;backdrop-filter:blur(20px)}
+.cc-nav div{position:relative;flex:1;gap:clamp(20px,3.2vw,50px);overflow:auto;scrollbar-width:none}
+.cc-nav a{white-space:nowrap;flex:none;line-height:1.45;text-decoration:none;font-size:16px;color:var(--muted);padding:17px 0 15px;border-bottom:2px solid transparent;font-weight:550}
+.cc-nav a:focus-visible{outline-offset:-2px}
+.cc-nav>a{font-size:22px;padding:0 4px}
+.cc-nav a[aria-current],.cc-nav a:hover{color:var(--creme);border-color:#e6c5a8}
+.cc-section{scroll-margin-top:55px;padding:56px 0 52px}
+.cc-section+.cc-section{border-top:1px solid var(--line)}
+.cc h2{font-size:clamp(31px,3.2vw,44px);letter-spacing:-.05em}
+.cc-intro,.cc-after{max-width:88ch;margin:16px 0 26px;font-size:18px}
+.cc-after{margin:23px 0 0;font-size:17px}
+.fog{--dim:#d3dfe8;position:relative;padding:var(--space);color:#f4f7f9;background:radial-gradient(at 8% 0,#2d587ab8,transparent 58%),radial-gradient(at 100% 97%,#593e688a,transparent 60%),linear-gradient(145deg,#112a34be,#1d2632a1);border:1px solid #c5e9ff50;backdrop-filter:blur(18px);border-radius:26px;box-shadow:inset 0 1px 2px #d4e9fa30,0 18px 48px #080b0e44;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+@media(max-width:900px){.cc-opening{grid-template-columns:1fr;gap:29px;padding:26px 0 45px}
+.cc-opening h1{font-size:clamp(40px,6vw,56px)}
+.cc-nav a{font-size:15px}
+}
+@media(max-width:700px){.cc{--space:17px;font-size:16px}
+.fog{border-radius:20px}
+.cc-opening h1{font-size:clamp(34px,8.9vw,46px)}
+.cc-opening .cc-links{font-size:14px;gap:12px}
+.cc-opening .home-action{padding:12px 16px;gap:9px}
+.cc-opening img{border-radius:15px}
+.cc-nav{gap:6px}
+.cc-nav div{gap:22px}
+.cc-nav a{padding:15px 0 13px}
+.cc-nav>a{font-size:20px}
+.cc-section{padding:36px 0}
+.cc h2{font-size:clamp(29px,6.4vw,36px)}
+}
+
+
+.wrist{--lim:#cbf29a;--pcm:#97dfc7;--peach:#ffbd82;--bdr:#d9f0de32;--dim:#ccc4bb}
+.wrist .fog{--dim:#c1d4cf;background:radial-gradient(ellipse at 5% -8%,#285f4ea1,transparent 65%),radial-gradient(ellipse at 105% 110%,#50603373,transparent 63%),linear-gradient(133deg,#112522bd,#121e1dee);border-color:#bdedd53c;margin:0;line-height:1.5}
+.wrist .cc-opening .home-action{background:radial-gradient(ellipse at 70% 120%,#f2ca976e,transparent 55%),linear-gradient(115deg,#192731,#4e1e24 67%,#58222b);border:1px solid #d2c2b25e;border-radius:60px;text-decoration:none;font-weight:600}
+.wrist .cc-opening img{height:auto}
+.wrist h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.035em}
+.wrist h4{font-size:clamp(18px,1.58vw,22px);line-height:1.24}
+.wrist p{margin:12px 0 0}
+.wrist .cc-intro{margin:15px 0 29px}
+.wrist .cc-after{margin-top:24px}
+.wrist .diagram,.wrist .wbgrid,.wrist .chartrow,.wrist .evalbox,.wrist .sleepwrap,.wrist .steps,.wrist .wmrow{display:grid;align-items:center}
+.wrist .diagram{grid-template-columns:1.15fr .23fr .77fr .23fr 1.15fr}
+.wrist .lanes{display:grid;gap:13px}
+.wrist .branch,.wrist .brain{border:1px solid var(--bdr);background:linear-gradient(120deg,#e2fff309,#d6fff407);box-shadow:inset 0 1px 1px #edf4f312,0 8px 19px #0001;border-radius:19px}
+.wrist .branch{display:flex;gap:16px;padding:17px;align-items:center;min-height:93px;position:relative}
+.wrist .branch h4{font-size:clamp(17px,1.5vw,21px)}
+.wrist .branch>div:first-child{color:var(--lim);flex:none;display:grid;place-items:center}
+.wrist .outputs .branch>div:first-child{color:var(--peach)}
+.wrist :is(.branch,.brain) span,.wrist .sleepstats span{color:var(--dim);font-size:15px;display:block;margin-top:3px}
+.wrist .brain{text-align:center;padding:34px 11px;background:radial-gradient(ellipse at 50% 0%,#bbffaa20,transparent 80%),#8be0c00b;border-color:#c2f3ce57;border-radius:24px}
+.wrist .silicon{color:#9ee4d0;margin-bottom:17px}
+.wrist .bridge{height:213px;position:relative;background:linear-gradient(#98c2ac,#98c2ac) center / 100% 1px no-repeat}
+.wrist .bridge:before{content:'';position:absolute;inset:0 50% 0 0;border:1px solid #98c2ac;border-left:none;border-radius:0 14px 14px 0}
+.wrist .brain+.bridge:before{inset:0 0 0 50%;transform:rotate(180deg)}
+.wrist .bridge:after{content:'';position:absolute;right:1px;top:50%;width:7px;height:7px;border:solid #98c2ac;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.wrist small{color:var(--pcm);font-weight:650;letter-spacing:.09em;text-transform:uppercase;font-size:13px}
+.wrist .bridge small{display:none}
+.wrist .cc-links a:not(.home-action){text-decoration:underline;text-underline-offset:4px;text-decoration-color:#e2c7a780}
+.wrist figcaption,.wrist .plothead,.wrist .control,.wrist .keyline,.wrist .progresslabel,.wrist .item h4{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wrist figcaption{margin:0 0 25px}
+.wrist .seg{display:inline-flex;border:1px solid var(--bdr);border-radius:40px;padding:4px;background:#101d1961}
+.wrist .seg button{color:#ceded9;font-weight:520;font-size:15px;border-radius:40px;padding:9px 15px}
+.wrist .seg button:is(:hover,[aria-pressed=true]){background:#bbf2d11f;border-color:#a3e1be80;color:#fff;box-shadow:inset 0 1px 3px #ffffff16}
+.wrist .wbgrid{grid-template-columns:1.2fr 1fr;gap:6%}
+.wrist :is(#board,#plot,#bars) svg{width:100%;height:auto;display:block}
+.wrist .keyline{justify-content:center;gap:10px 30px;margin-top:8px}
+.wrist .key{font-size:14px;display:inline-flex;align-items:center;gap:8px;color:var(--dim)}
+.wrist .dot{height:9px;width:9px;border-radius:50%;background:var(--lim)}
+.wrist .dot.copper{background:var(--peach)}
+.wrist .plothead .dot{height:0;border-top:2px solid var(--lim);border-radius:0;width:18px;background:none}
+.wrist .plothead .copper{border-top:2px dashed var(--peach)}
+.wrist .item{margin-top:17px;padding-top:17px;border-top:1px solid var(--bdr)}
+.wrist .item p{margin-top:6px}
+.wrist code{color:var(--lim);font:500 17px Consolas,monospace}
+.wrist .wmrow{grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+
+
+.wrist .zoom{cursor:zoom-in}
+.wrist .steps{grid-template-columns:repeat(3,1fr);align-items:start;gap:4%;margin-bottom:34px}
+.wrist .steps>div{padding-top:16px;border-top:1px solid var(--bdr)}
+.wrist .steps h3{font-size:22px;margin-top:7px}
+.wrist .steps small{color:#d6c2a8}
+.wrist .plothead{justify-content:flex-start;border-top:1px solid var(--bdr);padding-top:20px}
+.wrist .plothead a{font-size:14px;margin-left:auto;overflow-wrap:anywhere}
+.wrist .chartrow{grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:4%;margin-top:20px}
+.wrist .control{font-size:14px;color:#d5e5df;flex-wrap:nowrap;gap:10px;margin:15px 0 0}
+.wrist input[type=range]{min-width:25px;flex:1;accent-color:var(--lim);cursor:pointer}
+.wrist .valuecard{padding:21px;background:#04171265;border:1px solid var(--bdr);border-radius:19px}
+.wrist .stat,.wrist .value strong{font-weight:550;font-size:clamp(35px,4vw,56px);letter-spacing:-.057em;color:var(--lim);line-height:1.25}
+.wrist .valuecard p,.wrist .note{font-size:15px;line-height:1.5}
+.wrist .note{margin-top:24px;border-top:1px solid var(--bdr);padding-top:19px}
+.wrist #pairs{min-height:3em}
+.wrist .evalbox,.wrist .sleepwrap{grid-template-columns:1.1fr 1fr;gap:7%}
+.wrist :is(.evalbox,.sleepwrap) h3{margin-top:11px}
+.wrist .mtx{width:100%;text-align:center;margin:12px -4px 12px;border-spacing:6px;border-collapse:separate}
+.wrist .mtx th{font-size:16px;line-height:1.24;font-weight:500;color:#dce8e1}
+.wrist .mtx th:first-child{text-align:left}
+.wrist .mtx td{width:38%;padding:13px 7px;font-size:clamp(24px,2.6vw,37px);font-weight:550;letter-spacing:-.045em;color:var(--peach);background:#ffae7d0d;border:1px solid #ffbf981a;border-radius:12px}
+.wrist .mtx tbody tr:first-child td:first-of-type,.wrist .mtx tbody tr:last-child td:last-child{color:var(--lim);background:#cffdb51c;border-color:#b0e59742}
+.wrist .value{display:flex;align-items:center;gap:28px;padding:25px 0;border-bottom:1px solid var(--bdr)}
+.wrist .value strong{min-width:3.15em}
+.wrist .value+.value strong{color:#98e2cd}
+.wrist .sleepwrap{background:radial-gradient(ellipse at 0% 0%,#264257ae,transparent 85%),linear-gradient(115deg,#161f24c4,#152521de)}
+.wrist .formula{margin-top:18px;color:#d8f7df;font-size:16px;font-weight:550}
+.wrist .progresslabel{margin-top:24px;gap:9px}
+.wrist .progresslabel strong{font-size:clamp(26px,2.5vw,35px);letter-spacing:-.035em;font-weight:530}
+.wrist .meter{border-radius:9px;overflow:hidden;height:12px;background:#ffffff17;margin:6px 0 9px}
+.wrist .meter i{display:block;height:100%;background:linear-gradient(90deg,#80d2be,#cded98);border-radius:inherit}
+.wrist .sleepstats>div:last-child i{background:linear-gradient(90deg,#7796d5,#9cdded)}
+.wrist .papers{margin-top:32px;border-radius:22px;background:#ede7db;color:#212523;padding:6px var(--space)}
+.wrist .papers article{display:grid;grid-template-columns:20% 1fr;border-bottom:1px solid #27363138;padding:30px 0;gap:12px}
+.wrist .papers article:last-child{border:0}
+.wrist .papers small{color:#704146}
+.wrist .papers p{color:#514f48;margin:9px 0 5px}
+.wrist .papers h3{font-size:clamp(20px,1.9vw,26px);line-height:1.24}
+.wrist .papers a{text-decoration:none}
+.wrist .papers a:hover{text-decoration:underline}
+.wrist .papers span{font-size:15px;color:#555849;overflow-wrap:anywhere}
+@media(max-width:1000px){.wrist .branch{padding:13px;gap:10px}
+.wrist .diagram{grid-template-columns:1fr .13fr .69fr .13fr 1fr}
+.wrist .wbgrid{gap:4%;grid-template-columns:1fr 1fr}
+.wrist .steps{gap:17px}
+}
+@media(max-width:850px){.wrist .wbgrid,.wrist .chartrow,.wrist .evalbox,.wrist .sleepwrap,.wrist .wmrow{grid-template-columns:100%;gap:28px}
+.wrist #board{max-width:565px;margin:auto}
+.wrist .valuecard{width:100%;max-width:470px;margin:auto}
+.wrist .steps{grid-template-columns:100%}
+.wrist .diagram{grid-template-columns:1fr;gap:0}
+.wrist .lanes{grid-template-columns:repeat(3,1fr)}
+.wrist .branch{display:block;text-align:center;min-height:0}
+.wrist .branch h4{margin-top:8px}
+.wrist .bridge{height:33px;background:linear-gradient(#98c2ac,#98c2ac) center / 1px 100% no-repeat}
+.wrist .bridge:before{display:none}
+.wrist .bridge:after{top:auto;bottom:2px;right:50%;transform:translateX(50%) rotate(135deg)}
+.wrist .brain{padding:17px}
+.wrist .silicon{margin:0}
+.wrist .silicon svg{height:53px}
+.wrist .papers article{grid-template-columns:1fr;gap:9px}
+}
+@media(max-width:600px){.wrist .lanes{grid-template-columns:1fr;gap:8px}
+.wrist .branch{display:flex;text-align:left;padding:11px 14px;gap:14px}
+.wrist .branch h4{margin:0}
+.wrist .branch span{font-size:14px;margin:0}
+.wrist .seg{max-width:100%}
+.wrist .seg button{font-size:13px;line-height:1.3;padding:8px 10px}
+.wrist .plothead{gap:12px}
+.wrist #trials{border-radius:24px}
+.wrist #trials button{padding:8px;flex:1}
+.wrist .plothead a{margin-left:0}
+.wrist .control{gap:4px;font-size:13px}
+.wrist .seg button{min-width:0}
+.wrist .valuecard{padding:15px}
+.wrist .value{gap:15px}
+.wrist .mtx th{font-size:14px}
+.wrist .cc-intro{font-size:17px}
+.wrist .keyline{gap:10px}
+.wrist .key{font-size:13px;gap:5px}
+.wrist .papers article{padding-block:23px}
+}
+
+.wrist .cc-opening h1{font-size:clamp(34px,3.68vw,53px);text-wrap:balance;line-height:1.095}
+.wrist .cc-opening p{max-width:52ch}
+.wrist #record{font-size:14px}
+@media(max-width:900px){.wrist .cc-opening h1{font-size:clamp(34px,5.9vw,48px)}
+}
+@media(max-width:560px){.wrist .cc-opening h1{font-size:clamp(31px,8vw,41px)}
+}
+
+
+.wrist .wmrow{align-items:stretch;gap:20px}
+.wrist .instrument{display:flex;flex-direction:column;gap:20px;padding:clamp(18px,2.2vw,32px);border-radius:22px}
+.wrist .instrument :is(span,p,td,th,output,text,strong,h3,small),.wrist .small-trace text,.wrist .signal text{user-select:text;-webkit-user-select:text}
+.wrist .instrument figcaption{margin:0;flex-wrap:nowrap}
+.wrist .instrument h3{font-size:clamp(22px,2vw,28px);margin:5px 0 0}
+.wrist .wideview,.wrist #close-monitor{border:1px solid #caefdf50;color:#e1f1e7;border-radius:50%;padding:9px;flex-shrink:0;background:#132423b3}
+.wrist .wideview:hover,.wrist #close-monitor:hover{background:#3e584d}
+.wrist .port{margin-block:auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wrist .inflow{display:grid;grid-template-columns:29% 6.5% 29% 6.5% 29%;align-items:center;width:100%}
+.wrist .wirebox{background:linear-gradient(#baffde0d,#13302722);border:1px solid #b9f8dc4a;border-radius:14px;text-align:center;padding:14px 1px}
+.wrist .wirebox strong{font-size:clamp(14px,1.17vw,18px);font-weight:610;line-height:1.25}
+.wrist .wirebox span,.wrist .sensorVals span{display:block;color:var(--dim);font-size:14px}
+.wrist .outflow strong{color:#cfe4d8}
+.wrist .route,.wrist .downarrow,.wrist .branchout span{height:1px;background:#91d4ba;position:relative}
+.wrist .route:after,.wrist .downarrow:after,.wrist .outflow .wirebox:before{content:'';width:6px;height:6px;position:absolute;border:solid #94d6bc;border-width:1.4px 1.4px 0 0;right:2px;top:50%;transform:translateY(-50%) rotate(45deg)}
+.wrist .downarrow{width:35.5%;height:33px;background:transparent;align-self:flex-end;margin-right:14.5%;border:solid #91d4ba;border-width:0 1px 0 0;border-radius:0 0 9px 0;clip-path:inset(0 -5px 0 -8px)}
+.wrist .downarrow:before{content:'';position:absolute;width:100%;height:17px;border-left:1px solid #91d4ba;border-top:1px solid #91d4ba;bottom:0;left:0}
+.wrist .downarrow:after{left:0;top:auto;bottom:1px;transform:translateX(-45%) rotate(135deg)}
+.wrist .downarrow{border:0;border-radius:0;background:linear-gradient(#91d4ba,#91d4ba) top right/1px 16px no-repeat}
+.wrist .sensorVals{display:grid;grid-template-columns:1fr 1fr;border:1px solid #c4ffa14a;border-radius:16px;text-align:center;background:linear-gradient(128deg,#befb9f18,#a6ecde0a);width:82%;padding:17px 0}
+.wrist .sensorVals strong{display:block;font-size:clamp(21px,2.25vw,32px);line-height:1.36;letter-spacing:-.04em;color:var(--lim);font-weight:550}
+.wrist .sensorVals div+div{border-left:1px solid var(--bdr)}
+.wrist .sensorVals div+div strong{color:#aae7da}
+.wrist .branchout{position:relative;height:40px;width:71%}
+.wrist .branchout span{margin:auto;display:block;width:1px;height:100%}
+.wrist .branchout:before{content:'';position:absolute;inset:45% 0 0;border:solid #91d4ba;border-width:1px 1px 0;border-radius:8px 8px 0 0}
+.wrist .outflow .wirebox{position:relative}
+.wrist .outflow .wirebox:before{right:50%;top:-8px;transform:translateX(50%) rotate(135deg)}
+.wrist .wmfoot{border-top:1px solid var(--bdr);padding-top:15px;margin-top:auto}
+.wrist .wmfoot p{font-size:15px}
+.wrist .toolbar,.wrist .plotlabel,.wrist .axis-key,.wrist .elapsed-time,.wrist .tracekey{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+
+.wrist .toolbar>span,.wrist .tracekey,.wrist .elapsed-time{font-size:14px;color:var(--dim)}
+.wrist .walkplot{width:100%;height:107px;cursor:crosshair}
+.wrist .walkplot text{cursor:text}
+.wrist .walkplot svg,.wrist .small-trace svg{display:block;width:100%;height:100%;overflow:visible}
+.wrist #gyrChart{height:123px}
+.wrist .plotlabel{font-weight:570;font-size:15px}
+.wrist .axis-key span:before{content:'';display:inline-block;vertical-align:2px;margin-right:5px;width:8px;height:8px;border-radius:10px;background:currentColor}
+.wrist .axis-key span:first-child,.wrist .readouts thead th:nth-child(2){color:#cbf29a}
+.wrist .axis-key span:nth-child(2),.wrist .readouts thead th:nth-child(3){color:#ffbd82}
+.wrist .axis-key span:last-child,.wrist .readouts thead th:nth-child(4){color:#92caff}
+.wrist .elapsed-time{margin-top:6px}
+.wrist #moment{color:#d4ffca;font-weight:600}
+.wrist #rowChoice{margin:4px 0 -4px;width:100%;accent-color:var(--lim);cursor:pointer}
+.wrist .readouts{width:100%;table-layout:fixed;font-size:15px;border-collapse:collapse;text-align:right}
+.wrist .readouts th{text-align:inherit;font-weight:510;color:#d1dfd9}
+.wrist .readouts th:first-child{text-align:left;width:31%}
+.wrist .readouts :is(td,th){padding-block:2px}
+.wrist #monitor-dialog{width:min(900px,95vw);max-width:none;max-height:94dvh;padding:0;border:0;background:#0b1714;color:inherit;border-radius:22px;position:fixed;margin:auto;overflow:auto}
+.wrist #monitor-dialog::backdrop{background:#050806c7;backdrop-filter:blur(8px)}
+.wrist #monitor-dialog .wideview{display:none}
+.wrist #monitor-dialog .instrument{padding:clamp(17px,4vw,38px)}
+.wrist #monitor-dialog figcaption{padding-right:40px}
+.wrist #close-monitor{position:absolute;top:20px;right:20px;z-index:2;width:38px;height:38px}
+.wrist #monitor-dialog .walkplot{height:clamp(135px,20vh,215px)}
+.wrist #monitor-dialog #gyrChart{height:clamp(152px,22vh,235px)}
+.wrist #monitor-dialog .port{max-width:685px;width:100%;align-self:center}
+.wrist .motion-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.wrist .motion-examples>div+div{position:relative}
+.wrist .motion-examples>div+div:before{content:'';position:absolute;inset:0 auto 0 -6%;width:1px;background:var(--bdr)}
+.wrist .small-trace{height:135px;margin:10px 0 13px}
+.wrist .tracekey{border-radius:10px;background:#9fb9ab13;padding:7px 11px}
+.wrist .motion-examples p,.wrist .stageRows p{font-size:16px}
+.wrist .methodTitle{margin:39px 0 21px}
+.wrist .steps h3{font-size:21px;line-height:1.25}
+.wrist .steps p{font-size:16px}
+.wrist .steps small{letter-spacing:.055em}
+.wrist .motion-traces figcaption>span,.wrist .stagehead span{font-size:15px;color:var(--dim)}
+.wrist .sleepGuide{background:radial-gradient(ellipse at 12% 0%,#2a465fa8,transparent 85%),linear-gradient(115deg,#171c27e8,#142327eb)}
+.wrist .stageRows>div{display:grid;grid-template-columns:20% 32% 1fr;gap:3%;align-items:center;padding:20px 0;border-top:1px solid var(--bdr)}
+.wrist .stageRows h4 small{display:block;color:#b1cbdb;font-size:12px;margin-top:6px;font-weight:540;letter-spacing:.055em}
+.wrist .stageRows .stagehdr{color:#afdbc9;font-size:15px;font-weight:600;border:none;padding:0 0 11px}
+.wrist .stageRows p,.wrist .sleepGuide .note{margin:0}
+.wrist .stageRows p:last-child{color:#edf2f3}
+.wrist .stageRows h4{border-left:3px solid var(--stage,#f5c994);padding-left:14px}
+.wrist .stageRows>div:nth-child(3){--stage:#a7e0f3}
+.wrist .stageRows>div:nth-child(4){--stage:#9ca9fa}
+.wrist .stageRows>div:nth-child(5){--stage:#cfb4ed}
+.wrist .method-pair{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:25px}
+.wrist .method-pair p{font-size:16px}
+@media(max-width:990px){.wrist .wmrow{grid-template-columns:100%}
+.wrist .wirebox strong{font-size:16px}
+.wrist .sensorVals strong{font-size:27px}
+.wrist .wmrow .instrument{padding:23px}
+.wrist .motion-traces{padding:20px}
+.wrist .motion-examples{gap:3%}
+.wrist .motion-examples>div+div:before{left:-4.8%}
+}
+@media(max-width:800px){.wrist .stageRows .stagehdr{display:none}
+.wrist .stageRows>div,.wrist .method-pair,.wrist .motion-examples{grid-template-columns:100%;gap:12px}
+.wrist .stageRows h4 small{display:inline-block;margin:0 0 0 9px}
+.wrist .motion-examples>div+div:before{display:none}
+.wrist .motion-examples>div+div{border-top:1px solid var(--bdr);margin-top:12px;padding-top:23px}
+.wrist .small-trace{max-width:100%}
+}
+@media(max-width:560px){.wrist .wmrow .instrument,.wrist .motion-traces{padding:16px}
+.wrist .wirebox{font-size:12px;padding:11px 1px;border-radius:9px}
+.wrist .wirebox strong{font-size:clamp(10px,3.15vw,14px)}
+.wrist .wirebox span{font-size:clamp(10px,2.87vw,13px)}
+.wrist .sensorVals{padding:10px 0;width:98%}
+.wrist .sensorVals strong{font-size:21px}
+.wrist .toolbar{gap:6px}
+.wrist .toolbar>span,.wrist .elapsed-time{font-size:13px}
+.wrist .readouts{font-size:13px}
+.wrist .stageRows h4 small{font-size:11px}
+.wrist .readouts th:first-child{width:29%}
+.wrist .plotlabel{font-size:14px}
+.wrist .methodTitle{margin-top:32px}
+}
+
+.wrist .stagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.wrist .method-pair+.cc-links{margin-top:28px}
+.wrist .fog+.method-pair+.cc-links{margin-top:28px}
+.wrist #rowChoice{box-sizing:border-box}
+.wrist dialog .instrument{isolation:isolate}
+.wrist .plothead .seg{flex-shrink:0}
+.wrist .small-trace svg{overflow:visible}
+.wrist .motion-examples h4{font-size:20px}
+.wrist #trials{flex-wrap:nowrap}
+.wrist #rowChoice{margin:4px 0 -4px 30px;width:calc(100% - 33px)}
+.wrist .signal .plothead:has(#motion-channel){gap:12px}
+.wrist .signal p.note,.wrist .sleepGuide .note{color:#c6d5d0}
+.wrist .stagehead{margin-bottom:17px}
+.wrist .motion-traces,.wrist .sleepGuide,.wrist .signal,.wrist .wmrow{scroll-margin-top:85px}
+@media(max-width:410px){.wrist .signal .plothead .seg button{font-size:12px;padding:8px}
+.wrist .signal .plothead .seg{max-width:100%}
+.wrist .signal .plothead{column-gap:8px}
+.wrist .instrument h3{font-size:20px}
+}

@@ -1,0 +1,534 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+import { local } from '../../lib/urls';
+import '../../styles/wearable.css';
+
+const project = projects.find(p => p.slug === 'wearable-health-monitoring')!;
+const cover = project.coverImage!;
+const monitorRepo = project.repository!;
+const fallRepo = 'https://github.com/abdelrahman-fawaz18/wearable-fall-detection';
+const description = 'A Raspberry Pi wrist sensor board for remote monitoring, motion analysis, fall detection and sleep tracking.';
+---
+<BaseLayout active="work" title={project.title + ' | Abdelrahman Elsayed'} description={description} socialPreview={cover}>
+<article class="cc wrist" id="top">
+  <header class="cc-opening">
+    <div>
+      <a class="cc-back" href={local("work/")}>← &nbsp; All projects</a>
+      <h1>{project.title}</h1>
+      <p>A Raspberry Pi Zero W worn on the wrist records motion, skin temperature and optical pulse signals. I worked on sensor acquisition and signal processing at <span style="white-space:nowrap">E-JUST</span> and was the first author of the fall detection paper.</p>
+      <div class="cc-links">
+        <a class="home-action" href="#overview">Explore the device &nbsp; ↓</a>
+        <a href={monitorRepo} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+      </div>
+    </div>
+    <a class="zoom" href={local(cover.src)} data-image-viewer aria-label="Enlarge Wearable concept with wrist sensing, fall detection and sleep tracking"><img src={local(cover.src)} width={cover.width} height={cover.height} fetchpriority="high" alt="Wearable concept with wrist sensing, fall detection and sleep tracking" /></a>
+  </header>
+  <nav class="cc-nav" aria-label="Wearable project sections">
+    <div>
+      <a href="#overview">Overview</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#monitor">Monitoring</a>
+      <a href="#motion">Fall detection</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#sleep">Sleep</a>
+      <a href="#publications">Publications</a>
+    </div>
+    <a aria-label="Back to top" href="#main">↑</a>
+  </nav>
+  <section class="cc-section" id="overview">
+    <h2>System overview</h2>
+    <p class="cc-intro">The sensor board connects to a Raspberry Pi Zero W through a shared I²C bus. Node-RED displays readings as they arrive. Timestamped recordings support two studies with different time scales, from a one-second fall to changes in sleep over the course of a night.</p>
+    <div class="fog diagram">
+      <div class="lanes">
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 18 4 26m14-8 14 8M18 18V3m-4 5 4-5 4 5M4 20v6l6 1m16 0 6-1v-6"/><path d="M8 13 18 8l10 5v11l-10 5-10-5z" opacity=".45"/></svg>
+          </div>
+          <div>
+            <h4>Motion</h4><span>MPU9250</span>
+          </div>
+        </div>
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 21V7a4 4 0 1 1 8 0v14a7 7 0 1 1-8 0ZM18 13v13m9-19h4m-4 5h2m-2 5h4"/><circle cx="18" cy="26" r="2.3"/></svg>
+          </div>
+          <div>
+            <h4>Infrared temperature</h4><span>MLX90614</span>
+          </div>
+        </div>
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h8l4-10 5 21 4-11h9M7 12a12 12 0 0 1 22-1M6 25a14 14 0 0 0 5 5M29 25l-3 4"/></svg>
+          </div>
+          <div>
+            <h4>Optical pulse</h4><span>MAX30102</span>
+          </div>
+        </div>
+      </div>
+      <div class="bridge">
+        <small>I²C</small>
+      </div>
+      <div class="brain">
+        <div class="silicon">
+          <svg width="76" height="76" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="11" width="58" height="58" rx="9"/><rect x="19" y="19" width="42" height="42" rx="5" fill="#9deaac24"/><path transform="rotate(0 40 40)" stroke-width="3" d="M21 4v7M31 4v7M41 4v7M51 4v7M61 4v7"/><path transform="rotate(90 40 40)" stroke-width="3" d="M21 4v7M31 4v7M41 4v7M51 4v7M61 4v7"/><path transform="rotate(180 40 40)" stroke-width="3" d="M21 4v7M31 4v7M41 4v7M51 4v7M61 4v7"/><path transform="rotate(270 40 40)" stroke-width="3" d="M21 4v7M31 4v7M41 4v7M51 4v7M61 4v7"/><path d="M29 45h6v-9h6v-6h8v15h4" stroke="#cbf29a" stroke-width="2.5"/></svg>
+        </div>
+        <h3>Pi Zero W</h3><span>Python acquisition<br />Timestamped readings</span>
+      </div>
+      <div class="bridge">
+        <small>Data</small>
+      </div>
+      <div class="lanes outputs">
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="30" height="22" rx="4"/><path d="M7 20h5l3-8 5 10 3-7 5 1M11 32h14m-7-5v5"/></svg>
+          </div>
+          <div>
+            <h4>Remote monitoring</h4><span>Node-RED and MQTT</span>
+          </div>
+        </div>
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="11" r="3.4"/><path d="m10 9 8 1 4 7 8 2M9 26l5-9 7-5m-7 5-6-1-5 5m14 0 3 7m-16 4h28"/></svg>
+          </div>
+          <div>
+            <h4>Fall detection</h4><span>1 second of motion</span>
+          </div>
+        </div>
+        <div class="branch">
+          <div>
+            <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 23A13 13 0 0 1 13 5a14 14 0 1 0 15 18ZM24 4v11M19 9h10M31 16v4m-2-2h4"/></svg>
+          </div>
+          <div>
+            <h4>Sleep tracking</h4><span>100 samples per block</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cc-links">
+      <a href={monitorRepo} target="_blank" rel="noopener noreferrer">Monitoring repository ↗</a>
+      <a href={fallRepo} target="_blank" rel="noopener noreferrer">Fall detection repository ↗</a>
+      <a href="https://doi.org/10.1109/JAC-ECC54461.2021.9691431" target="_blank" rel="noopener noreferrer">System paper ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="hardware">
+    <h2>Sensor board</h2>
+    <p class="cc-intro">The two-layer board fits the 65 × 30 mm outline of the Pi. The controller sits on one side. The optical and infrared modules face the wrist so that light can reach the skin and the infrared sensor can measure its surface temperature.</p>
+    <figure class="fog">
+      <figcaption>
+        <h3>Sensor interconnect</h3>
+        <div class="seg" id="views" aria-label="Board layout">
+          <button aria-pressed="true">Exploded view</button>
+          <button aria-pressed="false">Plan view</button>
+        </div>
+      </figcaption>
+      <div class="wbgrid">
+        <div>
+          <div id="board">
+          </div>
+          <div class="keyline"><span class="key"><i class="dot lime"></i>I²C clock and data</span><span class="key"><i class="dot copper"></i>Power and ground</span>
+          </div>
+        </div>
+        <div>
+          <h3>Shared I²C bus</h3>
+          <p>GPIO 2 carries data on pin 3. GPIO 3 supplies the clock on pin 5. The Pi selects each module by its address.</p>
+          <div class="item">
+            <h4>MPU9250<code>0x68</code></h4>
+            <p>Acceleration, angular velocity and magnetic field, each measured along three axes.</p>
+          </div>
+          <div class="item">
+            <h4>MLX90614<code>0x5A</code></h4>
+            <p>The object register gives the surface reading. A second register reports ambient temperature.</p>
+          </div>
+          <div class="item">
+            <h4>MAX30102<code>0x57</code></h4>
+            <p>Red and infrared light reflected from the wrist provide signals for heart rate and blood oxygen saturation.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <div class="cc-links">
+      <a href={monitorRepo + "/blob/main/docs/hardware.md"} target="_blank" rel="noopener noreferrer">Board and register guide ↗</a>
+      <a href="https://doi.org/10.11159/icbb23.111#page=4" target="_blank" rel="noopener noreferrer">Assembled prototype · Figure 2 ↗</a>
+      <a href={fallRepo + "/blob/main/hardware/collect_mpu9250.py"} target="_blank" rel="noopener noreferrer">Acquisition program ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="monitor">
+    <h2>Remote monitoring</h2>
+    <p class="cc-intro">Each temperature message carries both readings from the MLX90614. Node-RED updates the browser, sends the payload to the debug pane and appends a CSV record. The motion flow also publishes measurements over MQTT so a separate client can receive updates.</p>
+    <div class="wmrow" id="readings">
+      <figure class="fog instrument" id="temp-panel">
+        <figcaption>
+          <div>
+            <small>Node-RED</small>
+            <h3>Infrared temperature</h3>
+          </div>
+          <button class="wideview" type="button" aria-label="Enlarge temperature message diagram" data-expand="temp-panel">
+          <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+        </figcaption>
+        <div class="port">
+          <div class="inflow">
+            <div class="wirebox"><strong>Timestamp</strong><span>Trigger read</span>
+            </div><span class="route"></span>
+            <div class="wirebox"><strong>MLX90614</strong><span>I²C · 0x5A</span>
+            </div><span class="route"></span>
+            <div class="wirebox"><strong>Function</strong><span>Format fields</span>
+            </div>
+          </div>
+          <div class="downarrow">
+          </div>
+          <div class="sensorVals">
+            <div><span>Object</span><strong>22.95 °C</strong>
+            </div>
+            <div><span>Ambient</span><strong>24.69 °C</strong>
+            </div>
+          </div>
+          <div class="branchout"><span></span>
+          </div>
+          <div class="inflow outflow">
+            <div class="wirebox"><strong>Dashboard</strong><span>Display</span>
+            </div><i></i>
+            <div class="wirebox"><strong>Debug</strong><span>Inspect</span>
+            </div><i></i>
+            <div class="wirebox"><strong>CSV file</strong><span>Append</span>
+            </div>
+          </div>
+        </div>
+        <div class="wmfoot">
+          <div class="toolbar">
+            <small>Example record</small><span>MLX_test.csv</span>
+          </div>
+          <p>The object reading measures the surface facing the sensor. The ambient reading tracks its surroundings. The dashboard, debug pane and CSV file receive the same pair of values.</p>
+        </div>
+      </figure>
+      <figure class="fog instrument" id="walk-panel">
+        <figcaption>
+          <div>
+            <small>Inertial sensing</small>
+            <h3>Walking session</h3>
+          </div>
+          <button class="wideview" type="button" aria-label="Enlarge walking session" data-expand="walk-panel">
+          <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+        </figcaption>
+        <div id="walking-graph">
+          <div class="plotlabel"><span>Acceleration · m/s²</span>
+            <div class="axis-key"><span>X</span><span>Y</span><span>Z</span>
+            </div>
+          </div>
+          <div class="walkplot" id="accChart">
+          </div>
+          <div class="plotlabel">Angular velocity · °/s</div>
+          <div class="walkplot" id="gyrChart">
+          </div>
+          <div class="elapsed-time"><span>Elapsed time (s)</span><output id="moment" for="rowChoice"></output>
+          </div>
+          <input aria-label="Inspect a recorded walking sample" id="rowChoice" type="range" min="0" value="0" step="1" />
+        </div>
+        <div class="wmfoot">
+          <table class="readouts">
+            <thead>
+              <tr><th id="rowNum" scope="col">Sample</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">m/s²</th><td></td><td></td><td></td>
+              </tr>
+              <tr><th scope="row">°/s</th><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Drag to a time or use the arrow keys to step through readings. Near 40 seconds, the wrist turns and the X and Y acceleration levels shift together.</p>
+        </div>
+      </figure>
+    </div>
+    <dialog id="monitor-dialog" aria-label="Expanded monitoring figure">
+      <button id="close-monitor" aria-label="Close expanded view" type="button">✕</button>
+      <div id="monitor-content">
+      </div>
+    </dialog>
+    <div class="cc-links">
+      <a href={monitorRepo + "/blob/main/docs/node-red.md"} target="_blank" rel="noopener noreferrer">Node-RED messages ↗</a>
+      <a href={monitorRepo + "/blob/main/data/recordings/temperature/MLX_test.csv"} target="_blank" rel="noopener noreferrer">Temperature CSV ↗</a>
+      <a href={monitorRepo + "/blob/main/docs/data.md"} target="_blank" rel="noopener noreferrer">Recording units ↗</a>
+      <a href={monitorRepo + "/blob/main/data/recordings/walking/M01_L_Wlk_Mlt.csv"} target="_blank" rel="noopener noreferrer">Walking session CSV ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="motion">
+    <h2>Fall detection</h2>
+    <p class="cc-intro">A fall and a quick change of posture can both produce a short burst of acceleration. The classifier uses the pattern of motion around the impact, including how the wrist rotates and how closely each signal resembles itself a few samples later.</p>
+    <figure class="fog motion-traces">
+      <figcaption>
+        <h3>Motion patterns at the wrist</h3><span>Acceleration along the X axis</span>
+      </figcaption>
+      <div class="motion-examples">
+        <div>
+          <h4>Falls</h4>
+          <div id="trace-fall" class="small-trace">
+          </div>
+          <div class="tracekey"><span>Forward fall</span><span>1 second</span>
+          </div>
+          <p>The impact produces a sharp peak of 5.97 g at sample 27. The wrist turns differently in forward, backward, left, right and vertical falls. The model groups all five directions into one class.</p>
+        </div>
+        <div>
+          <h4>Static postures</h4>
+          <div id="trace-rest" class="small-trace">
+          </div>
+          <div class="tracekey"><span>Lying down</span><span>1 second</span>
+          </div>
+          <p>While the wrist rests, gravity accounts for much of the acceleration. Here the X reading stays near −0.49 g. Sitting, standing and lying down can look similar when the wrist holds the same angle.</p>
+        </div>
+        <div>
+          <h4>Other movements</h4>
+          <div id="trace-walk" class="small-trace">
+          </div>
+          <div class="tracekey"><span>Walking</span><span>6 seconds</span>
+          </div>
+          <p>Arm swings produce a repeating pattern. Jogging and stair climbing also produce repeated bursts. The timing between peaks and the rotation of the wrist help distinguish a stride from an impact.</p>
+        </div>
+      </div>
+      <p class="note">The first two plots use the same vertical scale. The walking detail enlarges seconds 22–28 of the session above, with acceleration converted to g.</p>
+    </figure>
+    <h3 class="methodTitle">Preparing a one-second window</h3>
+    <div class="steps">
+      <div>
+        <small>01 · Sampling</small>
+        <h3>100 Hz to 50 Hz</h3>
+        <p>The Pi timestamps each reading. MATLAB averages consecutive pairs on each axis, so the readings at 0 and 10 ms form the first sample, then 20 and 30 ms form the next. Each channel now has 50 values per second.</p>
+      </div>
+      <div>
+        <small>02 · Dynamic events</small>
+        <h3>Locating the impact</h3>
+        <p>A one-second window slides over the recording. Summing the squared X, Y and Z acceleration values gives each window an energy score. The highest score selects the window for analysis. A sharp movement can earn a high score even during an everyday activity.</p>
+      </div>
+      <div>
+        <small>03 · Window length</small>
+        <h3>Short and sustained events</h3>
+        <p>For an event shorter than a second, the last samples are mirrored to fill the window. A long, steady posture is split into consecutive one-second windows. Each frame contains three acceleration and three rotation channels.</p>
+      </div>
+    </div>
+    <h3 class="methodTitle">Autocorrelation features</h3>
+    <p class="cc-intro">Autocorrelation measures how closely a signal follows a shifted copy of itself. At a lag of three samples, the two copies are 60 ms apart. A positive value means they tend to rise and fall together. An isolated spike can line up with a quiet interval and give a much smaller value.</p>
+    <figure class="fog signal">
+      <figcaption>
+        <h3>Wrist motion</h3>
+        <div class="seg" id="trials" aria-label="Motion example">
+          <button aria-pressed="true">Forward fall</button>
+          <button aria-pressed="false">Backward fall</button>
+          <button aria-pressed="false">Lying down</button>
+        </div>
+      </figcaption>
+      <div class="plothead">
+        <div id="motion-channel" class="seg" aria-label="Measurement">
+          <button aria-pressed="true">Acceleration</button>
+          <button aria-pressed="false">Rotation</button>
+        </div>
+        <div class="seg" id="axes" aria-label="Axis">
+          <button aria-pressed="true">X</button>
+          <button aria-pressed="false">Y</button>
+          <button aria-pressed="false">Z</button>
+        </div><span class="key"><i class="dot lime"></i>Input</span><span class="key"><i class="dot copper"></i>Shifted copy</span>
+        <a id="record" class="mono" href={fallRepo + "/blob/main/data/frames/FALL%20FRW%201.csv"} target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="chartrow">
+        <div>
+          <div id="plot">
+          </div>
+          <label class="control muted" for="point">Sample <input id="point" type="range" min="1" max="50" value="27" step="1" /><output style="min-width:8rem;text-align:right" for="point" id="pointval"></output></label>
+        </div>
+        <div class="valuecard">
+          <small>Autocorrelation &nbsp; / &nbsp; Pearson r</small>
+          <div id="coeff" class="stat">
+          </div>
+          <div id="bars">
+          </div>
+          <label for="lag" class="control">Lag <input id="lag" type="range" min="1" max="14" step="1" value="3" /><output for="lag" id="amount"></output></label>
+          <p class="muted" id="pairs" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="note">The dashed line shifts the selected signal left by the chosen lag. The bars show the correlation at each offset. The shaded tail marks the four samples outside the feature calculation.</p>
+    </figure>
+    <div class="method-pair">
+      <div>
+        <h4>Six channels and 14 time offsets</h4>
+        <p>The feature extractor uses the first 46 samples of each channel. It computes Pearson correlations at offsets of 1 through 14 samples, covering 20 to 280 ms. For a lag of three, it pairs samples 1–43 with 4–46. The resulting 84 coefficients describe the motion in one window.</p>
+      </div>
+      <div>
+        <h4>Support vector classification</h4>
+        <p>During training, labeled windows define a boundary between movements in the 84-feature space. A radial basis function kernel gives similar motion patterns more influence on each other. The implementation sets the error penalty C to 100 and the kernel parameter γ to 0.01.</p>
+      </div>
+    </div>
+    <div class="cc-links">
+      <a href={fallRepo + "/blob/main/docs/method.md"} target="_blank" rel="noopener noreferrer">Signal processing ↗</a>
+      <a href={fallRepo + "/blob/main/src/wearable_fall_detection/features.py"} target="_blank" rel="noopener noreferrer">Feature extractor ↗</a>
+      <a href={fallRepo + "/blob/main/src/wearable_fall_detection/modeling.py"} target="_blank" rel="noopener noreferrer">SVM implementation ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="evaluation">
+    <h2>Fall detection and activity recognition</h2>
+    <p class="cc-intro">The study included 30 participants. One classifier assigned a specific activity to each window. The other grouped the seven daily activities under “No fall.” Both used the same motion features.</p>
+    <div class="fog evalbox">
+      <div>
+        <small>ICBB 111 &nbsp; / &nbsp; Figure 6</small>
+        <h3>Fall detection by actual class</h3>
+        <table class="mtx">
+          <thead>
+            <tr><th>Actual</th><th>Predicted<br />fall</th><th>Predicted<br />no fall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>Fall</th><td>94%</td><td>6%</td>
+            </tr>
+            <tr><th>No fall</th><td>1%</td><td>99%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Each row totals 100%. The classifier recognized 94% of fall windows. It classified 1% of everyday activity windows as falls.</p>
+      </div>
+      <div>
+        <small>Tables 5 and 6 &nbsp; / &nbsp; Overall accuracy</small>
+        <div class="value"><strong>98.3%</strong>
+          <h4>Fall or no fall</h4>
+        </div>
+        <div class="value"><strong>87.2%</strong>
+          <h4>Eight activities</h4>
+        </div>
+        <p>If the model mistakes walking for climbing stairs, it misses the activity. In the binary task, both movements still count as “No fall.”</p>
+      </div>
+    </div>
+    <div class="cc-links">
+      <a href="https://doi.org/10.11159/icbb23.111#page=7" target="_blank" rel="noopener noreferrer">Published results ↗</a>
+      <a href={fallRepo + "/blob/main/docs/dataset.md"} target="_blank" rel="noopener noreferrer">Activities and frame structure ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="sleep">
+    <h2>Sleep tracking</h2>
+    <p class="cc-intro">Someone reading in bed can hold their wrist as still as someone in deep sleep. To distinguish those situations, the study combined movement and orientation with heart rate, skin temperature and blood oxygen saturation.</p>
+    <div class="fog sleepGuide">
+      <div class="stagehead">
+        <h3>Sleep stages and wrist signals</h3><span>Four reference labels</span>
+      </div>
+      <div class="stageRows">
+        <div class="stagehdr"><span>Reference label</span><span>Sleep physiology</span><span>What the wrist can pick up</span>
+        </div>
+        <div>
+          <h4>Awake</h4>
+          <p>Wakefulness includes quiet rest before falling asleep and periods awake during the night.</p>
+          <p>The inertial sensor picks up turns and adjustments. Quiet wakefulness can resemble light sleep when the wrist stays still.</p>
+        </div>
+        <div>
+          <h4>Light sleep<small>N1 and N2</small></h4>
+          <p>N1 is the transition into sleep. N2 is established sleep before the deeper slow-wave stage.</p>
+          <p>Movement often subsides and the pulse slows. A period of stillness with a settling heart rate gives more context than either signal alone.</p>
+        </div>
+        <div>
+          <h4>Deep sleep<small>N3</small></h4>
+          <p>Slow brain waves characterize this stage. It occurs more often early in the night.</p>
+          <p>The study observed a lower heart rate during deep sleep. That change helped distinguish two intervals that both showed little movement.</p>
+        </div>
+        <div>
+          <h4>REM sleep<small>Rapid eye movement</small></h4>
+          <p>Brain activity increases and most skeletal muscles relax. The eyes move rapidly.</p>
+          <p>The wrist can remain still while heart rate fluctuates. The study found that some REM intervals resembled light sleep in the recorded signals.</p>
+        </div>
+      </div>
+      <p class="note">Sleep laboratories use brain activity and eye movements to identify stages. This wearable estimates the stage indirectly from wrist measurements, using the reference watch’s labels for comparison.</p>
+    </div>
+    <h3 class="methodTitle">From sensor readings to labeled intervals</h3>
+    <div class="steps">
+      <div>
+        <small>01 · Measurements</small>
+        <h3>One observation per second</h3>
+        <p>The MPU9250 captures changes in motion and orientation. The MAX30102 measures reflected red and infrared light to estimate heart rate and blood oxygen saturation. The MLX90614 measures skin temperature. Temperature and oxygen saturation give the model context when pulse and motion alone overlap.</p>
+      </div>
+      <div>
+        <small>02 · Reference watch</small>
+        <h3>Matching timestamps</h3>
+        <p>Ten participants wore the prototype alongside an Amazfit T-Rex Pro. The Zepp app provided start and end times for each sleep stage. Each wrist reading inherited the label of its matching interval.</p>
+      </div>
+      <div>
+        <small>03 · Preprocessing</small>
+        <h3>100-sample blocks</h3>
+        <p>Readings with the same label were grouped into 100-second blocks. Each block gave the classifier a sustained pattern of movement, pulse, temperature and oxygen saturation, reducing the influence of brief fluctuations.</p>
+      </div>
+    </div>
+    <div class="sleepwrap fog">
+      <div>
+        <small>Model training</small>
+        <h3>Two classification tasks</h3>
+        <p>For sleep detection, light, deep and REM blocks all carry the label “asleep.” For staging, the second support vector machine (SVM) learns the three original labels from sleep blocks.</p>
+        <p>A polynomial kernel lets the SVM combine cues. The same pulse rate can occur while the wrist is moving or resting. Grid search compared kernel settings, the cost of classification errors (C) and the scaling factor (γ).</p>
+      </div>
+      <div class="sleepstats">
+        <small>ICBB 110 &nbsp; / &nbsp; Table 4</small>
+        <h3>Accuracy against watch labels</h3>
+        <div>
+          <div class="progresslabel">
+            <h4>Sleep detection</h4><strong>97.5%</strong>
+          </div>
+          <div class="meter"><i style="width:97.5%"></i>
+          </div><span>Asleep or awake</span>
+        </div>
+        <div>
+          <div class="progresslabel">
+            <h4>Sleep stage</h4><strong>67.74%</strong>
+          </div>
+          <div class="meter"><i style="width:67.74%"></i>
+          </div><span>Light, deep or REM</span>
+        </div>
+      </div>
+    </div>
+    <div class="method-pair">
+      <div>
+        <h4>Sleep efficiency</h4>
+        <p>The sleep and wake labels identify the time it took to fall asleep and any periods awake during the night. Subtracting those intervals from time in bed gives total sleep time.</p>
+        <div class="formula">Sleep efficiency = 100 × time asleep / time in bed</div>
+      </div>
+      <div>
+        <h4>Where the labels overlap</h4>
+        <p>In the study, some quiet waking intervals were labeled asleep. For the stage classifier, the most frequent error on REM intervals was a light sleep prediction. The two tasks measure different decisions, which helps explain the gap between their accuracy scores.</p>
+      </div>
+    </div>
+    <div class="cc-links">
+      <a href="https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep" target="_blank" rel="noopener noreferrer">Sleep stages · NIH ↗</a>
+      <a href="https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep?search-term=Understanding+Sleep" target="_blank" rel="noopener noreferrer">Pulse and movement · NIH ↗</a>
+      <a href="https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf#page=5" target="_blank" rel="noopener noreferrer">Study participants ↗</a>
+      <a href="https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf#page=6" target="_blank" rel="noopener noreferrer">Labeling and results ↗</a>
+      <a href="https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf#page=7" target="_blank" rel="noopener noreferrer">Confusion matrices ↗</a>
+      <a href={monitorRepo + "/blob/main/docs/sleep.md"} target="_blank" rel="noopener noreferrer">Sleep tracking guide ↗</a>
+    </div>
+  </section>
+  <section class="cc-section" id="publications">
+    <h2>Publications</h2>
+    <div class="papers">
+      <article>
+        <small>Fall detection</small>
+        <div>
+          <h3>
+          <a href="https://doi.org/10.11159/icbb23.111" target="_blank" rel="noopener noreferrer">Fall Detection Algorithm Using a Smart Wearable System for Remote Health Monitoring ↗</a></h3>
+          <p><strong>Abdelrahman Fawaz</strong>, Moaz Elsayed, Ahmed Sharshar, Mohammed S. Sayed, Ahmed H. Abd El-Malek, and Mohammed Abo-Zahhad.</p><span>ICBB 2023 &nbsp; · &nbsp; 10.11159/icbb23.111</span>
+        </div>
+      </article>
+      <article>
+        <small>Remote monitoring</small>
+        <div>
+          <h3>
+          <a href="https://doi.org/10.1109/JAC-ECC54461.2021.9691431" target="_blank" rel="noopener noreferrer">An IoT-Based Smart Wearable System for Remote Health Monitoring ↗</a></h3>
+          <p>Mohammed Abo-Zahhad, Mohammed S. Sayed, Ahmed H. Abd El-Malek, <strong>Abdelrahman Fawaz</strong>, Ahmed A. Zakaria, Ahmed E. Wahdan, Moaz Elsayed, and Aya Taghian.</p><span>Japan-Africa Conference on Electronics, Communications and Computations 2021 &nbsp; · &nbsp; 10.1109/JAC-ECC54461.2021.9691431</span>
+        </div>
+      </article>
+      <article>
+        <small>Sleep tracking</small>
+        <div>
+          <h3>
+          <a href="https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf" target="_blank" rel="noopener noreferrer">Design of Smart Wearable System for Sleep Tracking Using SVM and Multi-Sensor Approach ↗</a></h3>
+          <p>Moaz Elsayed, <strong>Abdelrahman Fawaz</strong>, Ahmed H. Abd El-Malek, Mohammed S. Sayed, Ahmed Sharshar, and Mohammed Abo-Zahhad.</p><span>ICBB 2023 &nbsp; · &nbsp; 10.11159/icbb23.110</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</article>
+</BaseLayout>
+<script>
+  import '../../scripts/wearable.js';
+</script>
