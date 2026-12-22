@@ -2,15 +2,15 @@
 layout: ../../layouts/CaseStudyLayout.astro
 slug: industrial-lab-integration
 title: ICPS lab integration & EV testbed telemetry
-summary: Validating device interfaces in the ICPS Lab and connecting Serafin’s EV motor testbed to the lab for telemetry and analysis.
+summary: Validating device interfaces in the ICPS Lab and connecting an EV motor testbed to the lab for telemetry and analysis.
 category: Industrial integration
-role: Graduate Researcher at the ICPS Lab and Wireless Systems Specialist at Solutions Serafin
-environment: ICPS Lab, Polytechnique Montréal, and Solutions Serafin’s EV motor testbed
+role: Graduate Researcher at the ICPS Lab and Wireless Systems Specialist
+environment: ICPS Lab at Polytechnique Montréal and an industrial EV motor testbed
 tools: Siemens PLC, TIA Portal, MQTT, industrial networks, and sensors
 figures:
   - file: ev-telemetry-overview.svg
-    alt: The Serafin EV motor testbed sends maintenance readings to the ICPS Lab over MQTT.
-    caption: The testbed-to-lab telemetry path as implemented at Solutions Serafin.
+    alt: An EV motor testbed sends maintenance readings to the ICPS Lab over MQTT.
+    caption: The MQTT link carries motor and sensor readings from the testbed to the ICPS Lab.
     dark: true
 ---
 
@@ -26,4 +26,4 @@ Troubleshooting required tracing a connection across device interfaces, configur
 
 ## EV testbed telemetry
 
-At Solutions Serafin, I designed and implemented the MQTT link between the EV motor testbed and the ICPS Lab. It carried readings such as current, voltage, torque, motor speed, vibration, and temperature for maintenance experiments and analysis. I worked with R&D, IT, maintenance engineers, and technicians on the testbed’s connectivity and experiment requirements.
+I designed and implemented the MQTT link between the EV motor testbed and the ICPS Lab. It carried readings such as current, voltage, torque, motor speed, vibration, and temperature for maintenance experiments and analysis. I worked with R&D, IT, maintenance engineers, and technicians on the testbed’s connectivity and experiment requirements.

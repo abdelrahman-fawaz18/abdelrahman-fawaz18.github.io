@@ -123,7 +123,7 @@ export const projects = [
   {
     slug: 'industrial-lab-integration', number: '09', title: 'ICPS lab integration & EV testbed telemetry', shortTitle: 'ICPS lab integration',
     discipline: 'industrial', category: 'Industrial integration', tools: 'Siemens PLC · TIA Portal · MQTT · Sensors',
-    description: 'Validating industrial device interfaces at the ICPS Lab and connecting Serafin’s EV motor testbed to the lab over MQTT.',
+    description: 'Validating industrial device interfaces at the ICPS Lab and connecting an EV motor testbed to the lab over MQTT.',
     cover: 'icps',
     coverImage: {
       src: 'images/covers/icps-lab-logo.webp',
