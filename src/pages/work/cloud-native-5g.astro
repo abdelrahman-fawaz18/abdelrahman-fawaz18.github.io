@@ -1,4 +1,5 @@
 ---
+import ProjectTools from '../../components/ProjectTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import Arrow from '../../components/Arrow.astro'
 import Architecture from '../../components/cloud/Architecture.astro'
@@ -54,6 +55,7 @@ const items=[
  {it.id==='overview'? <Architecture/>:it.id==='deployment'? <Deployment/>:<Service section={it.id==='monitoring'?'signals':it.id} repo={evidence}/>}
  {it.after&&<p class="cc-after">{it.after}</p>}
  <div class="cc-links">{it.links.map(([label,url])=><a href={evidence+'/'+url} target="_blank" rel="noopener noreferrer">{label} <Arrow diagonal/></a>)}</div>
+ {it.id==='reference' && <ProjectTools project="cloud" />}
  </section>)}
 </article>
 </BaseLayout>

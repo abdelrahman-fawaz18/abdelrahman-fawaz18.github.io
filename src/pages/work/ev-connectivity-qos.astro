@@ -1,4 +1,5 @@
 ---
+import ProjectTools from '../../components/ProjectTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Arrow from '../../components/Arrow.astro';
 import Results from '../../components/uplink/Results.astro';
@@ -89,6 +90,7 @@ const fits = [['Lognormal','−2,483,796','0.177','0.134'],['Gamma','−2,305,92
   <section id="research" class="ev-block">
     <div class="ev-heading"><div><p class="ev-kicker">Research</p><h2>Journal publication</h2></div><p>The article presents the traffic models, radio configuration, and uplink results.</p></div>
     <div class="ev-journal"><div><p class="ev-kicker">{article.venue.split(' · ')[0]}</p><h3>{article.title}</h3><p>{article.authors} · {article.year}</p></div><a href={article.url} {...ext}>Read the article <Arrow diagonal /></a></div>
+    <ProjectTools project="slicing" />
     <div class="ev-actions"><a href={repo+'/blob/main/docs/README.md'} {...ext}>Technical guides <Arrow diagonal /></a><a href={repo+'/blob/main/docs/reproducibility.md'} {...ext}>Reproduce the experiment <Arrow diagonal /></a><a href={local('work/')}>All projects <Arrow /></a></div>
   </section>
 </article>

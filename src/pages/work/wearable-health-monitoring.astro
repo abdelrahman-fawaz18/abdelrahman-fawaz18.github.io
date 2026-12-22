@@ -1,4 +1,5 @@
 ---
+import ProjectTools from '../../components/ProjectTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
 import { local } from '../../lib/urls';
@@ -526,6 +527,7 @@ const description = 'A Raspberry Pi wrist sensor board for remote monitoring, mo
         </div>
       </article>
     </div>
+    <ProjectTools project="wearable" />
   </section>
 </article>
 </BaseLayout>

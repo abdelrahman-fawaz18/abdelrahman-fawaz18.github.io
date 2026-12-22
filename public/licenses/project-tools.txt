@@ -1,0 +1,27 @@
+Project tools and data
+
+Tool names and marks identify the software and hardware in each project.
+The registered names and trademarks belong to their respective owners.
+
+Devicon (see devicon.txt)
+https://github.com/devicons/devicon
+Bash, CMake, Linux, Matplotlib, MongoDB, NumPy, scikit-learn, Ubuntu
+
+Wireshark mark for TShark, via Simple Icons
+https://github.com/simple-icons/simple-icons/blob/develop/icons/wireshark.svg
+
+kind
+https://github.com/kubernetes-sigs/kind/blob/main/logo/logo.svg
+
+UERANSIM
+https://github.com/aligungr/UERANSIM/blob/master/.github/logo.png
+
+Grafana Loki
+https://github.com/grafana/loki/blob/main/docs/sources/logo.png
+
+Grafana Alloy
+https://github.com/grafana/alloy/blob/main/docs/sources/assets/alloy_icon_orange.svg
+
+Python, Docker and MQTT are shared with DriveTwin. Other project marks come
+from the original portfolio illustration assets. The line symbols represent
+functions, sensor types and data sources.

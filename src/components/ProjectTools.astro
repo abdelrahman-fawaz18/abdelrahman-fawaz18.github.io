@@ -1,0 +1,132 @@
+---
+import { local, github, externalLink } from '../lib/urls';
+import { tech } from '../lib/drivetwin-tools.mjs';
+
+const source = (repo: string) => github + '/' + repo + '/blob/main/';
+const sa = source('5g-standalone-deployment');
+const cloud = source('cloud-native-5g-core-platform');
+const slicing = source('ev-maintenance-5g-qos');
+const wearable = source('iot-smart-wearable-health-monitor');
+
+const sets = {
+  standalone: {
+    groups: [
+      ['Radio and core', ['OpenAirInterface', 'Open5GS', 'MongoDB']],
+      ['Host and routing', ['Ubuntu', 'Docker', 'FRRouting']],
+      ['Probe development', ['C++', 'Python', 'CMake']],
+      ['Traffic analysis', ['tcpdump', 'TShark', 'iperf3']]
+    ],
+    note: ['The ', ['packet analysis', sa+'docs/implementation/packet-analysis.md'], ' traces a UDP request and its reply through five capture points. The ', ['failover trials', sa+'docs/verification/transport-failover.md'], ' show how quickly traffic switched to the backup route.']
+  },
+  cloud: {
+    groups: [
+      ['Cluster deployment', ['Kubernetes', 'kind', 'Docker', 'Helm']],
+      ['5G services', ['Open5GS', 'UERANSIM', 'MongoDB']],
+      ['Monitoring', ['Prometheus', 'Grafana', 'Loki', 'Alloy']],
+      ['Automation and testing', ['Bash', 'Python', 'iperf3']]
+    ],
+    note: ['The ', ['throughput measurements', cloud+'benchmarks/performance/results/per-ue.csv'], ' show how much data each device transferred per second. The ', ['recovery trials', cloud+'benchmarks/resilience/results/attempt-summary.csv'], ' track how long each service interruption lasted.']
+  },
+  slicing: {
+    groups: [
+      ['5G simulation', ['ns-3', '5G-LENA', 'C++']],
+      ['Build and automation', ['Linux', 'CMake', 'Bash']],
+      ['Results analysis', ['Python', 'NumPy', 'Matplotlib']]
+    ],
+    note: ['The ', ['traffic model', slicing+'docs/parameter-provenance.md'], ' uses vehicle records to set report sizes and timing. The ', ['simulation results', slicing+'results/README.md'], ' compare packet delivery and delay across 26 background traffic loads.']
+  },
+  wearable: {
+    groups: [
+      ['Data acquisition', ['Raspberry Pi Zero W', 'I²C', 'Python']],
+      ['Wrist sensors', ['MPU9250', 'MLX90614', 'MAX30102']],
+      ['Remote monitoring', ['Node-RED', 'MQTT']],
+      ['Signal analysis', ['MATLAB', 'NumPy', 'scikit-learn']]
+    ],
+    note: ['The ', ['sensor recordings', wearable+'docs/data.md'], ' include walking and temperature measurements. The ', ['sleep study', 'https://pdfs.semanticscholar.org/7de7/55246563b6590fd476cb21b46a5c75af6a00.pdf'], ' paired wrist readings with sleep stages from an Amazfit T-Rex Pro.']
+  }
+} as const;
+interface Props { project: keyof typeof sets }
+const { project } = Astro.props;
+const { groups, note } = sets[project];
+
+const assets: Record<string, string> = {
+  OpenAirInterface: 'openairinterface.png', Open5GS: 'open5gs.png', MongoDB: 'mongodb.svg',
+  Ubuntu: 'ubuntu.svg', Linux: 'linux.svg', FRRouting: 'frrouting.svg', 'C++': 'cpp.svg', CMake: 'cmake.svg', TShark: 'tshark.svg',
+  Kubernetes: 'kubernetes.svg', kind: 'kind.svg', Helm: 'helm.svg', UERANSIM: 'ueransim.png',
+  Prometheus: 'prometheus.svg', Grafana: 'grafana.svg', Loki: 'loki.png', Alloy: 'alloy.svg',
+  Bash: 'bash.svg', 'ns-3': 'ns-3.png', '5G-LENA': '5g-lena.png',
+  NumPy: 'numpy.svg', Matplotlib: 'matplotlib.svg', 'Raspberry Pi Zero W': 'raspberry-pi.png',
+  'Node-RED': 'node-red.svg', MATLAB: 'matlab.svg', 'scikit-learn': 'scikitlearn.svg'
+};
+const shared: Record<string,string> = tech;
+const icon = (name: string) => local('images/' + (shared[name] ? 'drivetwin/marks/' + shared[name] : 'project-tools/' + assets[name]));
+const symbols: Record<string, [string,string]> = {
+  tcpdump: ['#8ed7ef', 'M3 5h13v5H3zM8 14h13v5H8zM6 7.5h1m4 9h1M18.5 7.5h3m-20 9h3'],
+  iperf3: ['#e9c588', 'M3.5 18a10 10 0 1 1 17 0M5.5 12H7m.5-4 1 1M12 6v1.5M18 12h1M16.5 7.5l-4.5 6M14 15a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z'],
+  'I²C': ['#e3bf83', 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3'],
+  MPU9250: ['#96d7ee', 'M12 3v11L3 19m9-5 9 5M9 6l3-3 3 3M4 15l-1 4 4 1m10 0 4-1-1-4'],
+  MLX90614: ['#efb77e', 'M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0ZM12 9v7m6-11h2m-2 4h1M13.2 17a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 1 1 2.4 0Z'],
+  MAX30102: ['#efa69c', 'M2 12h5l3-9 4 18 3-9h5']
+};
+---
+<div id="tools" class="project-tools" role="region" aria-labelledby="tools-heading">
+  <h3 id="tools-heading">Tools and data</h3>
+  <div class="toolkit">
+    {groups.map(([label, names]) => (
+      <div class="family">
+        <h4>{label}</h4>
+        <ul role="list">{names.map(name => (
+          <li data-tool={name}>
+            {symbols[name] ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke={symbols[name][0]} stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={symbols[name][1]}/></svg>
+              : <img width="30" height="30" alt="" loading="lazy" src={icon(name)}/>}
+            <strong>{name}</strong>
+          </li>
+        ))}</ul>
+      </div>
+    ))}
+  </div>
+  <p>{note.map(part => typeof part === 'string' ? part : <a href={part[1]} {...externalLink(part[1])}>{part[0]}<span aria-hidden="true"> ↗</span></a>)}</p>
+</div>
+<style>
+  #tools {--divider:#eef5ff25; color:#f4eee5; margin-top:44px; scroll-margin-top:90px}
+  #tools h3,#tools h4 {margin:0; font-weight:660; color:inherit; line-height:1.13; letter-spacing:-.04em}
+  #tools h3 {font-size:clamp(23px,2.15vw,31px)}
+  #tools h4 {font-size:19px}
+  .toolkit {margin-top:24px; border-bottom:1px solid var(--divider)}
+  .family {display:grid; grid-template-columns:minmax(210px,27%) 1fr; align-items:center; gap:28px; padding:24px 0; border-top:1px solid var(--divider)}
+  #tools ul {display:flex; align-items:center; flex-wrap:wrap; list-style:none; margin:0; padding:0; gap:15px 23px}
+  #tools li {display:flex; align-items:center; gap:9px; margin:0; padding:0; line-height:1.3; font-size:16px}
+  #tools li+li {border-left:1px solid var(--divider); padding-left:22px}
+  #tools strong {color:inherit; font-size:inherit; font-weight:715; letter-spacing:-.015em}
+  #tools li :is(img,svg) {display:block; width:25px; height:25px; object-fit:contain; flex-shrink:0}
+  #tools [data-tool="Docker"] img {filter:brightness(0) invert(79%) sepia(43%) saturate(2138%) hue-rotate(174deg) brightness(105%)}
+  #tools [data-tool="MQTT"] img {width:22px; object-fit:cover; object-position:left center; scale:1.14}
+  #tools [data-tool="ns-3"] img {width:28px; height:17px; object-fit:cover; object-position:left center}
+  #tools [data-tool="5G-LENA"] img {width:44px; filter:invert(1) hue-rotate(180deg) brightness(1.22); mix-blend-mode:screen}
+  #tools [data-tool="OpenAirInterface"] img {width:55px; filter:brightness(1.5)}
+  #tools [data-tool="scikit-learn"] img {width:36px}
+  #tools [data-tool="Raspberry Pi Zero W"] img {scale:1.3}
+  #tools [data-tool="UERANSIM"] img {width:26px; height:21px; object-fit:cover; object-position:center top; filter:brightness(1.3)}
+  #tools [data-tool="kind"] img {width:33px}
+  #tools [data-tool="Bash"] img {filter:brightness(0) invert(.88)}
+  #tools [data-tool="Helm"] img,#tools [data-tool="TShark"] img {filter:brightness(0) invert(80%) sepia(22%) saturate(1200%) hue-rotate(175deg)}
+  #tools p {margin:21px 0 0; max-width:84ch; color:#c9c5be; font-size:16px; line-height:1.6}
+  #tools p a {display:inline; color:#ead2b9; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px}
+  #tools p a:hover {color:#fff}
+  #tools p a {white-space:nowrap}
+  #tools p span {white-space:pre; font-size:.85em; text-decoration:none}
+  @media(max-width:1100px) {
+    #tools ul {gap:12px 15px}
+    #tools li+li {padding-left:15px}
+  }
+  @media(max-width:880px) {
+    .family {grid-template-columns:1fr; gap:14px}
+    #tools li+li {padding-left:0; border:none}
+    #tools ul {gap:13px 21px}
+  }
+  @media(max-width:580px) {
+    #tools ul:has(li:nth-child(4)) {display:grid; grid-template-columns:1fr 1fr; column-gap:12px}
+    #tools li,#tools p {font-size:15px}
+    .family {padding:18px 0}
+  }
+</style>
