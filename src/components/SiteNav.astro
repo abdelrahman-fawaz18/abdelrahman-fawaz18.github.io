@@ -4,7 +4,6 @@ import { local } from '../lib/urls';
 const { active = '', variant = 'glass', demo = false } = Astro.props;
 const links = [
   { label: 'Projects', href: local('work/'), key: 'work' },
-  { label: 'About', href: local('about/'), key: 'about' },
   { label: 'Publications', href: local('publications/'), key: 'publications' },
   { label: 'Outside work', href: local('outside/'), key: 'outside' },
   { label: 'Resume', href: local('resume/'), key: 'resume' },
@@ -58,6 +57,11 @@ const links = [
     .site-nav ul { justify-content: center; }
     .site-nav li > a { padding-inline: 10px; font-size: 12px; }
     .nav-ink ul { row-gap: 4px; }
+    .nav-glass ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch; }
+    .nav-glass li > a { width: 100%; padding-inline: 2px; }
+  }
+  @media (max-width: 369px) {
+    .nav-glass ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .site-nav li > a, .site-nav li > a::before, .site-nav li > a::after { animation: none; transition: none; }

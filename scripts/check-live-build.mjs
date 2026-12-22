@@ -6,7 +6,12 @@ const origin = 'https://abdelrahman-elsayed.com';
 const sitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const robots = await fs.readFile(path.join(root, 'robots.txt'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
-if (urls.length !== 19) throw new Error(`Expected 19 sitemap URLs; found ${urls.length}.`);
+if (urls.length !== 18) throw new Error(`Expected 18 sitemap URLs; found ${urls.length}.`);
+if (urls.some(url => url.pathname === '/about/')) throw new Error('About is a redirect only.');
+const about = await fs.readFile(path.join(root, 'about/index.html'), 'utf8');
+if (!about.includes('name="robots" content="noindex"') || !about.includes('http-equiv="refresh" content="0;url=/#background"')) {
+  throw new Error('The old About address must redirect to the homepage background section.');
+}
 const standalone = '/work/5g-standalone-deployment/';
 const uplink = '/work/ev-connectivity-qos/';
 const projectPreviews = new Map([
@@ -25,6 +30,7 @@ if (!robots.includes('Allow: /') || robots.includes('Disallow: /') || !robots.in
 for (const url of urls) {
   if (url.origin !== origin || url.search || url.hash) throw new Error(`Unexpected sitemap URL: ${url}`);
   const html = await fs.readFile(path.join(root, url.pathname, 'index.html'), 'utf8');
+  if (html.includes('href="/about/')) throw new Error(`Stale About link on ${url.pathname}`);
   if (url.pathname === '/' || url.pathname === '/work/') {
     const cards = [...html.matchAll(/<article\b[^>]*class="project-preview"[^>]*>[\s\S]*?<\/article>/g)];
     for (const [route, { cover }] of projectPreviews) {

@@ -14,12 +14,12 @@ const campuses = [
   },
 ];
 ---
-<section class:list={['home-context', 'context-' + variant]} aria-labelledby={headingId}>
+<section id="background" class:list={['home-context', 'context-' + variant]} aria-labelledby={headingId}>
   <div class="context-copy">
     <p class="eyebrow">A little context</p>
     <h2 id={headingId}>From the circuit to the connected system.</h2>
     <p>I studied electronics and communications at E-JUST, then earned a master’s in Industrial Engineering at Polytechnique Montréal, where I researched communication reliability for EV maintenance.</p>
-    <a class="quiet-link" href={local('about/')}>About my background <Arrow /></a>
+    <a class="quiet-link" href={local('resume/#education')}>View education <Arrow /></a>
   </div>
   <div class="campus-pair">
     {campuses.map(campus => variant === 'path' ? (
