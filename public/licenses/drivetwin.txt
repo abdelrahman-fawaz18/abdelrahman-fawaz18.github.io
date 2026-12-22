@@ -3,14 +3,29 @@ Source https://github.com/abdelrahman-fawaz18/DriveTwin
 Revision a01abccca5f10b9da15c026e07319ccc461c23d1
 
 The original media is reproduced from the public source release.
+The six operator dashboard screenshots come from the recorded Montréal demo.
+Each view shows the time displayed by the playback controls.
 Map data is credited to OpenStreetMap contributors under ODbL 1.0.
 https://www.openstreetmap.org/copyright
 The dashboard uses Inter under the SIL Open Font License 1.1.
 The font notice is included at /demos/drivetwin/notices/Inter.txt.
 
+Tool marks in the web case study
+
+TypeScript, SQLite, pytest and Playwright icons from Devicon.
+https://github.com/devicons/devicon
+https://github.com/devicons/devicon/blob/master/LICENSE
+
+Leaflet and Eclipse Mosquitto icons from Simple Icons.
+https://github.com/simple-icons/simple-icons
+
+The other tool marks come from the existing DriveTwin portfolio artwork.
+The paired arrows for the TraCI interface are an illustrative symbol.
+
 MIT License
 
 Copyright (c) 2026 DriveTwin contributors
+Copyright (c) 2015 konpa (Devicon)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

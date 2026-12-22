@@ -1,0 +1,130 @@
+---
+import { local } from '../lib/urls';
+const screens = [
+  ['map','Map','7:48','Compare the planned route with the path the vehicle took.',
+    'The Montréal map shows the vehicle position, the planned route and the recorded path from Gare Centrale.',
+    'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16'],
+  ['overview','Overview','6:05','Check speed, stored energy, motor temperature and charge.',
+    'The vehicle is traveling at 18 km/h with 11.73% charge after leaving the charging bay.',
+    'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
+  ['measurements','Measurements','3:46','Inspect battery current, voltage and power during charging.',
+    'Six battery signals in the measurements table, with units, timestamps and quality indicators.',
+    'M2 12h5l3-9 4 18 3-9h5'],
+  ['forecast','Energy Forecast','9:10','See how low the charge could fall before arrival.',
+    'The updated forecast shows a 2.47 kWh energy requirement and an expected minimum charge of 10.58%.',
+    'M3 3v17h18M6 15l5-6 4 3 6-8M16 4h5v5'],
+  ['charging','Charging Advisor','4:52','Follow the stop from approval through charging and departure.',
+    'The charging timeline shows 4.19 kWh delivered at bay 2 and the resumption of driving.',
+    'M13 2L4 14h7l-1 8 10-13h-8z'],
+  ['history','History','5:30','Trace battery charge before, during and after the stop.',
+    'Recorded battery readings across the first 330 seconds show the charging interval and the return to driving.',
+    'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2']
+] as const;
+const image = (id:string) => local('images/drivetwin/dashboard/' + id + '.png');
+---
+<section id="dashboard">
+  <h2>Operator dashboard</h2>
+  <p class="dt-intro">The map shows where the vehicle is on its route. To see why it stopped to charge and how the battery responded, explore six dashboard views from the same recorded trip through Montréal.</p>
+  <div class="dt-gallery dt-glass">
+    <div class="dt-slides" data-viewer-gallery>
+      {screens.map(([id,label,at,detail,alt],i) => (
+        <figure id={'panel-'+id} class:list={['dt-panel',{'is-current':i===0}]} aria-hidden={i!==0?'true':'false'}>
+          <a data-image-viewer href={image(id)} tabindex={i===0?0:-1} aria-label={'Enlarge '+label+' screenshot'}>
+            <img src={image(id)} width="2160" height="1668" loading="lazy" decoding="async" alt={alt}/>
+            <span class="dt-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          </a>
+          <figcaption><div><b>{label}</b><span>{at} into the trip</span><a href={image(id)} target="_blank" rel="noopener noreferrer">Full size ↗</a></div>
+            <p>{detail}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="dt-choices" role="group" aria-label="Dashboard screenshots">
+      {screens.map(([id,label,,detail,,path],i) => (
+        <button type="button" data-screen={id} aria-controls={'panel-'+id} aria-pressed={i===0?'true':'false'} aria-label={label}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d={path}/></svg>
+          <span><b>{label}</b><span>{detail}</span></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  :global(.dt) .dt-gallery{display:grid;align-items:center;grid-template-columns:minmax(0,1.94fr) minmax(310px,1fr);gap:clamp(18px,2vw,32px);padding:clamp(18px,2vw,31px)}
+  .dt-slides{display:grid;min-width:0}
+  .dt-panel{margin:0;grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility 0s .22s;align-self:start}
+  .dt-panel.is-current{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;z-index:1}
+  .dt-panel>a{overflow:hidden;border-radius:14px;display:block;position:relative;cursor:zoom-in;box-shadow:0 8px 24px #05071223}
+  .dt-panel img{display:block;width:100%;height:auto;aspect-ratio:1440/1112;object-fit:contain;background:#f6f7fa}
+  .dt-expand{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#121829d9;color:#fff;box-shadow:0 2px 8px #08132926}
+  :global(.dt) .dt-expand svg{width:18px}
+  .dt-panel figcaption>div{display:flex;align-items:center;gap:14px;font-size:14px;color:#c8c9d2;padding:16px 0 0}
+  .dt-panel figcaption b{font-weight:650;font-size:16px;color:var(--milk)}
+  .dt-panel figcaption a{margin-left:auto;color:var(--sand);white-space:nowrap}
+  .dt-panel figcaption p{display:none}
+  .dt-choices{display:grid;gap:5px;align-self:stretch}
+  :global(.dt) .dt-choices button{display:grid;grid-template-columns:23px 1fr;align-items:start;gap:14px;text-align:left;padding:clamp(9px,.8vw,13px) 12px;border-radius:15px;border:1px solid transparent;line-height:1.3;align-content:center;transition:background-color .18s,border-color .18s}
+  .dt-choices b{display:block;font-size:clamp(16px,1.35vw,19px);font-weight:650;letter-spacing:-.02em}
+  :global(.dt) .dt-choices svg{width:22px;color:#c2c5d1;margin-top:1px}
+  .dt-choices button span span{display:block;color:#c0c6cc;font-size:clamp(14px,1.03vw,16px);margin-top:4px;line-height:1.4}
+  :global(.dt) .dt-choices button:hover{background:#ffffff09}
+  :global(.dt) .dt-choices button[aria-pressed=true]{border-color:#90ddcc64;background:#89edd51a}
+  .dt-choices [aria-pressed=true] :is(b,svg){color:#aff7e6}
+  @media(max-width:1120px){
+    :global(.dt) .dt-gallery{grid-template-columns:minmax(0,1fr) 215px}
+    .dt-choices{align-self:center;gap:6px}
+    :global(.dt) .dt-choices button{align-items:center;padding:16px 11px;gap:9px}
+    .dt-choices button span span{display:none}
+    .dt-panel figcaption p{display:block;font-size:16px;margin-top:8px;color:#d2d2d6}
+  }
+  @media(max-width:810px){
+    :global(.dt) .dt-gallery{grid-template-columns:minmax(0,1fr);padding:17px;gap:16px}
+    .dt-choices{grid-template-columns:repeat(3,minmax(0,1fr));grid-row:1}
+    :global(.dt) .dt-choices button{display:flex;justify-content:center;text-align:center;padding:12px 3px;gap:6px;background:#ffffff07;border-radius:11px}
+    .dt-choices b{font-size:14px}
+    :global(.dt) .dt-choices svg{width:18px}
+  }
+  @media(max-width:600px){
+    :global(.dt) .dt-gallery{padding:13px;gap:13px;border-radius:18px}
+    .dt-panel figcaption>div{font-size:13px;gap:8px;flex-wrap:wrap;padding-top:12px}
+    .dt-panel figcaption>div span{font-size:12px}
+    .dt-panel figcaption p{font-size:15px;line-height:1.46}
+    .dt-panel figcaption b{font-size:14px}
+    .dt-choices{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    :global(.dt) .dt-choices button{padding:12px 3px;gap:6px}
+    .dt-choices b{font-size:clamp(12px,3.4vw,15px)}
+    :global(.dt) .dt-choices svg{width:16px}
+    .dt-panel>a{border-radius:10px}
+    .dt-expand{right:5px;bottom:5px;width:28px;height:28px}
+  }
+  @media(max-width:385px){.dt-panel figcaption b{display:none}:global(.dt) .dt-choices svg{display:none}}
+  @media(prefers-reduced-motion:reduce){.dt-panel,:global(.dt) .dt-choices button{transition:none}}
+</style>
+<script>
+  const root = document.querySelector('.dt-gallery');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-screen]');
+    const panels = root.querySelectorAll<HTMLElement>('.dt-panel');
+    function select(index: number) {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(index === i)));
+      panels.forEach((panel, i) => {
+        const selected = index === i;
+        panel.classList.toggle('is-current',selected);
+        panel.setAttribute('aria-hidden',String(!selected));
+        panel.querySelectorAll('a').forEach(a=>a.tabIndex = selected ? 0 : -1);
+      });
+    }
+    buttons.forEach((button, i) => {
+      button.addEventListener('click', () => select(i));
+      button.addEventListener('keydown', (event) => {
+        if (!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const delta = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
+        const next = (i + delta + buttons.length) % buttons.length;
+        buttons[next].focus({preventScroll:true});
+        select(next);
+      });
+    });
+    select(0);
+  }
+</script>

@@ -1,233 +1,227 @@
 ---
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import CaseFigure from '../../components/CaseFigure.astro';
-import Arrow from '../../components/Arrow.astro';
+import Dashboard from '../../components/DriveTwinDashboard.astro';
+import Tech from '../../components/DriveTwinTech.astro';
+import Tools from '../../components/DriveTwinTools.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
 import { local } from '../../lib/urls';
+import { architecture, battery, components, deliveryPath, legs, routes } from '../../lib/drivetwin.mjs';
+import '../../styles/drivetwin.css';
+import '../../styles/drivetwin-detail.css';
+import '../../styles/drivetwin-tools.css';
 
-const repository = 'https://github.com/abdelrahman-fawaz18/DriveTwin';
-const source = `${repository}/blob/a01abccca5f10b9da15c026e07319ccc461c23d1`;
-const frontmatter = {
-  slug: 'drivetwin',
-  title: 'DriveTwin',
-  summary: 'An electric vehicle digital twin connecting telemetry, route energy forecasting, and operator-approved charging, with a recorded browser demo.',
-  category: 'Electric vehicle digital twin',
-
-  role: 'System design, vehicle integration, backend services, forecasting, and dashboard',
-  environment: 'One simulated electric bus · SUMO · OpenStreetMap roads and elevation',
-  tools: 'Python, FastAPI, React, TypeScript, PostgreSQL, SQLite, MQTT, SUMO, and Docker',
-  repository,
-  report: local('demos/drivetwin/'),
-  reportLabel: 'Try the recorded demo',
-  findingLabel: 'What I built',
-  finding: 'A digital twin that follows a simulated electric bus from live telemetry and energy forecasts to an approved charging stop, measured energy delivery, and resumed driving.',
-  contribution: 'I designed and built the vehicle adapter, reliable telemetry pipeline, forecasting and command services, and React dashboard around a SUMO vehicle simulation.',
-  evidence: [
-    { label: 'README, features, and local setup', url: repository },
-    { label: 'Architecture and component ownership', url: `${repository}/blob/main/docs/architecture.md` },
-    { label: 'Engineering traces through delivery, forecasting, and charging', url: `${repository}/blob/main/docs/engineering/engineering-walkthrough.md` },
-    { label: 'Simulation release verification', url: `${repository}/blob/main/docs/release/verification.md` },
-    { label: 'Recorded demo verification', url: `${repository}/blob/main/docs/verification/browser-demo.md` },
-    { label: 'Dashboard capture source', url: `${source}/docs/media/dashboard/README.md` },
-  ],
-};
-const chargingSteps = [
-  {
-    file: 'drivetwin-recommendation.png',
-    title: 'Review the forecast',
-    alt: 'Charging recommendation with a predicted reserve breach and a proposed 12 percent departure charge.',
-    caption: 'The advisor compares charging options and proposes a stop and departure target.',
-    source: `${source}/docs/media/charging-story/README.md`,
-  },
-  {
-    file: 'drivetwin-approved.png',
-    title: 'Approve the stop',
-    alt: 'Dashboard acknowledgment showing the recorded charging stop approval.',
-    caption: 'The operator approves a specific stop. The command service checks its authority and timing.',
-    source: `${source}/docs/media/charging-story/README.md`,
-  },
-  {
-    file: 'drivetwin-measured.png',
-    title: 'Verify the effect',
-    alt: 'Dashboard showing delivered charging energy and the bus moving again.',
-    caption: 'Later observations confirm energy transfer and the return to driving.',
-    source: `${source}/docs/media/charging-story/README.md`,
-  },
+const project = projects.find(p => p.slug === 'drivetwin')!;
+const repo = project.repository!;
+const src = repo + '/blob/main/';
+const external = {target:'_blank', rel:'noopener noreferrer'};
+const demo = local('demos/drivetwin/');
+const figure = local('images/evidence/drivetwin-dashboard.png');
+const share = {src:'images/drivetwin/social.png',width:1280,height:640,alt:'DriveTwin electric vehicle dashboard and battery charge comparison from the Montréal case study.'};
+const description = 'DriveTwin is an electric vehicle digital twin that uses telemetry and route data to forecast battery charge, recommend charging stops and verify energy delivery.';
+const nav = [['overview','Overview'],['dashboard','Dashboard'],['trip','Trip comparison'],['telemetry','Telemetry'],['forecast','Energy forecast'],['advisor','Charging'],['control','Control'],['validation','Validation'],['sources','Sources']];
+const marks = [
+  [30,'0:30','Charging decision','The dashboard recommends charging bay 2 and a 12% departure target.'],
+  [37,'0:37','Approval recorded','The operator accepts the offer for this bay and target.'],
+  [39,'0:39','Stop applied','The vehicle adapter adds the stop to the bus route. The bus is still driving.'],
+  [163.2,'2:43.2','Energy transfer','The battery begins receiving energy at the charging bay.'],
+  [263.6,'4:23.6','Target reached','Battery charge reaches 12%. The transfer took 100.4 seconds.'],
+  [263.8,'4:23.8','Driving resumes','Motion readings confirm that the bus has left the charger.'],
+  [696,'11:36','Arrival','The bus reaches Parc La Fontaine with 10.74% charge.']
 ] as const;
-const tools = [
-  { area: 'Backend and forecasting', names: 'Python, FastAPI' },
-  { area: 'Dashboard and maps', names: 'React, TypeScript, Leaflet' },
-  { area: 'Storage and messaging', names: 'PostgreSQL, SQLite, MQTT, Mosquitto' },
-  { area: 'Vehicle integration', names: 'SUMO, TraCI' },
-  { area: 'Packaging and testing', names: 'Docker, pytest, Playwright' },
-];
+const sources = [
+ ['Telemetry delivery','Store the original packet and match the receipt before removing it from the vehicle.', [['store','monitoring/repository.py#L88-L211'],['acknowledge','monitoring/spool.py#L214-L247']], 'Outage measurements','verification/outage-delivery-compatibility.json'],
+ ['Energy forecast','Bind the estimate to the recorded vehicle state, assignment and route.', [['build_request','energy/route_aware/admission.py#L183-L249'],['integrate','energy/route_aware/ledger.py#L83-L375']], 'Geographic study','verification/energy-geographic.md#ten-journey-accuracy-result'],
+ ['Charging recommendation','Compare departure targets at reachable bays and rank feasible stops by arrival time.', [['plan_charge','energy/moving_charge_search.py#L35-L162']], 'Bay comparison','verification/moving-bus-charging.md#connected-montréal-case'],
+ ['Charging command','Check the current offer and grant permission for a single stop.', [['grant','moving_charge_journal.py#L148-L169']], 'Command timeline','verification/browser-demo.md#montréal-trip-comparison'],
+ ['Observed effect','Record energy transfer, target charge and resumed motion.', [['observe','monitoring/moving_charge_executor.py#L476-L521']], 'Matched recordings','verification/browser-demo.md#accepted-matched-recordings']
+] as const;
+const tripData=legs.map(leg=>leg.samples);
 ---
-<CaseStudyLayout frontmatter={frontmatter}>
-  <h2>From vehicle readings to an operating decision</h2>
-  <p>
-    Monitoring a battery becomes more useful when it helps answer what happens next.
-    DriveTwin tracks a simulated electric bus, estimates how much energy its remaining
-    route needs, and recommends a charging stop when the forecast falls below reserve.
-    An operator can approve that stop and follow the decision through to observed
-    charging and resumed motion.
-  </p>
-  <p>
-    The system uses real OpenStreetMap roads and elevation inputs, with vehicle behavior
-    and battery readings supplied by SUMO. The dashboard brings together twenty signals,
-    a route map, forecast history, charging decisions, and saved-trip replay.
-  </p>
-  <div class="demo-invitation">
+<BaseLayout active="work" title="DriveTwin | Abdelrahman Elsayed" description={description} socialPreview={share}>
+<article class="dt" id="top">
+  <header class="dt-lead">
     <div>
-      <h3>Make the charging decision</h3>
-      <p>The recorded demo pauses after thirty seconds. Approve the stop or keep driving, then follow the recorded outcome.</p>
+      <a class="dt-back" href={local('work/')}>← &nbsp; All projects</a>
+      <div class="dt-kicker">Electric vehicle digital twin</div>
+      <h1>DriveTwin</h1>
+      <p>DriveTwin combines live EV telemetry with road geometry, elevation and upcoming stops to forecast battery charge along a route. It recommends where and when to charge, then uses vehicle readings to verify how much energy reached the battery.</p>
+      <div class="dt-links"><a class="dt-demo" href={demo}><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.7c0-1 1.2-1.6 2-1l11 7.2a1.3 1.3 0 0 1 0 2.2l-11 7.2c-.8.6-2 0-2-1Z"/></svg></span>Try demo</a><a href={repo} {...external}>View on GitHub ↗</a></div>
     </div>
-    <a class="button" href={local('demos/drivetwin/')}>Try the demo <Arrow /></a>
-  </div>
-
-  <h2>A charging decision, from forecast to result</h2>
-  <p>
-    On the Gare Centrale–Parc La Fontaine route in Montréal, the bus starts at{' '}
-    <strong>11.6% charge</strong>. Its predicted minimum without charging is{' '}
-    <strong>9.33%</strong>, below the <strong>10% reserve</strong>. The advisor
-    recommends a charging bay and a <strong>12% departure target</strong>.
-  </p>
-  <div class="charging-sequence">
-    {chargingSteps.map(step => (
-      <section>
-        <h3>{step.title}</h3>
-        <CaseFigure figure={step} />
-      </section>
-    ))}
-  </div>
-  <p>
-    The approved stop delivered <strong>4.192 kWh</strong>. The bus finished the
-    simulated trip in <strong>11 minutes 36 seconds</strong> and stayed above reserve,
-    with a measured minimum charge of <strong>10.72%</strong>.
-  </p>
-  <CaseFigure figure={{
-    file: 'drivetwin-charging-result.svg',
-    alt: 'Recorded battery charge over the trip, showing the charging interval and the predicted and measured minimum charge.',
-    caption: 'Recorded charge history for the Montréal charging example. Forecast values and observed readings are labeled separately. This earlier run is distinct from the dashboard overview capture.',
-    source: `${source}/docs/media/charging-story/README.md`,
-  }} />
-  <p class="source-note">
-    <a href={`${source}/docs/verification/moving-bus-charging.md#connected-montréal-case`} target="_blank" rel="noopener noreferrer">Read the connected Montréal verification</a>
-  </p>
-
-  <h2>System architecture</h2>
-  <div class="architecture-figure">
-  <CaseFigure figure={{
-    file: 'drivetwin-architecture.png',
-    alt: 'System architecture connecting SUMO and a SQLite outbox to PostgreSQL over MQTT, with energy forecasting, charging advice, a React dashboard, and an operator-approved command path back to the vehicle.',
-    caption: 'DriveTwin system architecture.',
-    source: `${source}/README.md#system-architecture`,
-  }} />
-  </div>
-  <p>
-    A Python adapter reads SUMO through TraCI and saves observations to a SQLite queue.
-    MQTT carries those observations to ingestion, which validates and commits them to
-    PostgreSQL. FastAPI serves current readings, history, and forecasts to the React
-    dashboard. A separate command path handles operator approval and vehicle actions.
-    Docker packages the local services.
-  </p>
-  <h3>Keep readings until storage confirms them</h3>
-  <p>
-    The vehicle retains each original packet until ingestion confirms a committed
-    database write. Retries preserve its identity, so a lost receipt can be recovered
-    without storing a second accepted observation. In the documented one-bus outage
-    check, all <strong>480 original messages and 9,600 readings</strong> reconciled
-    after a five-minute delivery interruption.
-  </p>
-  <h3>Make the forecast depend on the route</h3>
-  <p>
-    The physics-based predictor accounts for elevation, stops, acceleration, rolling
-    resistance, aerodynamic drag, and equipment demand. Each saved forecast identifies
-    the observation, route, vehicle configuration, and assumptions used to calculate it.
-    The numerical worker runs with restricted resources and returns an estimate to a
-    service that validates and stores the result.
-  </p>
-  <h3>Check approval before issuing a command</h3>
-  <p>
-    The command service checks the approved stop, current vehicle data, offer expiry,
-    and station conditions before committing the handoff. A durable reservation
-    prevents the same request from being claimed again after an interruption.
-    The journal records command acknowledgment and later observed energy transfer
-    and motion as separate events.
-  </p>
-
-  <h2>Verification and operating scope</h2>
-  <p>
-    The geographic regression study compared seventy forecasts across ten journeys
-    in Montréal, Ottawa, and the Vancouver region against SUMO battery readings.
-    The largest arrival-charge error was <strong>0.471 percentage points</strong>.
-    The same equations and coefficients served every route, and all seventy
-    forecasts passed the study’s declared checks.
-  </p>
-  <CaseFigure figure={{
-    file: 'drivetwin-forecast-errors.svg',
-    alt: 'Maximum arrival-charge forecast error for ten geographic journeys, with the largest at 0.471 percentage points.',
-    caption: 'Geographic regression results against SUMO battery readings, using the same model across ten journeys.',
-    source: `${source}/docs/verification/energy-geographic.md`,
-  }} />
-  <p>
-    The release supports one simulated bus in reviewed local configurations. The
-    browser demo replays matched recorded outcomes, while the local stack runs
-    the vehicle, telemetry, forecasting, and command services. Physical-bus
-    validation, fleet endurance, and production deployment remain future work.
-    Several older verification results retain their compact summaries after the
-    original recordings were retired.
-  </p>
-  <p>
-    The public repository includes the implementation, engineering checks, setup
-    guides, and verification records. Geographic launcher trips use a separately
-    installed scenario bundle. Original code and documentation use the MIT license.
-    Maps retain <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributor credit and ODbL terms</a>,
-    with elevation and software notices documented in the{' '}
-    <a href={`${source}/docs/rights/README.md`} target="_blank" rel="noopener noreferrer">source inventory</a> and{' '}
-    <a href={local('licenses/drivetwin.txt')}>media notice</a>.
-  </p>
-  <section slot="after-evidence" aria-labelledby="tools-heading">
-    <h2 id="tools-heading">Tools used</h2>
-    <dl class="tool-list">
-      {tools.map(tool => <div><dt>{tool.area}</dt><dd>{tool.names}</dd></div>)}
-    </dl>
-    <p class="source-note"><a href={`${source}/docs/engineering/toolkit.md`} target="_blank" rel="noopener noreferrer">Full toolchain and dependencies <Arrow diagonal /></a></p>
+    <a href={figure} class="dt-screen" data-image-viewer aria-label="Enlarge the recorded dashboard"><img src={figure} width="1600" height="1080" alt="DriveTwin dashboard with the Montréal bus route, current readings, forecast and charge history" fetchpriority="high"/></a>
+  </header>
+  <nav class="dt-menu" aria-label="DriveTwin sections"><div>{nav.map(([id,label])=><a href={'#'+id}>{label}</a>)}</div><a href="#main" aria-label="Back to top">↑</a></nav>
+  <section id="overview">
+    <h2>System overview</h2>
+    <p class="dt-intro">Two electric vehicles can start with the same battery charge and have very different ranges. A loaded vehicle heading uphill needs more energy than one descending the same road. DriveTwin uses the vehicle’s mass, battery capacity and drivetrain characteristics to estimate how much energy the rest of the trip will take.</p>
+    <p>I built the vehicle adapter, telemetry services, energy model and operator dashboard. To study how they work together, I used an <strong>electric bus</strong> in <Tech name="SUMO"/>, a traffic simulator. A bus route combines frequent stops, changes in elevation and long stretches between charging opportunities. Through <Tech name="TraCI"/>, the adapter reads 20 signals, including speed, battery current and motor temperature, and sends them to the twin.</p>
+    <p>A <Tech name="Python"/> service combines those readings with the remaining route. On the <Tech name="React"/> dashboard, the operator can follow the vehicle, see where the battery might run low and approve a charging stop. As the vehicle charges and returns to service, new readings show the effect of that decision.</p>
+    <div class="dt-glass">
+      <div class="dt-spread"><h3>Vehicle and twin services</h3>
+        <div class="dt-filter" role="group" aria-label="Highlight a system path">{['All paths','Telemetry','Control'].map((label,i)=><button type="button" data-mode={['all','data','act'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+      </div>
+      <div class="dt-map" data-focus="all">
+        <div class="dt-wide" set:html={architecture()}/>
+        <div class="dt-phone">
+          {[0,1,2,3,7,6,5,4].map((k,j)=><div data-part={['both','data','data','data','act','act','act','both'][k]}><b>{k===0?<Tech name="SUMO"/>:k===1?<Tech name="SQLite"/>:k===3?<Tech name="PostgreSQL"/>:k===5?<><Tech name="React"/> dashboard</>:components[k][0]}</b><span>{k===0?<><Tech name="TraCI"/> adapter</>:components[k][1]}</span>
+          {k===3 && <small>↩ Storage receipt to the vehicle via <Tech name="MQTT"/></small>}{j===7&&<small>↩ Approved stop to the <Tech name="SUMO"/> adapter</small>}{k===1&&<small>↓ <Tech name="MQTT"/> delivery</small>}</div>)}
+        </div>
+      </div>
+      <div class="dt-facts">
+        <div><h4>Telemetry</h4><p>Readings travel from the vehicle to <Tech name="PostgreSQL"/>. A receipt travels back so the vehicle knows which packets it can remove from its local queue.</p></div>
+        <div><h4>Charging control</h4><p>The forecast feeds the charging advisor. Once the operator approves a stop, the command service checks the plan again before the adapter changes the route.</p></div>
+      </div>
+    </div>
+    <a class="dt-ref" href={src+'docs/engineering/runtime-topology.md'} {...external}>Service topology and interfaces ↗</a>
   </section>
-</CaseStudyLayout>
-
-<style>
-  .demo-invitation {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: 28px;
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: #24271f;
-  }
-  .demo-invitation h3 { margin: 0 0 8px; }
-  .demo-invitation p { font-size: 15px; line-height: 1.6; }
-  .demo-invitation .button { flex-shrink: 0; font-size: 14px; }
-  .charging-sequence { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 28px; }
-  .charging-sequence h3 { font-size: 17px; margin: 0 0 10px; }
-  .charging-sequence :global(.case-figure) { padding: 8px; margin: 0; }
-  .charging-sequence :global(figcaption) { font-size: 12px; }
-  .source-note { font-size: 13px; }
-  .architecture-figure { max-width: 666px; margin: 22px auto 0; }
-  .tool-list { margin: 0; }
-  .tool-list > div {
-    display: grid;
-    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-    gap: 24px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .tool-list dt { color: var(--sand); font-size: 14px; }
-  .tool-list dd { color: var(--bone); font-size: 15px; margin: 0; }
-  @media(max-width:700px) {
-    .demo-invitation { align-items: flex-start; flex-direction: column; }
-    .charging-sequence { grid-template-columns: minmax(0,1fr); gap: 26px; }
-    .tool-list > div { grid-template-columns: minmax(0,1fr); gap: 7px; }
-  }
-</style>
+  <Dashboard/>
+  <section id="trip">
+    <h2>Battery reserve on the Montréal route</h2>
+    <p class="dt-intro">In the demo, a bus leaves Gare Centrale for Parc La Fontaine with <strong>11.6% charge</strong>. The bus must keep at least <strong>10%</strong> in reserve for the entire 3.51 km trip. Thirty seconds after departure, the operator has a choice. Should the bus continue directly or stop to charge?</p>
+    <p>DriveTwin predicts that continuing will take the battery down to <strong>9.33%</strong>. A stop at charging bay 2 would raise the predicted minimum to <strong>10.45%</strong>. The chart compares two <Tech name="SUMO"/> recordings that share the same first 30 seconds, then follow each decision through arrival.</p>
+    <div class="dt-glass dt-trip" data-readings={JSON.stringify(tripData)}>
+      <div class="dt-spread"><h3>Recorded battery charge</h3><div class="dt-key"><span>With a stop</span><span>Without a stop</span></div></div>
+      <div class="dt-split">
+        <div>
+          <div class="dt-trace">
+            <div class="dt-full" set:html={battery()}/><div class="dt-small" set:html={battery(true)}/>
+          </div>
+          <label class="dt-range" for="dt-time"><b>Trip time</b><input type="range" min="1" max="696" value="374" step="1" id="dt-time"/><output id="dt-clock" for="dt-time">6:14</output></label>
+          <div class="dt-readouts"><span>With a stop <b id="dt-a">11.713%</b></span><span>Without a stop <b id="dt-b">9.995%</b></span></div>
+        </div>
+        <div class="dt-summary">
+          <table><caption>Recorded outcomes</caption><thead><tr><th scope="col">Trip</th><th scope="col">Charge</th><th scope="col">Continue</th></tr></thead>
+          <tbody>{[['Duration','11:36','8:36'],['Minimum','10.72%','9.60%'],['At arrival','10.74%','9.62%'],['Energy added','4.192 kWh','0 kWh']].map(([label,a,b])=><tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+          <p>Without the stop, the battery fell below reserve at <button type="button" data-second="374">6:14</button>. Charging added three minutes and kept the bus above reserve for the entire trip.</p>
+        </div>
+      </div>
+      <div class="dt-foot">Drag the time slider to compare readings at the same moment. The lines show one sample per second. The table uses the full recordings.</div>
+    </div>
+    <div class="dt-links"><a class="home-action" href={demo}>Replay the decision &nbsp; →</a><a href={src+'docs/verification/browser-demo.md#accepted-matched-recordings'} {...external}>Recording details ↗</a></div>
+  </section>
+  <section id="telemetry">
+    <h2>Recovering telemetry after an outage</h2>
+    <p class="dt-intro">A connection can drop just as a vehicle starts charging. When it reconnects, the operator needs to see the current battery level and recover the readings that show when charging began.</p>
+    <p>The vehicle saves each packet in <Tech name="SQLite"/> before sending it over <Tech name="MQTT"/>. An acknowledgment from <Tech name="Mosquitto"/> only confirms that the broker received it. The vehicle keeps its copy until the server confirms that <Tech name="PostgreSQL"/> has committed the readings.</p>
+    <figure class="dt-recovery">
+      <div class="dt-full" set:html={deliveryPath()}/>
+      <div class="dt-small" set:html={deliveryPath(true)}/>
+      <figcaption>In a five-minute outage test, the vehicle kept recording and cleared its backlog <strong>19.84 seconds</strong> after the services restarted, while new readings were still coming in.</figcaption>
+    </figure>
+    <div class="dt-text">
+      <div><h3>If a receipt gets lost</h3><p>The adapter sends the original packet again. The server recognizes its identity and returns the existing receipt, so retrying cannot add a duplicate to the trip history.</p></div>
+      <div><h3>If an older reading arrives late</h3><p>The server adds it to the history at its original time. It updates the dashboard’s current value only if the reading is newer. A delayed packet can fill a gap without making the vehicle appear to move backward.</p></div>
+    </div>
+    <a class="dt-ref" href={src+'docs/verification/outage-delivery-compatibility.json'} {...external}>Outage and recovery measurements ↗</a>
+  </section>
+  <section id="forecast">
+    <h2>Route energy forecast</h2>
+    <p class="dt-intro">An EV coming downhill can recover energy through regenerative braking. Extrapolating that recent consumption would underestimate the cost of the next climb. DriveTwin uses a <strong>physics-based model of vehicle motion and battery energy</strong> to calculate what the remaining route will demand.</p>
+    <p>The forecast starts at the vehicle’s measured position, speed and state of charge. Road geometry from <Tech name="OpenStreetMap"/> and elevation data from Natural Resources Canada give the model the length, curvature and slope of each road segment. The planner works backward from stops and speed limits to find where braking must begin, then forward from the current speed to work out how quickly the vehicle can accelerate.</p>
+    <div class="dt-glass dt-equations">
+      <div class="dt-kicker">Longitudinal vehicle dynamics</div>
+      <h3>From the road profile to wheel energy</h3>
+      <p>The model applies the work–energy theorem at intervals of up to <strong>0.2 seconds</strong>. In each interval, the wheels must supply the change in kinetic and gravitational potential energy plus the work against rolling resistance and aerodynamic drag.</p>
+      <div class="dt-wheel" role="math" aria-label="Wheel work equals change in kinetic energy plus change in gravitational potential energy plus rolling work plus air resistance work">
+        <span>W<sub>wheel</sub> =</span>
+        <span>ΔE<sub>kin</sub></span><span>+ ΔE<sub>grav</sub></span><span>+ W<sub>roll</sub></span><span>+ W<sub>air</sub></span>
+      </div>
+      <div class="dt-terms">
+        <div><h4>Acceleration and braking</h4><div class="dt-math">ΔE<sub>kin</sub> = ½ m<sub>eff</sub> (v₂² − v₁²)</div><p>The change in speed sets the change in kinetic energy. Effective mass includes the loaded vehicle and the equivalent mass of its rotating components.</p></div>
+        <div><h4>Elevation</h4><div class="dt-math">ΔE<sub>grav</sub> = m g Δh</div><p>The loaded mass <i>m</i> gains potential energy on a climb. On a descent, the height change Δh is negative, reducing the work needed at the wheels.</p></div>
+        <div><h4>Rolling resistance</h4><div class="dt-math">W<sub>roll</sub> = C<sub>rr</sub> m g cos(θ) Δs</div><p>The rolling coefficient includes the road condition. Multiplying it by the normal force on slope θ and distance Δs gives the energy lost to rolling resistance.</p></div>
+        <div><h4>Aerodynamic drag</h4><div class="dt-math">W<sub>air</sub> = ½ ρ C<sub>d</sub> A |u| u<sub>∥</sub> Δs</div><p>Air density ρ, drag coefficient C<sub>d</sub> and frontal area A set the scale. The model uses the vehicle’s speed relative to the air and its component along the road, so a headwind increases demand.</p></div>
+      </div>
+    </div>
+    <div class="dt-balance">
+      <h3>From wheel energy to battery charge</h3>
+      <p>During acceleration, the battery supplies the work at the wheels divided by drivetrain efficiency. Heating, cooling and other equipment draw power even at a stop. Under braking, the motor acts as a generator. Recovered energy first supplies those loads, then charges the battery up to its power and capacity limits.</p>
+      <div class="dt-math">E<sub>next</sub> = E<sub>stored</sub> − E<sub>draw</sub> + E<sub>recovered</sub></div>
+      <p>At each step, the model divides stored energy by nominal battery capacity to get the state of charge. It keeps both the lowest value and the value at arrival. If the vehicle would need more power or energy than the battery can supply, the planner flags that trip as infeasible.</p>
+    </div>
+    <div class="dt-glass dt-equal">
+      <div><div class="dt-kicker">Montréal · initial forecast</div>
+        <h3>Battery energy balance</h3>
+        <p>For the 3.51 km trip from Gare Centrale to Parc La Fontaine, the model predicts a battery draw of 10.304 kWh without a charging stop. Regenerative braking returns 2.452 kWh.</p>
+        <p>After subtracting that recovery, the route needs <strong>7.852 kWh</strong>. The forecast puts the battery at <strong>9.35%</strong> on arrival, just above its predicted low of 9.33%.</p>
+      </div>
+      <div><svg viewBox="0 0 448 247" role="img" aria-label="Forecast draw of 10.304 kWh minus 2.452 kWh of recovered energy equals 7.852 kWh of net battery use.">
+      <path d="M12 200H436 M126 40H178 M272 78H326" fill="none" stroke="#b6bfca" stroke-dasharray="4 4" stroke-opacity=".7"/>
+      {[[20,40,160,'10.304','Draw','#9ecfff'],[172,40,38,'−2.452','Recovery','#88e5c9'],[324,78,122,'7.852','Net use','#efa6c4']].map(([x,y,h,v,l,c])=><g><rect x={x} y={y} width="104" height={h} rx="8" fill={c}/><text x={Number(x)+52} y={Number(y)-13} fill={c} font-size="20" font-weight="650" text-anchor="middle">{v}</text><text x={Number(x)+52} y="227" font-size="17" fill="currentColor" text-anchor="middle">{l}</text></g>)}
+      </svg><small class="dt-unit">Energy in kilowatt-hours</small></div>
+    </div>
+    <a class="dt-ref" href={src+'docs/models/route-aware-energy.md'} {...external}>Model equations and assumptions ↗</a>
+  </section>
+  <section id="advisor">
+    <h2>Choosing a charging stop</h2>
+    <p class="dt-intro">The charging advisor checks the lowest predicted charge along the entire route. If the vehicle would drop below its reserve, the advisor looks for a charging bay it can reach before that happens.</p>
+    <p>On Montréal’s Mount Royal route, the bus would start at 13.6% charge, fall to <strong>9.78%</strong> on the climb and recover to <strong>10.21%</strong> by arrival. An arrival forecast alone would miss the drop below the 10% reserve. Starting at 14% instead would keep the lowest charge at 10.18%, enough to continue without a stop.</p>
+    <div class="dt-balance">
+      <h3>Which charging bay gives the earliest arrival?</h3>
+      <p>A charging bay is the space where a vehicle plugs in. A station can have several bays, each with its own availability. For every candidate bay, DriveTwin tries several departure charge levels and forecasts the whole trip, including the drive to the bay, the wait, the time needed to charge and the remaining stops.</p>
+      <p>Heating and other equipment continue draining the battery while the vehicle waits. The advisor rules out plans that would cross the reserve at any stage, then ranks the remaining plans by predicted arrival time. If another bay also works, the operator gets a fallback option.</p>
+    </div>
+    <div class="dt-glass dt-bays">
+      <div class="dt-kicker">Gare Centrale to Parc La Fontaine</div>
+      <h3>Why the advisor chose the second bay</h3>
+      <div class="dt-stopline" aria-hidden="true">
+        <span>Gare Centrale</span><b>1</b><b>2</b><span>Parc La Fontaine</span>
+      </div>
+      <div class="dt-options">
+        <div><b>Bay 1 · closer</b><p>The bus could reach this bay first, but it was occupied. The longer wait would delay arrival at Parc La Fontaine.</p></div>
+        <div><b>Bay 2 · recommended</b><p>Driving farther meant a shorter wait. With a <strong>12% departure target</strong>, the bus could reach the destination sooner while maintaining its reserve.</p></div>
+      </div>
+    </div>
+    <a class="dt-ref" href={src+'docs/engineering/moving-bus-charging.md'} {...external}>Charging policy and operating conditions ↗</a>
+  </section>
+  <section id="control">
+    <h2>Charging command and verification</h2>
+    <p class="dt-intro">In the Montréal demo, selecting “Approve charging stop” authorizes the bus to use bay 2 and leave with 12% charge. Because the bus is still moving, the command service checks that the offer is current and the latest readings still support the stop. The adapter then checks the lane, braking distance and order of passenger stops before sending the instruction through <Tech name="TraCI"/>.</p>
+    <p>The timeline follows the approved stop from the operator’s decision to the first measured energy transfer, then to departure and arrival. The green interval marks the <strong>100.4 seconds</strong> the battery actually received energy.</p>
+    <div class="dt-glass dt-equal dt-timeline">
+      <div><div class="dt-kicker">Montréal · recorded trip</div><h3>Charging bay 2</h3>
+        <ol>{marks.map(([s,at,label],i)=><li><button type="button" data-at={s} aria-pressed={i===3?'true':'false'}><b>{at}</b><span>{label}</span></button></li>)}</ol>
+      </div>
+      <div class="dt-monitor">
+        <div class="dt-busbar"><span>Total energy delivered</span><strong>4.192 kWh</strong></div>
+        <div class="dt-eventline" aria-hidden="true"><div></div><i></i></div>
+        <div class="dt-duration"><span>0:00</span><span>11:36</span></div>
+        <div class="dt-report" aria-live="polite">{marks.map(([,at,label,description],i)=><div hidden={i!==3}><h4>{at} &nbsp; {label}</h4><p>{description}</p></div>)}</div>
+        <div class="dt-steps"><button type="button" id="dt-prev" aria-label="Previous event">←</button><span id="dt-counter">4 / 7</span><button type="button" id="dt-next" aria-label="Next event">→</button></div>
+      </div>
+    </div>
+    <div class="dt-balance"><h3>Preventing duplicate stops</h3><p>If the network drops a reply after the vehicle accepts a stop, sending the command again could schedule a second stop. DriveTwin records a single authorization before handing the command to the adapter. Once the adapter claims it, a retry cannot apply the same stop again.</p></div>
+  </section>
+  <section id="validation">
+    <h2>Forecast validation</h2>
+    <p class="dt-intro">A forecast for a short downtown route has to account for repeated stops. On a regional route, the same model may need to handle a sustained climb with a heavier bus. I compared DriveTwin’s predictions with <Tech name="SUMO"/> battery readings on ten routes in Montréal, Ottawa and the Vancouver region, using the same model coefficients throughout.</p>
+    <p>At seven points on each route, the model predicted the charge at the destination. The chart shows the largest absolute difference between forecast and recorded arrival charge for each route. For example, predicting 10.5% when the bus arrives at 10.0% gives an error of <strong>0.5 percentage points</strong>.</p>
+    <div class="dt-glass">
+      <div class="dt-spread"><h3>Maximum arrival-charge error</h3><span class="dt-pp">Percentage points (pp)</span></div>
+      <div class="dt-routehead"><span>Journey</span><span>Distance</span><span>Stops</span><span class="dt-ruler">{['0','0.1','0.2','0.3','0.4','0.5'].map(v=><b>{v}</b>)}</span><span>Error (pp)</span></div>
+      {['Montréal','Ottawa','Vancouver region'].map((region,k)=><div class={'dt-group group-'+k}>
+        <h4>{region}</h4>
+        {routes.filter(r=>r[0]===region).map(([,name,km,stops,value])=><div class="dt-row"><span>{name}</span><span>{Number(km).toFixed(2)} km</span><span>{stops}<i> stops</i></span><div class="dt-bar" aria-hidden="true"><b style={'width:'+Number(value)*200+'%'}></b></div><strong>{Number(value).toFixed(3)} pp</strong></div>)}
+      </div>)}
+      <div class="dt-foot">Across all 70 forecasts, the largest error was <strong>0.471 percentage points</strong> on the 58.98 km route ending at Burnaby Mountain.</div>
+    </div>
+    <div class="dt-balance"><h3>How much does the route information help?</h3>
+      <p>A simpler forecast uses energy consumed per meter over the last 30 seconds and multiplies it by the distance remaining. When the bus waits at a light, its equipment keeps drawing power while it barely moves. That can make the estimated cost per meter unusually high.</p>
+      <p>At 49 of the 70 checkpoints, the bus had traveled at least one meter in the preceding 30 seconds. That gave the simpler method enough data for a comparison. Across those 49 forecasts, the route model’s mean absolute error was <strong>0.391 kWh</strong>, compared with <strong>16.853 kWh</strong> for recent consumption. The simpler method was closer at two checkpoints.</p>
+      <a class="dt-ref" href={src+'docs/verification/energy-geographic.md#ten-journey-accuracy-result'} {...external}>Forecast comparison and route conditions ↗</a>
+    </div>
+  </section>
+  <section id="sources">
+    <h2>Implementation and evidence</h2>
+    <div class="dt-matrix">
+      <div><span>Subsystem</span><span>Source code</span><span>Verification</span></div>
+      {sources.map(([name,explain,links,record,url])=><div><div><h4>{name}</h4><p>{explain}</p></div><div>{links.map(([label,file])=><a href={src+'src/evdt/'+file} {...external}><code>{label}()</code> ↗</a>)}</div><div><a href={src+'docs/'+url} {...external}>{record} ↗</a></div></div>)}
+    </div>
+    <Tools/>
+    <p class="dt-credits">Roads © <a href="https://www.openstreetmap.org/copyright" {...external}><Tech name="OpenStreetMap"/> contributors</a> (ODbL). Elevation from Natural Resources Canada. <a href={src+'docs/rights/README.md'} {...external}>Data sources and licenses ↗</a> · <a href={local('licenses/drivetwin.txt')}>Media notices</a></p>
+    <div class="dt-links"><a class="home-action" href={repo} {...external}>View on GitHub ↗</a><a href={src+'docs/README.md'} {...external}>Documentation ↗</a></div>
+  </section>
+</article>
+<script>
+  import '../../scripts/drivetwin.js';
+</script>
+</BaseLayout>

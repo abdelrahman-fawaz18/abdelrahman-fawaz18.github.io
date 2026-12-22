@@ -62,11 +62,11 @@ export const projects = [
   {
     slug: 'drivetwin', number: '12', title: 'DriveTwin', shortTitle: 'DriveTwin',
     discipline: 'industrial', category: 'EV digital twin', tools: 'Python · React · SUMO · MQTT',
-    description: 'Connecting live vehicle telemetry, battery state-of-charge forecasts, and automated charging decisions in a digital twin platform.',
+    description: 'Using EV telemetry and route data to forecast battery charge, compare charging stops and verify energy delivery.',
     cover: 'drivetwin',
     coverImage: {
       src: 'images/covers/drivetwin-technology.webp',
-      alt: 'DriveTwin dashboard showing the bus route, battery readings, forecast, and charge history. The Technology panel lists Python, React, FastAPI, PostgreSQL, MQTT, Docker, SUMO, and OpenStreetMap.',
+      alt: 'DriveTwin dashboard showing the Montréal case study route, battery readings, forecast, and charge history. The Technology panel lists Python, React, FastAPI, PostgreSQL, MQTT, Docker, SUMO, and OpenStreetMap.',
       width: 1600, height: 1080,
     },
     featured: true, repository: 'https://github.com/abdelrahman-fawaz18/DriveTwin',
