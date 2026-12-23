@@ -1,0 +1,23 @@
+---
+const {role}=Astro.props;
+---
+<h3>{role.title}</h3>
+<p class="employer">{role.organization}</p>
+<ul>{role.bullets.map((bullet:string)=><li>{bullet}</li>)}</ul>
+<style>
+  h3 {font-size:var(--role-size,21px);font-weight:660;letter-spacing:-.028em;line-height:1.2;color:#f4ecdf;text-wrap:pretty}
+  .employer {font-size:var(--company-size,14px);font-weight:570;color:var(--accent,#c6ce9b);margin:7px 0 0;line-height:1.45;text-wrap:pretty}
+  ul {list-style:none;display:grid;gap:var(--bullet-gap,8px);margin:var(--before-bullets,16px) 0 0;padding:0}
+  li {position:relative;padding-left:17px;line-height:1.6;color:var(--ink,#d3cdc4);font-size:var(--copy-size,14px);margin:0;text-wrap:pretty}
+  li:before {content:'';position:absolute;left:0;top:.67em;height:4px;width:4px;border-radius:100%;background:var(--accent,#c6ce9b)}
+  li + li {margin-top:0}
+  li:only-child{padding-left:0}
+  li:only-child:before{display:none}
+  @media print{
+    h3 {font-size:11pt}
+    .employer {font-size:9pt;margin-top:2px}
+    ul {margin-top:4px;gap:3px}
+    li {font-size:9pt;line-height:1.35;padding-left:11px}
+    li:before {background:#555;top:.55em;width:3px;height:3px}
+  }
+</style>

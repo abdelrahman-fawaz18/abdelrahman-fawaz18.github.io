@@ -37,3 +37,5 @@ Evidence figures link to their exact source revisions from each case-study page.
 The E-JUST campus courtyard photograph is sourced from [E-JUST](https://ejust.edu.eg/administration).
 The dusk photograph of the Lassonde pavilions is sourced from [Polytechnique Montréal Student Services via Accueil Plus](https://www.accueilplus.ca/liens-utiles/bienvenue-a-polytechnique-montreal/).
 Both photographs match the supplied references. The local WebP copies were resized and the page crops them for display. Image rights remain with their respective holders.
+
+- **Technical skills** — Bluetooth, Docker, Espressif, Git, MQTT, and Siemens icons come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/develop/icons). The ESP32 and Siemens PLC entries use their manufacturers’ marks. OMNeT++ uses the existing [OMNeT++](https://omnetpp.org/) project artwork from the C-V2X cover. Other logos are the portfolio's existing project assets. Trademarks belong to their respective owners.

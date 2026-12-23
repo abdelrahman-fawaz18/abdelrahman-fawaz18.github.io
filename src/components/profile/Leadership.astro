@@ -1,0 +1,69 @@
+---
+import { leadership } from '../../data/resume-profile';
+
+---
+<div class="leadership-view">
+  <div class="roles">
+    {leadership.map((role,i)=><div class="student-post">
+      <div class="appointment">
+        <svg viewBox="0 0 420 118" aria-hidden="true" class="sketch" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          {i===0?<g>
+            <circle cx="115" cy="50" r="20"/><circle cx="305" cy="50" r="20"/>
+            <path d="M60 105q6-31 55-31t55 31M250 105q6-31 55-31t55 31M20 105h380" />
+            <path opacity=".3" d="M13 90q12-23 33-23t20 6M407 90q-12-23-33-23t-20 6M46 61a15 15 0 1 0 0-30 15 15 0 1 0 0 30Zm328 0a15 15 0 1 0 0-30 15 15 0 1 0 0 30Z"/>
+            <path d="M175 10h49q9 0 9 9v24q0 9-9 9h-35l-16 14V52q-8 0-8-9V19q0-9 10-9Z" fill="currentColor" fill-opacity=".1"/>
+            <path d="M244 31h6q9 0 9 9v22q0 9-9 9v14l-16-14h-22q-8 0-8-8M181 25h36m-36 12h19"/>
+          </g>:<g>
+            <path d="M15 105h392M58 105V56l86-24 80 24v49M144 32v73m80-29 64-22 75 20v31M288 54v51M84 105V76l34-10v39m125 0V83l28-10v32m40-26 13 4v9l-13-4Zm24 7 12 3v10l-12-3Z"/>
+            <path d="M158 53l52 15v14l-52-15Zm0 28 52 15v9m-27-44v13m0 14v17M144 30V7l38 8-38 8" fill="currentColor" fill-opacity=".13"/>
+            <path d="M288 44Q268 26 268 18a20 20 0 0 1 40 0q0 8-20 26Zm7-26a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z" transform="translate(29 6) scale(.9)"/>
+            <path opacity=".55" d="M37 105V76m0 8C6 84 37 38 37 38s31 46 0 46Zm350 21V76m0 8c-31 0 0-46 0-46s31 46 0 46Z"/>
+          </g>}
+        </svg>
+        <div class="office">
+          <div class="title">{role.position}</div>
+          <h3>{role.organization}</h3>
+          <span class="years">{role.dates}</span>
+        </div>
+      </div>
+      <div class="initiatives">
+        {role.points.map(point=><div class="point">
+          <h4>{point.label}</h4><p>{point.text}</p>
+        </div>)}
+      </div>
+    </div>)}
+  </div>
+</div>
+<style>
+  .leadership-view{container-type:inline-size}
+  .roles{--accent:#c6cea3;--rule:#f3ead427;--ink:#efe8dc;--copy:#cfc9c0}
+  .student-post+.student-post{--accent:#aacdda}
+  .title{font-weight:600;font-size:14px;color:var(--accent)}
+  .office h3{font-size:clamp(20px,2.4cqi,27px);line-height:1.2;letter-spacing:-.04em;color:var(--ink);margin:6px 0 8px;text-wrap:balance}
+  .years{font-size:13px;color:var(--copy);font-weight:450}
+  .point h4{font-size:15px;line-height:1.35;font-weight:630;letter-spacing:-.01em;margin:0 0 5px;color:var(--ink)}
+  .point p{font-size:14px;line-height:1.6;color:var(--copy);text-wrap:pretty}
+  .initiatives{display:grid;gap:17px}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .roles .student-post{background:linear-gradient(150deg,#262722,#1d1e1a);border-radius:21px;box-shadow:inset 0 0 0 1px #fbf3d91f;overflow:hidden}
+  .roles .student-post+.student-post{background:linear-gradient(150deg,#21272a,#1b1d20)}
+  .roles .appointment{padding:22px 26px;background:linear-gradient(150deg,#555c393d,#7c844244);border-bottom:1px solid var(--rule)}
+  .roles .student-post+.student-post .appointment{background:linear-gradient(145deg,#28405088,#3a5b6961)}
+  .sketch{display:block;width:100%;height:105px;color:var(--accent);margin:0 auto 14px}
+  .roles .initiatives{padding:26px;gap:20px}
+  .roles .point h4{color:var(--accent)}
+  @container(max-width:755px){
+    .roles{grid-template-columns:1fr;gap:18px}
+    .roles .sketch{height:auto;max-height:115px}
+    .roles .initiatives,.roles .appointment{padding:20px}
+    .roles .office h3{font-size:21px}
+  }
+  @media print{
+    .roles,.roles .student-post,.roles .office,.roles .initiatives{display:block!important}
+    .roles .student-post,.roles .student-post .appointment,.roles .office,.roles .point,.roles .initiatives{padding:0!important;border:0!important;margin:0 0 8px!important}
+    .student-post{break-inside:avoid}
+    .student-post .office h3{font:bold 11pt/1.2 'DM Sans',sans-serif;margin:0}
+    .point p,.point h4,.office .years,.office .title{font-size:9pt;line-height:1.35;margin:0}
+    .sketch,.student-post .point:before,.student-post .point:after{display:none}
+  }
+</style>

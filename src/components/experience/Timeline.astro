@@ -1,0 +1,45 @@
+---
+import { professionalExperience } from '../../data/background';
+import Mark from './Mark.astro';
+import Detail from './Detail.astro';
+---
+<div class="chronology">
+  {professionalExperience.map(role=>(
+    <article>
+      <div class="time">
+        <Mark name={role.key}/>
+        <div><strong>{role.dates}</strong><span>{role.location}</span></div>
+      </div>
+      <div class="job"><Detail role={role}/></div>
+    </article>
+  ))}
+</div>
+<style>
+  .chronology {container-type:inline-size;--axis:clamp(160px,20%,210px);--accent:#c6cb9f;--mark-width:119px}
+  .chronology article {display:grid;grid-template-columns:var(--axis) 1fr;border:0;padding:0;margin:0;--pad:30px;--step:38px}
+  .time {display:flex;align-items:flex-start;gap:15px;flex-direction:column;padding:2px 15px var(--step) 0;color:var(--muted);font-size:12px;line-height:1.55}
+  strong {font-size:13px;font-weight:590;color:#e7d9c8;font-variant-numeric:tabular-nums}
+  .time span {display:block;margin-top:2px}
+  .job {min-width:0;position:relative;padding:0 0 var(--step) var(--pad)}
+  .job:before {position:absolute;left:0;top:10px;bottom:-10px;content:'';width:1px;background:linear-gradient(#b7bb8159,#b7bb8130)}
+  .job:after {position:absolute;left:-4px;top:9px;content:'';width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #292b20,0 0 0 6px #cfc3981c}
+  article:last-child .job:before {display:none}
+  article:last-child {--step:0px}
+  @container (max-width:760px){
+    .chronology article {--role-size:19px;--pad:23px;--copy-size:13.5px}
+  }
+  @container (max-width:595px){
+    .chronology article {display:block;--mark-width:90px;--mark-radius:9px;--step:0px;--before-bullets:13px}
+    .time {flex-direction:row;align-items:center;justify-content:space-between;padding:0 0 15px;gap:9px;text-align:right}
+    strong {font-size:12px}
+    .job {padding:0}
+    .job:before,.job:after {display:none}
+    .chronology article + article {margin-top:25px;border-top:1px solid #d2c8ab32;padding-top:25px}
+  }
+  @media print{
+    .chronology {container-type:normal}
+    .chronology article {break-inside:avoid;--axis:122px;--pad:9px;--step:12px}
+    .job:before,.job:after {display:none}
+    strong,.time {font-size:8.5pt}
+  }
+</style>

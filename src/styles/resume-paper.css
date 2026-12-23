@@ -1,0 +1,30 @@
+@media print {
+  .profile-layout :is(.profile-top,.studies,.honors,.abilities,.leadership-view) {container-type:normal}
+  .profile-layout #profile .cv-profile-head {display:block;isolation:auto;border-radius:0;padding:0;overflow:visible}
+  .profile-layout #profile .cv-profile-head .display {font:700 24pt/1.2 "DM Sans",sans-serif}
+  .profile-layout #profile .cv-profile-head .summary {display:block;border:0;margin:8px 0;padding:0}
+  .profile-layout #profile .cv-profile-head .summary p {font-size:9.5pt;line-height:1.45;font-weight:400;margin:0}
+  .profile-layout #profile .contacts {font-size:9pt;gap:20px;margin:0;padding:0}
+  .profile-layout .resume-redesign .cv-section {margin:15px 0 0}
+  .profile-layout .resume-redesign .cv-section-heading {margin-bottom:12px}
+  .profile-layout .resume-redesign :is(#teaching,#skills,#publications) {break-before:page;margin-top:0}
+  .profile-layout #education .schools,.profile-layout #education .school {display:block;margin:0;padding:0;overflow:visible}
+  .profile-layout #education .school+.school {margin-top:8px}
+  .profile-layout #education .school .details h3 {font:bold 11pt/1.2 "DM Sans",sans-serif}
+  .profile-layout #education .degree {display:flex;align-items:baseline;justify-content:space-between}
+  .profile-layout #education .degree span,.profile-layout #education .details p,.profile-layout #education .research * {font-size:9pt;line-height:1.35}
+  .profile-layout #education .research span,.profile-layout #education .research a {display:inline;font-size:8.5pt;margin-right:4px;letter-spacing:0;text-transform:none}
+  .profile-layout #education .research :is(svg){display:none}
+  .profile-layout #recognition .registry .category{display:grid!important;grid-template-columns:1fr 1fr;gap:16px}
+  .profile-layout #recognition .registry .category .record {display:block!important;overflow:visible;isolation:auto;break-inside:avoid}
+  .profile-layout #recognition .registry .category .record .rec-type{font-size:7.8pt;line-height:1.15;margin-bottom:3px}
+  .profile-layout #recognition .record :is(p,a) {font-size:8.5pt;line-height:1.35}
+  .profile-layout :is(.cv-projects,.cv-publications){gap:11px}
+  .profile-layout :is(#publications,#projects) .cv-entry p {margin-top:4px;line-height:1.35}
+  .profile-layout .profile-more{margin-top:12px;font-size:9pt}
+  .profile-layout #leadership .student-post{display:block;break-inside:avoid;overflow:visible}
+  .profile-layout #leadership .office {display:flex!important;gap:8px;align-items:baseline}
+  .profile-layout #leadership .office h3 {font:bold 11pt/1.1 "DM Sans",sans-serif}
+  .profile-layout #leadership .office .years {margin-left:auto}
+  .profile-layout #leadership .point h4,.profile-layout #leadership .point p{font-size:9pt;line-height:1.3}
+}

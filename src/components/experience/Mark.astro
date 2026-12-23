@@ -1,0 +1,19 @@
+---
+import { local } from '../../lib/urls';
+const { name } = Astro.props;
+const sizes: Record<string,number[]> = {serafin:[512,203],icps:[1440,630],egsa:[213,147],enppi:[284,88]};
+const file = name === 'icps' ? 'covers/icps-lab-logo.webp' : 'employers/'+name+'.png';
+---
+<span class:list={['brand',name]} aria-hidden="true">
+  <img src={local('images/'+file)} alt="" width={sizes[name][0]} height={sizes[name][1]} decoding="sync"/>
+</span>
+<style>
+  .brand {width:var(--mark-width,112px);aspect-ratio:1.98;flex:none;position:relative;display:grid;place-items:center;background:#fdfcf9;box-shadow:0 3px 13px #0001;border:1px solid #ddd3ba66;border-radius:var(--mark-radius,12px);overflow:hidden}
+  .brand img {width:76%;height:100%;object-fit:contain;position:absolute}
+  .icps {background:#fff}
+  .icps img {width:113%;max-width:none;top:9%;height:117%;object-position:center top}
+  .egsa {background:linear-gradient(135deg,#0d2c50,#14233a);border-color:#b1d7ff40}
+  .egsa img {width:100%;height:119%;max-width:none}
+  .enppi img {width:70%}
+  @media print{.brand{display:none}}
+</style>

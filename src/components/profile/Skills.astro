@@ -1,0 +1,92 @@
+---
+import { domains, printSkills } from '../../data/skills';
+import { local } from '../../lib/urls';
+---
+<div class="abilities">
+  <div class="skills-view">
+    {domains.map(domain=>
+      <div class:list={['domain',domain.motif]}>
+        {domain.fields.map(field=>
+          <div class="field">
+            <div class="field-heading">
+              <h3>{field.title}</h3>
+            </div>
+            <ul class="tools" aria-label={field.title}>
+              {field.technologies.map(tool=><li class="pair"><span class:list={['symbol',tool.style]}>
+                <img src={local(tool.src)} width="44" height="44" loading="lazy" decoding="async" alt=""/>
+              </span><span class="tech">{tool.name}</span></li>)}
+            </ul>
+            <div class="notes">{field.notes.map(note=><p>{note}</p>)}</div>
+          </div>
+        )}
+      </div>)}
+  </div>
+  <dl class="skills-print">
+    {printSkills.map(c=><div><dt>{c.label}</dt><dd>{c.text}</dd></div>)}
+  </dl>
+</div>
+<style>
+  .abilities{container-type:inline-size}
+  .skills-print{display:none}
+  .skills-view{--ink:#f4ede3;--body:#c8c2bb;--hair:#fff2d726}
+  .domain{--high:#b7d7ef;--tint:66 123 156;min-width:0}
+  .layers{--high:#f0baba;--tint:165 75 94}
+  .board{--high:#d0dda3;--tint:128 144 72}
+  .field,.field-heading,.notes{min-width:0}
+  .skills-view :is(h3,h4){color:var(--ink);margin:0;line-height:1.23;text-wrap:balance}
+  .field-heading :is(h3,h4){font-size:17px;font-weight:630;letter-spacing:-.025em}
+  .notes p{color:var(--body);font-weight:405;font-size:13.5px;line-height:1.55;text-wrap:pretty;margin:0}
+  .notes p+p{margin-top:5px}
+  .tools{list-style:none;display:grid;margin:0;padding:0;gap:12px 18px;align-content:start}
+  .tools .pair{display:flex;align-items:center;gap:10px;padding:0;margin:0;color:var(--ink);font-size:14px;font-weight:570;line-height:1.25;letter-spacing:-.015em;min-width:0}
+  .tech{min-width:0;overflow-wrap:anywhere}
+  .symbol{display:grid;grid-template:100% / 100%;place-items:center;flex:none;width:var(--size,34px);height:var(--size,34px);position:relative;border-radius:26%;background:#faf8f3;box-shadow:0 2px 3px #0002}
+  .symbol img{display:block;width:74%;height:74%;object-fit:contain;max-width:none}
+  .symbol:is(.oai,.lena,.omnet,.ns3,.sumo,.siemens) img{width:91%;height:84%}
+  .symbol:is(.ns3,.sumo){background:#253744;box-shadow:inset 0 0 0 1px #aac5d928}
+  .git img{filter:invert(39%) sepia(96%) saturate(1911%) hue-rotate(343deg) brightness(99%)}
+  .esp img{filter:invert(21%) sepia(94%) saturate(3594%) hue-rotate(349deg) brightness(107%)}
+  .siemens img{filter:invert(38%) sepia(99%) saturate(1010%) hue-rotate(137deg) brightness(90%)}
+  .wireshark img,.docker img{filter:invert(35%) sepia(96%) saturate(1844%) hue-rotate(185deg) brightness(98%)}
+  .bluetooth img{filter:invert(26%) sepia(99%) saturate(3962%) hue-rotate(207deg) brightness(94%)}
+  .mqtt img{filter:invert(21%) sepia(23%) saturate(2542%) hue-rotate(237deg) brightness(96%)}
+  .symbol.ueransim img{width:79%;height:80%}
+  /* Compact directory */
+  .skills-view .field{display:grid;grid-template-columns:35fr 65fr;gap:8px 4.8%;padding:23px 0;border-bottom:1px solid var(--hair);align-items:start}
+  .skills-view .domain:first-child .field:first-child{padding-top:0}
+  .skills-view .domain:last-child .field:last-child{padding-bottom:0;border:0}
+  .skills-view .symbol:not(.oai,.ueransim,.omnet,.lena,.helm,.bash,.mqtt){background:none;box-shadow:none}
+  .skills-view .symbol:is(.ns3,.sumo) img{width:100%;height:100%}
+  .skills-view .symbol:is(.siemens,.esp,.bluetooth,.git,.docker,.wireshark) img{filter:brightness(0) invert(89%)}
+  .skills-view .symbol.siemens img{filter:brightness(0) invert(93%) sepia(8%) saturate(1541%) hue-rotate(109deg)}
+  .skills-view .symbol.bluetooth img,.skills-view .symbol.docker img,.skills-view .symbol.wireshark img{filter:brightness(0) invert(69%) sepia(100%) saturate(909%) hue-rotate(173deg)}
+  .skills-view .symbol.esp img,.skills-view .symbol.git img{filter:brightness(0) invert(66%) sepia(38%) saturate(2937%) hue-rotate(319deg)}
+  .skills-view h3{font-size:18px;color:var(--high)}
+  .skills-view .tools{grid-area:1/2/3/3;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 12px;align-self:center}
+  .skills-view .notes{grid-column:1}
+  .skills-view .tools:has(.pair:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills-view .tools .pair{font-size:clamp(13px,1.5cqi,15px)}
+  .skills-view .notes p{font-size:13px}
+  @container(max-width:880px){
+    .skills-view .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .skills-view .field{grid-template-columns:43fr 57fr;column-gap:4%}
+    .skills-view .pair{--size:31px;gap:8px}
+  }
+  @container(max-width:680px){
+    .skills-view .field{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+    .skills-view .tools{align-self:stretch;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+  }
+  @container(max-width:355px){
+    .skills-view .tools{grid-template-columns:1fr 1fr;gap:12px}
+    .skills-view .pair{--size:27px}
+    .skills-view .radio .field:first-child .tools li:first-child{grid-column:1/-1}
+    .skills-view .tools .pair{font-size:12px;letter-spacing:-.025em}
+  }
+  @media print{
+    .skills-view{display:none}
+    .skills-print{display:block;margin:0}
+    .skills-print>div{display:grid;grid-template-columns:29% 1fr;gap:18px;break-inside:avoid;padding:4px 0}
+    .skills-print dt,.skills-print dd{font-size:9pt;line-height:1.45;margin:0}
+    .skills-print dt{font-weight:650}
+  }
+</style>

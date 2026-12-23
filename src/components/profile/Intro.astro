@@ -1,0 +1,63 @@
+---
+import { intro } from '../../data/resume-profile';
+import { email,github,linkedin,externalLink } from '../../lib/urls';
+import Arrow from '../Arrow.astro';
+import Glyph from './Glyph.astro';
+---
+<div class="profile-top">
+  <header class="cv-profile-head">
+    <div class="name">
+      <div class="caption">Professional profile</div>
+      <h1 class="display">Abdelrahman <span>Elsayed</span></h1>
+    </div>
+    <div class="summary">{intro.map(line=><p>{line}</p>)}</div>
+    <div class="contacts">
+      <span><Glyph name="pin" size={16}/>Montreal, Canada</span>
+      <a href={'mailto:'+email}>{email}</a>
+      <a href={github} {...externalLink(github)}>GitHub <Arrow diagonal/></a>
+      <a href={linkedin} {...externalLink(linkedin)}>LinkedIn <Arrow diagonal/></a>
+    </div>
+  </header>
+</div>
+<style>
+  .profile-top{container-type:inline-size}
+  .cv-profile-head{
+    display:grid;grid-template-columns:42fr 58fr;column-gap:5%;row-gap:26px;
+    padding:clamp(22px,4.2cqi,48px);border-radius:24px;
+    background:radial-gradient(ellipse at 92% 55%,#86505a88,transparent 50%),linear-gradient(110deg,#20201f 12%,#352129 65%,#451d21);
+    box-shadow:inset 0 0 0 1px #ffe0e62e;--accent:#f1c8bc;--ink:#f3ebe0;--copy:#e1d7ce;color:var(--ink)
+  }
+  .caption{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:14px}
+  .cv-profile-head .display{font-size:clamp(32px,5.65cqi,66px);font-weight:680;line-height:1;letter-spacing:-.055em;margin:0;color:var(--ink);text-wrap:balance}
+  .cv-profile-head .summary p{font-size:clamp(15px,1.63cqi,18px);font-weight:430;line-height:1.6;max-width:75ch;color:var(--copy);text-wrap:pretty;margin:0}
+  .cv-profile-head .summary p+p{margin-top:11px}
+  .contacts{display:flex;gap:10px 24px;flex-wrap:wrap;font-weight:550;font-size:13px}
+  .contacts a,.contacts span{display:inline-flex;align-items:center;gap:5px;color:inherit}
+  .contacts span{color:var(--accent)}
+  .contacts a{overflow-wrap:anywhere;text-decoration:none}
+  .contacts a:hover{text-decoration:underline}
+  .contacts :global(.arrow){height:14px;width:14px}
+
+  .cv-profile-head .display{font-size:5.25cqi}
+  .display span{display:block}
+  .contacts{grid-column:1/-1;border-top:1px solid #ecd2c534;padding-top:20px}
+  .contacts :first-child{margin-right:auto}
+  @container(max-width:760px){
+    .cv-profile-head{grid-template-columns:1fr;gap:20px}
+    .cv-profile-head .display{font-size:7.3cqi}
+    .display span{display:inline}
+  }
+  @container(max-width:540px){
+    .cv-profile-head{border-radius:18px;padding:21px;gap:17px}
+    .cv-profile-head .display{font-size:10.3cqi}
+    .cv-profile-head .summary p{font-size:14px}
+    .contacts{font-size:12px;gap:10px 16px;padding-top:16px}
+    .contacts span,.contacts a:first-of-type{width:100%}
+    .caption{font-size:10px;letter-spacing:.1em}
+  }
+  @media print{
+    .caption{display:none}
+    .display span{display:inline}
+    .contacts{border:0}
+  }
+</style>
