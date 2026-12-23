@@ -1493,15 +1493,6 @@ nav a[aria-current=page] {
 .recommendation-number { color: var(--sand); }
 .experience-details { font-size: 14px; line-height: 1.75; color: var(--muted); margin-top: 11px; }
 .experience-details li + li { margin-top: 7px; }
-.teaching-entry { display: grid; grid-template-columns: minmax(170px,.8fr) 1.4fr; gap: 25px; margin-top: 28px; }
-.teaching-entry + .teaching-entry { margin-top: 35px; }
-.teaching-entry h3 { font-size: 19px; line-height: 1.3; }
-.teaching-entry .role-title { font-size: 13px; margin-top: 7px; }
-.teaching-entry .role-dates { font-size: 12px; margin-top: 7px; }
-.teaching-description { font-size: 14px; line-height: 1.7; color: var(--muted); }
-.course-list { list-style: none; padding: 0; display: grid; gap: 10px; margin-top: 15px; }
-.course-list li { display: grid; grid-template-columns: 82px minmax(0,1fr); gap: 10px; align-items: baseline; font-size: 13px; line-height: 1.5; }
-.course-code { color: var(--sand); font-size: 11px; letter-spacing: .025em; }
 .course-source { margin-top: 23px; font-size: 12px; }
 .recognition-list { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .recognition-list h3 { font-size: 20px; line-height: 1.25; }
@@ -1515,10 +1506,6 @@ nav a[aria-current=page] {
 .resume-sheet > section + section { margin-top: 48px; }
 .resume-sheet section > article { border: 0; padding: 0; margin-top: 25px; }
 .resume-sheet h2 { color: var(--creme); }
-.resume-sheet .teaching-entry { padding: 0; border: 0; gap: 28px; }
-.resume-sheet .teaching-entry .role-title { color: var(--sand); }
-.resume-sheet .course-list { margin-top: 13px; }
-.resume-sheet .course-list li { margin-top: 0; font-size: 12px; }
 .resume-sheet .profile-more { margin-top: 22px; font-size: 13px; }
 .profile-skills { display: grid; gap: 17px; margin: 20px 0 0; }
 .profile-skills dt { font-size: 13px; color: var(--sand); }
@@ -1534,19 +1521,15 @@ nav a[aria-current=page] {
   .all-projects-action { margin-top: 22px; justify-content: flex-start; }
   .context-strip { margin-top: 47px; padding-top: 0; }
   .gallery-painting { grid-template-columns: 1fr; gap: 30px; }
-  .teaching-entry { grid-template-columns: 1fr; gap: 15px; }
-  .teaching-entry h3 { font-size: 19px; }
-  .teaching-entry + .teaching-entry { margin-top: 30px; }
   .recognition-list { grid-template-columns: 1fr; gap: 27px; }
   .resume-sheet { padding: 27px 20px; }
   .resume-sheet > section + section { margin-top: 37px; }
-  .resume-sheet .teaching-entry { gap: 14px; }
   .profile-index { gap: 4px 20px; }
 }
 @media print {
   .profile-index { display: none!important; }
   .resume-sheet { background: white!important; color: black!important; padding: 0; }
-  .resume-sheet h2, .resume-sheet h3, .resume-sheet p, .resume-sheet li, .resume-sheet dt, .resume-sheet dd, .resume-sheet .course-code, .resume-sheet .role-title, .resume-sheet .role-dates { color: black!important; }
+  .resume-sheet h2, .resume-sheet h3, .resume-sheet p, .resume-sheet li, .resume-sheet dt, .resume-sheet dd, .resume-sheet .role-title, .resume-sheet .role-dates { color: black!important; }
   .resume-sheet section > article { break-inside: avoid; }
   .resume-sheet > section + section { margin-top: 23px; }
   .resume-sheet h2 { break-after: avoid; }
@@ -1565,10 +1548,6 @@ nav a[aria-current=page] {
 .recommendation-art.film-poster { width: 52px; height: 78px; object-fit: contain; border-radius: 4px; }
 .recommendation-list li > div { min-width: 0; }
 .recommendation-list h3 { line-height: 1.35; }
-.teaching-courses { margin-top: 18px; }
-.teaching-courses summary { cursor: pointer; color: var(--sand); font-size: 13px; padding: 7px 0; }
-.teaching-courses summary > span { font-size: 11px; color: var(--muted); margin-left: 10px; }
-.teaching-courses[open] summary { margin-bottom: 12px; }
 @media(max-width:1000px) {
   .gallery-painting .gallery-image-link { height: 235px; }
 }
@@ -1589,7 +1568,6 @@ nav a[aria-current=page] {
   .recommendation-list h3 { font-size: 15px; }
 }
 @media print {
-  .teaching-courses .course-list { display: grid; }
 }
 
 /* Selected botanical texture: monochrome, fixed, and deliberately quiet. */
@@ -1645,14 +1623,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .cv-experience h3 { color: #c0c3a4; }
 .resume-redesign .cv-experience ul { padding-left: 17px; }
 .resume-redesign .cv-experience li::marker { color: #9b9e7b; }
-.resume-redesign .teaching-entry { margin-top: 0; padding: 0; border: 0; grid-template-columns: minmax(170px,.85fr) 1.5fr; gap: 27px; }
-.resume-redesign .teaching-entry + .teaching-entry { margin-top: 35px; }
-.resume-redesign .teaching-entry .role-title { font-weight: 500; }
-.resume-redesign .teaching-entry .role-dates { color: var(--muted); }
-.resume-redesign .teaching-description { color: var(--muted); font-size: 13px; }
-.resume-redesign .course-list { gap: 9px; }
-.resume-redesign .course-list li { align-items: start; font-size: 12px; line-height: 1.6; grid-template-columns: 76px minmax(0,1fr); margin: 0; }
-.resume-redesign .course-code { display: inline-block; width: fit-content; padding: 1px 6px; border-radius: 4px; color: var(--sand); background: #302920; font-size: 10px; line-height: 1.8; }
 .cv-education { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .resume-redesign .cv-education .cv-entry { background: #23261fdf; padding: 25px; border-radius: 14px; }
 .cv-degree { display: inline-block; margin-bottom: 16px; color: #c0c3a4; font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
@@ -1689,7 +1659,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   .cv-introduction { grid-template-columns: 1fr; padding: 28px; }
   .cv-contact { align-self: auto; }
   .cv-education, .cv-recognition, .cv-leadership { gap: 16px; }
-  .resume-redesign .teaching-entry { grid-template-columns: 1fr; gap: 15px; }
 }
 @media(max-width:700px) {
   .resume-layout { grid-template-columns: 1fr; gap: 25px; }
@@ -1725,17 +1694,13 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   .cv-section-heading { gap: 8px; margin-bottom: 13px; break-after: avoid; }
   .cv-section-number { width: auto; height: auto; font-size: 9pt; }
   .resume-redesign .cv-section-heading h2 { font-size: 14pt; }
-  .resume-redesign .cv-entry, .resume-redesign .teaching-entry { break-inside: avoid; }
+  .resume-redesign .cv-entry, .resume-redesign .profile-skills > div { break-inside: avoid; }
   .resume-redesign .cv-entry p, .resume-redesign .cv-entry li { font-size: 9pt; }
-  .resume-redesign .cv-entry h3, .resume-redesign .teaching-entry h3 { font-size: 11pt; }
+  .resume-redesign .cv-entry h3 { font-size: 11pt; }
   .cv-experience, .cv-projects, .cv-publications { gap: 15px; }
   .resume-redesign .cv-experience .cv-entry, .resume-redesign .cv-leadership .cv-entry { border: 0; padding-left: 0; }
   .resume-redesign .cv-education .cv-entry, .resume-redesign .cv-recognition .cv-entry, .profile-skills > div { padding: 0; border-radius: 0; }
   .cv-degree { font-size: 12pt; margin-bottom: 6px; }
-  .resume-redesign .teaching-entry { grid-template-columns: 1fr 1.5fr; gap: 20px; }
-  .resume-redesign .course-list { gap: 5px; }
-  .resume-redesign .course-list li { font-size: 8pt; }
-  .resume-redesign .course-code { padding: 0; font-size: 8pt; }
   .resume-redesign .cv-recognition .cv-entry:first-child { grid-column: auto; }
 }
 

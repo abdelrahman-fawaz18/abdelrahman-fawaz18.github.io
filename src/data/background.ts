@@ -6,21 +6,53 @@ export const professionalExperience = [
 ];
 
 export const teachingExperience = [
-  { organization: 'Polytechnique Montréal', title: 'Co-lecturer', dates: 'Fall 2024', description: 'Delivered lectures and laboratory sessions on fault diagnosis, analysis, and maintenance engineering.', courses: [{ code: 'IND8217E', title: 'Fault Analysis and Maintenance' }] },
-  { organization: 'Egypt-Japan University of Science and Technology', title: 'Teaching Assistant', dates: 'May 2022 – Dec 2023', description: 'Supported course instruction and practical laboratory teaching across electronics, circuits, communications, signal processing, and mathematics. Laboratory work used MATLAB, Simulink, LabVIEW, oscilloscopes, and signal generators.', courses: [
-    { code: 'ECE 439', title: 'Data Communication Networks' },
-    { code: 'ECE 325', title: 'Digital Signal Processing Lab' },
-    { code: 'ECE 323', title: 'Electronic Circuits Lab' },
-    { code: 'ECE 315', title: 'Signal and Systems Lab' },
-    { code: 'ECE 312', title: 'Electric Circuits' },
-    { code: 'ECE 313', title: 'Electric Circuits Lab' },
-    { code: 'EPE 222', title: 'Measurements and Instrumentations Lab' },
-    { code: 'ECE 222', title: 'Digital Logic Design Lab' },
-    { code: 'ECE 212', title: 'Electronics Engineering Lab' },
-    { code: 'MTH 211', title: 'Probability and Statistics' },
-    { code: 'MTH 121', title: 'Mathematics (2) (Calculus + Linear Algebra)' },
-    { code: 'MTH 111', title: 'Mathematics (1) (Calculus + Linear Algebra)' },
-  ] },
+  {
+    organization: 'Polytechnique Montréal',
+    title: 'Co-lecturer',
+    dates: 'Fall 2024',
+    course: { code: 'IND8217E', title: 'Fault Analysis and Maintenance' },
+    description: 'I delivered lectures and led lab sessions on diagnosing equipment faults, analyzing failures, and planning maintenance.',
+  },
+  {
+    organization: 'Egypt-Japan University of Science and Technology',
+    title: 'Teaching Assistant',
+    dates: 'May 2022 – Dec 2023',
+    description: 'I led communications and electronics labs and supported courses in signal processing, circuits, and mathematics. Students analyzed network traffic and used MATLAB, Simulink, and LabVIEW for lab exercises. I also guided them through measurements with oscilloscopes and signal generators.',
+    subjects: [
+      {
+        title: 'Communications & signals',
+        courses: [
+          { code: 'ECE 439', title: 'Data Communication Networks' },
+          { code: 'ECE 325', title: 'Digital Signal Processing Lab' },
+          { code: 'ECE 315', title: 'Signals and Systems Lab' },
+        ],
+      },
+      {
+        title: 'Circuits & electronics',
+        courses: [
+          { code: 'ECE 323', title: 'Electronic Circuits Lab' },
+          { code: 'ECE 312', title: 'Electric Circuits' },
+          { code: 'ECE 313', title: 'Electric Circuits Lab' },
+        ],
+      },
+      {
+        title: 'Instrumentation & logic',
+        courses: [
+          { code: 'EPE 222', title: 'Measurements and Instrumentation Lab' },
+          { code: 'ECE 222', title: 'Digital Logic Design Lab' },
+          { code: 'ECE 212', title: 'Electronics Engineering Lab' },
+        ],
+      },
+      {
+        title: 'Mathematics',
+        courses: [
+          { code: 'MTH 211', title: 'Probability and Statistics' },
+          { code: 'MTH 121', title: 'Mathematics II · Calculus & Linear Algebra' },
+          { code: 'MTH 111', title: 'Mathematics I · Calculus & Linear Algebra' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const recognition = [

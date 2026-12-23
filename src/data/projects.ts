@@ -161,8 +161,6 @@ export const projects = [
 export const caseStudies = projects;
 const highlightOrder = ['drivetwin', '5g-standalone-deployment', 'cloud-native-5g', 'ev-connectivity-qos', 'wearable-health-monitoring'];
 export const featuredProjects = projects.filter(project => project.featured).sort((a, b) => highlightOrder.indexOf(a.slug) - highlightOrder.indexOf(b.slug));
-const profileOrder = ['ev-connectivity-qos', 'cloud-native-5g', 'wearable-health-monitoring', 'nr-scheduler-validation', 'cv2x-montreal'];
-export const profileProjects = projects.filter(project => profileOrder.includes(project.slug)).sort((a, b) => profileOrder.indexOf(a.slug) - profileOrder.indexOf(b.slug));
 
 export const roles = [
   { organization: 'Solutions Serafin', title: 'Wireless Systems Specialist, EV Connectivity', dates: 'Jan 2024 – Oct 2026', summary: 'Connected an EV motor testbed to the lab over MQTT for maintenance telemetry and analysis.' },

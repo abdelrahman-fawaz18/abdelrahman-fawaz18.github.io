@@ -1,0 +1,89 @@
+---
+import { teachingExperience } from '../data/background';
+
+const icons: Record<string, { color: string; path: string }> = {
+  'Communications & signals': { color: '#90c6c4', path: 'M2 12h4l3-8 5 16 3-8h5' },
+  'Circuits & electronics': { color: '#e0b398', path: 'M2 12h3l2-5 3 10 4-10 3 10 2-5h3' },
+  'Instrumentation & logic': { color: '#b9c88e', path: 'M2 17h3V7h7v10h7V7h3' },
+  'Mathematics': { color: '#c5b2da', path: 'M2 17c5 0 5-11 10-11s5 11 10 11M2 20h20' },
+};
+---
+<div class="teaching-view">
+  <div class="teaching-appointments">
+    {teachingExperience.map(role => (
+      <div class="appointment">
+        <div>
+          <h3>{role.organization}</h3>
+          <div class="role-line"><strong>{role.title}</strong><span class="term">{role.dates}</span></div>
+        </div>
+        <div>
+          {role.course && <div class="topic"><span>{role.course.code}</span> {role.course.title}</div>}
+          <p>{role.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="course-index">
+    {teachingExperience.flatMap(role => role.subjects ?? []).map(subject => {
+      const icon = icons[subject.title];
+      return (
+        <div class="subject" style={{ '--subject': icon.color }}>
+          <h4>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d={icon.path} />
+            </svg>
+            {subject.title}
+          </h4>
+          <ul>
+            {subject.courses.map(course => <li><span>{course.code}</span>{course.title}</li>)}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</div>
+<style>
+  .teaching-view {container-type:inline-size;--pale:#ede6da;--tone:#d8c4ac;--sub:#c8c1b7;--edge:#ede2cd27}
+  .teaching-view h3 {font-size:19px;letter-spacing:-.025em;color:var(--pale);line-height:1.27;text-wrap:pretty}
+  .teaching-view p {font-size:14px;line-height:1.67;color:var(--sub)}
+  .teaching-appointments {display:grid;gap:23px}
+  .appointment {display:grid;grid-template-columns: minmax(0,.86fr) minmax(0,1.34fr);gap:5%;align-items:start}
+  .appointment + .appointment {border-top:1px solid var(--edge);padding-top:23px}
+  .role-line {display:flex;align-items:baseline;gap:6px 13px;flex-wrap:wrap;margin-top:7px;line-height:1.5}
+  .role-line strong {font-size:14px;font-weight:600;color:var(--tone)}
+  .role-line .term {font-size:12px;color:#b9b1a7;font-variant-numeric:tabular-nums}
+  .topic {display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;color:var(--pale);font-size:14px;font-weight:640;line-height:1.45;margin-bottom:7px}
+  .topic span {font-size:11px;letter-spacing:.03em;color:#e3c7ac;background:#4736267a;border:1px solid #d0aa7126;border-radius:5px;padding:2px 7px}
+
+  .course-index {margin-top:25px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 38px}
+  .subject {border-top:1px solid #efe4cc27;break-inside:avoid;padding:15px 0 0}
+  .subject h4 {margin:0;display:flex;gap:9px;align-items:center;font-size:14px;line-height:1.35;font-weight:620;color:var(--subject)}
+  .subject ul {list-style:none;padding:0;margin:9px 0 0;display:grid;gap:6px}
+  .subject li {font-size:13px;line-height:1.5;color:#dcd6cc;display:grid;grid-template-columns:66px minmax(0,1fr);align-items:baseline;margin:0}
+  .subject li+li{margin:0}
+  .subject li span {color:#b5aea4;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  @container (max-width:690px) {
+    .appointment, .course-index {grid-template-columns:1fr}
+    .appointment {gap:12px}
+    .teaching-appointments {gap:20px}
+    .role-line {margin-top:4px}
+    .course-index {gap:15px}
+    .subject {padding-top:12px}
+  }
+  @media print {
+    .teaching-view {container-type:normal}
+    .teaching-view h3 {font-size:11pt}
+    .teaching-view p, .teaching-view strong, .topic {font-size:9pt;line-height:1.4}
+    .teaching-appointments {gap:10px}
+    .appointment {grid-template-columns:.8fr 1.3fr;gap:4%;break-inside:avoid}
+    .appointment + .appointment {border:0;padding:0}
+    .course-index {margin-top:6px;gap:10px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .subject {padding-top:6px;border-color:#ddd}
+    .subject h4 {font-size:9pt}
+    .subject h4 svg {display:none}
+    .subject ul {margin-top:3px;gap:3px}
+    .subject li {font-size:8pt;line-height:1.3;grid-template-columns:55px minmax(0,1fr)}
+    .subject li span {font-size:7.5pt}
+  }
+</style>
