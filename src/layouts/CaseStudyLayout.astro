@@ -10,11 +10,11 @@ const cover = caseStudies[current]?.coverImage;
 const coverUrl = cover && local(cover.src);
 const next = caseStudies[(current + 1) % caseStudies.length];
 ---
-<BaseLayout title={`${front.title} | Abdelrahman Elsayed`} description={front.summary} active="work">
+<BaseLayout title={`${front.title} | Abdelrahman Elsayed`} description={front.summary} active="work" socialPreview={cover && {src:'images/share/'+front.slug+'.jpg',width:1200,height:630,alt:cover.alt}}>
   <div data-viewer-gallery>
   <header class="page-heading case-heading">
     <a class="back-link" href={local('work/')}><Arrow /> All projects</a>
-    <p class="eyebrow">{front.category}</p>
+    {front.category && <p class="eyebrow">{front.category}</p>}
     <h1>{front.title}</h1>
     {!front.finding && <p class="lead">{front.summary}</p>}
     {cover && (
@@ -37,8 +37,8 @@ const next = caseStudies[(current + 1) % caseStudies.length];
         </div>}
       </div>
     )}
-    <dl class="case-meta"><div><dt>My role</dt><dd>{front.role}</dd></div><div><dt>Environment</dt><dd>{front.environment}</dd></div><div><dt>Tools</dt><dd>{front.tools}</dd></div></dl>
-    <div class="case-links">{front.repository && <a class="text-link" href={front.repository} {...externalLink(front.repository)}>Explore the code <Arrow diagonal /></a>}{front.report && <a class="text-link" href={front.report} {...externalLink(front.report)}>{front.reportLabel || 'Read the report'} <Arrow diagonal /></a>}</div>
+    {front.role && <dl class="case-meta"><div><dt>My role</dt><dd>{front.role}</dd></div><div><dt>Environment</dt><dd>{front.environment}</dd></div><div><dt>Tools</dt><dd>{front.tools}</dd></div></dl>}
+    {(front.repository || front.report) && <div class="case-links">{front.repository && <a class="text-link" href={front.repository} {...externalLink(front.repository)}>Explore the code <Arrow diagonal /></a>}{front.report && <a class="text-link" href={front.report} {...externalLink(front.report)}>{front.reportLabel || 'Read the report'} <Arrow diagonal /></a>}</div>}
   </header>
   <article class="case-body">
     <slot />
@@ -49,3 +49,39 @@ const next = caseStudies[(current + 1) % caseStudies.length];
   </div>
   <nav class="case-bottom" aria-label="More projects"><a class="text-link" href={local('work/')}><Arrow class="back-arrow" /> All projects</a><div><p class="eyebrow">Next project</p><a class="text-link" href={local(`work/${next.slug}/`)}>{next.shortTitle}<Arrow /></a></div></nav>
 </BaseLayout>
+
+<style is:global>
+  .case-body .ble-map{margin:26px auto 0;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:7%;padding:clamp(15px,3vw,32px) 6%;border:1px solid #44635c;background:linear-gradient(120deg,#17332f,#1c2328);border-radius:20px}
+  .ble-map svg{width:100%;height:auto}
+  .ble-map strong{display:block;margin-bottom:18px;font-size:clamp(20px,2.3vw,27px);letter-spacing:-.03em}
+  .ble-map span{display:flex;align-items:center;gap:10px;color:#dfede5;font-size:16px;padding:3px 0}
+  .ble-map span:before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px;background:#95dfce}
+  .ble-map span+span:before{background:#f4a060;border-radius:50%}
+  .ble-map small{display:block;font-size:13px;color:#b1cbbf;margin-top:17px}
+  @media(max-width:580px){.case-body .ble-map{grid-template-columns:1fr;gap:10px;padding-bottom:22px}.ble-map strong,.ble-map small{margin:6px 0}}
+</style>
+
+<style is:global>
+  .study-graphic{background:linear-gradient(120deg,#1d2e2e,#1b2023);border-radius:20px;border:1px solid #3b5050;margin-inline:0;padding:clamp(18px,3vw,34px);font-variant-numeric:tabular-nums}
+  .study-graphic figcaption{font-size:clamp(19px,2.1vw,25px);letter-spacing:-.035em;line-height:1.2;font-weight:650;color:#fff1df}
+  .study-graphic small{display:block;font-size:14px;color:#c3cbc7;line-height:1.5;margin-top:8px}
+  .bench-row,.bench-scale{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .bench-row{margin-top:22px;font-size:16px;line-height:1.4;row-gap:8px;--t:#96dcce}
+  .bench-row:nth-of-type(2){--t:#a7c5ef}
+  .bench-row:nth-of-type(3){--t:#f5bd89}
+  .bench-row b{color:var(--t)}
+  .bench-row i{width:100%;height:10px;border-radius:3px;background:linear-gradient(to right,var(--t) var(--n),#ffffff19 var(--n))}
+  .bench-scale{margin-top:9px;color:#b5c4c3;font-size:13px}
+  .case-body .reception table{min-width:0;margin-top:19px;font-size:clamp(12px,2vw,17px)}
+  .case-body .reception :is(th,td){background:none;color:#efe8dc;text-align:right;padding:13px 5px;border-bottom:1px solid #ffffff22;vertical-align:middle}
+  .case-body .reception th:first-child{text-align:left}
+  .case-body .reception td{font-weight:700;color:#98decb}
+  .case-body .reception tr:last-child td,.case-body .reception tbody tr:last-child th{border:0}
+  .case-body .reception tr:last-child td{color:#b5cff5}
+  .station-plot{background:linear-gradient(124deg,#32291f,#1c2022)}
+  .station-row{display:grid;align-items:center;grid-template-columns:2.6em 1fr 4.2em;gap:14px;font-size:15px;margin-top:13px}
+  .station-row i{height:12px;background:#90b8b5;display:block;width:var(--n);border-radius:2px}
+  .station-row b{text-align:right;font-weight:590}
+  .station-row.hot{color:#f5c289}
+  .station-row.hot i{background:#f5c289}
+</style>

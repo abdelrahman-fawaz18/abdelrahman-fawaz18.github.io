@@ -19,13 +19,15 @@ const sectionIds = ['professional', 'teaching', 'education', 'recognition', 'ski
 ---
 <BaseLayout title="Resume | Abdelrahman Elsayed" description="Experience, teaching, education, skills, projects, publications, recognition, and leadership in electronics and communications." active="resume">
   <div class="resume-layout profile-layout">
-    <aside class="cv-sidebar"><nav aria-label="Resume sections"><p class="eyebrow">On this page</p>{sections.map((section, index) => <a href={`#${sectionIds[index]}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{section}</a>)}</nav></aside>
+
     <article class="resume-sheet resume-redesign" aria-label="Printable professional profile">
-      <div id="profile"><Intro /></div>
       <div class="document-links">
-        <a href={local('Abdelrahman-Elsayed-Resume.pdf')} download><Glyph name="download" size={16}/> Download resume (PDF)</a>
-        <button type="button" id="print-resume">Print full profile</button>
+        <a href={local('Abdelrahman-Elsayed-Resume.pdf')} download><Glyph name="download" size={16}/> Resume PDF · 2 pages</a>
+        <button type="button" id="print-resume" hidden>Print full profile</button>
       </div>
+      <div id="profile"><Intro /></div>
+    <aside class="cv-sidebar"><nav aria-label="Resume sections"><p class="eyebrow">On this page</p>{sections.map((section, index) => <a href={`#${sectionIds[index]}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{section}</a>)}</nav></aside>
+
       <ResumeSection id="professional" title="Professional experience" number="01" tone="olive"><Experience /></ResumeSection>
       <ResumeSection id="teaching" title="Teaching experience" number="02" tone="sand"><TeachingSection /></ResumeSection>
       <ResumeSection id="education" title="Education" number="03" tone="olive"><Education/></ResumeSection>
@@ -37,9 +39,29 @@ const sectionIds = ['professional', 'teaching', 'education', 'recognition', 'ski
     </article>
   </div>
 </BaseLayout>
-<script>document.getElementById('print-resume')?.addEventListener('click', () => window.print());</script>
+<script>
+ const print=document.getElementById('print-resume');
+ if(print){print.addEventListener('click',()=>window.print());print.hidden=false}
+</script>
 
 <style>
+  #print-resume[hidden]{display:none}
+  .profile-layout .document-links a{padding:12px 15px;background:#ead9c5;color:#321f22;font-size:14px;font-weight:700;border-radius:50px}
+  @media screen and (min-width:701px){
+    .profile-layout{grid-template-rows:auto auto 1fr;row-gap:0}
+    .profile-layout .resume-sheet{display:contents}
+    .profile-layout .resume-sheet > :global(*){grid-column:2}
+    .profile-layout .resume-sheet #profile{grid-row:1}
+    .profile-layout .resume-sheet .cv-sidebar{grid-column:1;grid-row:1 / span 12;align-self:start}
+    .profile-layout .document-links{grid-row:2}
+  }
+  @media screen and (max-width:700px){
+    .profile-layout .document-links{margin:0 0 18px;justify-content:space-between;gap:12px 8px}
+    .profile-layout .document-links button{padding-block:10px}
+    .profile-layout .cv-sidebar{margin:27px 0 19px}
+    @media(max-width:365px){.profile-layout .document-links a{font-size:12px;padding-inline:10px}.profile-layout .document-links button{font-size:12px}}
+  }
+
   .profile-layout{margin-top:clamp(30px,4vw,60px)}
   .document-links{display:flex;align-items:center;gap:9px 22px;flex-wrap:wrap;margin-top:21px}
   .document-links a,.document-links button{display:flex;gap:8px;align-items:center;font:600 13px/1.4 'DM Sans',sans-serif;color:#c7cda5;text-decoration:none;cursor:pointer;border:0;background:none;padding:4px 0}

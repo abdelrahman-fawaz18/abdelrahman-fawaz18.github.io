@@ -29,7 +29,7 @@ const policies=[
         </svg>
         <div class="ev-bearers">{groups.map(([label,qfi,profile,codes])=><div class="ev-bearer" data-members={codes.join(' ')} style={'grid-column:span '+codes.length}>
           <b>{qfi}</b><small>{profile}</small>
-          <div class="ev-queue" aria-label={label+' buffer'}>{codes.map(c=><i class={c} data-packet={c}></i>)}</div>
+          <div class="ev-queue" role="img" aria-label={label+' buffer'}>{codes.map(c=><i class={c} data-packet={c}></i>)}</div>
         </div>)}</div>
         <svg class="ev-wires" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true">
           {(index===0?[200]:[100,250,350]).map(x=><path d={'M'+x+' 0 V14 Q'+x+' 23 '+(x===200?200:x<200?x+9:x-9)+' 23 H200 V46'}/>)}

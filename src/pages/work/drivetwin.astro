@@ -1,4 +1,5 @@
 ---
+import SectionMenu from '../../components/SectionMenu.astro';
 import Dashboard from '../../components/DriveTwinDashboard.astro';
 import Tech from '../../components/DriveTwinTech.astro';
 import Tools from '../../components/DriveTwinTools.astro';
@@ -224,4 +225,5 @@ const tripData=legs.map(leg=>leg.samples);
 <script>
   import '../../scripts/drivetwin.js';
 </script>
+<SectionMenu />
 </BaseLayout>

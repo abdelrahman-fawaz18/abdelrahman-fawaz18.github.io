@@ -114,8 +114,8 @@ export const projects = [
     description: 'Taking a microstrip patch antenna from simulation to fabrication, then comparing the measured RF response.',
     cover: 'antenna',
     coverImage: {
-      src: 'images/covers/microstrip-patch-antenna.webp',
-      alt: 'Exploded microstrip antenna diagram labeling the copper patch, feed line, dielectric substrate, and ground plane, with a spectrum analyzer illustration and CST Studio Suite icon alongside.',
+      src: 'images/covers/patch-network.webp',
+      alt: 'Exploded microstrip antenna diagram labeling the copper patch, feed line, dielectric substrate, and ground plane, with a network analyzer illustration and CST Studio Suite icon alongside.',
       width: 1586, height: 992,
     },
     featured: false, repository: null,
@@ -126,9 +126,9 @@ export const projects = [
     description: 'Validating industrial device interfaces at the ICPS Lab and connecting an EV motor testbed to the lab over MQTT.',
     cover: 'icps',
     coverImage: {
-      src: 'images/covers/icps-lab-logo.webp',
-      alt: 'Intelligent Cyber-Physical Systems Lab logo, Polytechnique Montréal.',
-      width: 1440, height: 630,
+      src: 'images/covers/icps-transfer.webp',
+      alt: 'An EV motor testbed sends speed, vibration and temperature readings over MQTT to the ICPS Lab at Polytechnique Montréal.',
+      width: 1600, height: 1000,
     },
     featured: false, repository: null,
   },

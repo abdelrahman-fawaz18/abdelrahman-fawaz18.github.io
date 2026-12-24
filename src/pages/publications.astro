@@ -6,7 +6,7 @@ import { projects } from '../data/projects';
 import { local, externalLink } from '../lib/urls';
 ---
 <BaseLayout title="Publications | Abdelrahman Elsayed" description="Published research on 5G QoS for EV maintenance telemetry and collaborative wearable IoT sensing work." active="publications">
-  <header class="page-heading"><p class="eyebrow">Published work</p><h1>Research &amp;<br />publications.</h1><p class="lead">Journal and conference papers on communication systems, EV maintenance, and wearable sensing.</p></header>
+  <header class="page-heading papers"><h1>Research &amp; publications</h1></header>
   <div class="publication-list">
     {publications.map(publication => {
       const project = projects.find(project => project.slug === publication.project);
@@ -15,7 +15,7 @@ import { local, externalLink } from '../lib/urls';
           <div><p class="pub-year">{publication.year}</p><p class="pub-status">Published</p></div>
           <div>
             <h2>{publication.title}</h2>
-            <p class="authors">{publication.authors}</p>
+            <p class="authors">{publication.authors.split(/(Abdelrahman (?:Elsayed|Fawaz))/g).map(name => name.startsWith('Abdelrahman ') ? <strong>{name}</strong> : name)}</p>
             <p class="venue">{publication.venue}</p>
             <p class="pub-note">{publication.description}</p>
             <div class="publication-links">
@@ -32,6 +32,11 @@ import { local, externalLink } from '../lib/urls';
 </BaseLayout>
 
 <style>
+  .papers{padding-bottom:clamp(6px,1.8vw,25px);border:0}
+  .papers h1{font-size:clamp(39px,6.2vw,88px);text-wrap:balance}
+  .publication-list{border-top:0}
+  .authors strong{color:#fff4de;font-weight:750}
+
   .publication-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 22px; margin-top: 17px; }
   .publication .publication-links a { font-size: 13px; margin-top: 0; }
 </style>

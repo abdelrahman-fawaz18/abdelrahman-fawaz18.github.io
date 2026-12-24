@@ -4,7 +4,7 @@ import Arrow from '../../components/Arrow.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import { projects } from '../../data/projects';
 
-const coverSizes = '(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 400px';
+const coverSizes = '(max-width: 700px) 100vw, (max-width: 1000px) 50vw, (max-width: 1510px) 31vw, 480px';
 const communicationsOrder: Record<string, number> = {
   '5g-standalone-deployment': 1,
   'cloud-native-5g': 2,
@@ -15,9 +15,9 @@ const communicationsOrder: Record<string, number> = {
 };
 const rank = (slug: string) => communicationsOrder[slug] ?? Number.MAX_SAFE_INTEGER;
 const groups = [
-  { id: 'communications', title: 'Communications & validation', summary: '5G core and cloud platforms, cellular performance, and vehicle communications.' },
-  { id: 'embedded', title: 'Embedded systems & RF', summary: 'Wearable sensors, Bluetooth localization, and antenna design and testing.' },
-  { id: 'industrial', title: 'Industrial systems & modeling', summary: 'Vehicle digital twins, lab equipment integration, production-line simulation, and failure prediction.' },
+  { id: 'communications', title: 'Communications & validation' },
+  { id: 'embedded', title: 'Embedded systems & RF' },
+  { id: 'industrial', title: 'Industrial systems & modeling' },
 ].map(group => {
   const cards = projects.filter(project => project.discipline === group.id);
   if (group.id === 'communications') cards.sort((a, b) => rank(a.slug) - rank(b.slug));
@@ -25,7 +25,7 @@ const groups = [
 });
 ---
 <BaseLayout title="Projects | Abdelrahman Elsayed" description="Projects across electronics, embedded sensing, communication networks, industrial systems, and simulation. Explore the details and available code." active="work">
-  <header class="page-heading projects-heading"><p class="eyebrow">Projects · {projects.length.toString().padStart(2, '0')}</p><h1>What I build<span class="name-period">.</span></h1><p class="lead">Electronics, software, and the systems that connect them. A closer look at my projects, from the hardware to the analysis.</p></header>
+  <header class="page-heading projects-heading"><h1>What I build</h1></header>
   <nav class="project-jump-links" aria-label="Project categories">
     {groups.map(group => <a class="quiet-link" href={`#${group.id}`}>{group.title}<span class="group-count" aria-hidden="true">{group.projects.length}</span><Arrow /></a>)}
   </nav>
@@ -33,7 +33,6 @@ const groups = [
     <section class="project-group" id={group.id} aria-labelledby={`${group.id}-heading`}>
       <header class="project-group-heading">
         <h2 id={`${group.id}-heading`}>{group.title}</h2>
-        <p>{group.summary}</p>
       </header>
       <div class="project-grid project-index-grid">
         {group.projects.map(project => <ProjectPreview project={project} imageSizes={coverSizes} showRepository />)}
@@ -43,6 +42,8 @@ const groups = [
 </BaseLayout>
 
 <style>
+  .projects-heading h1{font-size:clamp(37px,4.7vw,68px)}
+  .projects-heading{padding-bottom:24px}
   .project-jump-links {
     display: flex;
     flex-wrap: wrap;
@@ -60,7 +61,7 @@ const groups = [
     scroll-margin-top: 24px;
   }
   .project-group-heading h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; }
-  .project-group-heading p { color: var(--muted); margin: 10px 0 24px; }
+  .project-group-heading { margin-bottom: clamp(18px, 2vw, 26px); }
   .project-index-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

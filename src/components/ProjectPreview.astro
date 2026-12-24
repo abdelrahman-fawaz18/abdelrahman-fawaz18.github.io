@@ -13,14 +13,14 @@ const screenshot = project.coverImage;
 const linkProps = { href: local(`work/${project.slug}/`) };
 ---
 <article class="project-preview">
-  <a class:list={['project-art', `art-${project.cover}`, { 'project-screenshot': screenshot }]} {...linkProps} aria-label={`Read about ${project.title}`} tabindex="-1">
+  <div class:list={['project-art', `art-${project.cover}`, { 'project-screenshot': screenshot }]}>
     {screenshot ? (
       <img src={local(screenshot.src)} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} loading="lazy" decoding="async" />
     ) : <picture>
       <source type="image/avif" srcset={`${local(`images/covers/${project.cover}-640.avif`)} 640w, ${local(`images/covers/${project.cover}-1280.avif`)} 1280w`} sizes={imageSizes} />
       <img src={local(`images/covers/${project.cover}-1280.webp`)} srcset={`${local(`images/covers/${project.cover}-640.webp`)} 640w, ${local(`images/covers/${project.cover}-1280.webp`)} 1280w`} sizes={imageSizes} width="1280" height="853" loading={project.number > '03' ? 'lazy' : 'eager'} decoding="async" alt="" />
     </picture>}
-  </a>
+  </div>
   {screenshot?.credit && <a class="project-cover-credit" href={screenshot.credit.url} {...externalLink(screenshot.credit.url)}>{screenshot.credit.label}</a>}
   <div class="project-caption">
     <div>
@@ -29,14 +29,23 @@ const linkProps = { href: local(`work/${project.slug}/`) };
       ) : (
         <p class="project-meta">{project.category}<span aria-hidden="true"> · </span>{project.tools}</p>
       )}
-      <Heading><a {...linkProps}>{project.title}</a></Heading>
+      <Heading><a class="project-target" {...linkProps}>{project.title}</a></Heading>
       <p class="project-description">{project.description}</p>
     </div>
-    <div class="project-actions"><a class="project-cta" {...linkProps} aria-label={`View project: ${project.title}`}>View project <Arrow /></a>{showRepository && project.repository && <a class="repo-link" href={project.repository} {...externalLink(project.repository)} aria-label={`GitHub repository: ${project.title}`}><SocialIcon name="github" /> GitHub <Arrow diagonal /></a>}</div>
+    <div class="project-actions"><span aria-hidden="true" class="project-cta">View project <Arrow /></span>{showRepository && project.repository && <a class="repo-link" href={project.repository} {...externalLink(project.repository)} aria-label={`GitHub repository: ${project.title}`}><SocialIcon name="github" /> GitHub <Arrow diagonal /></a>}</div>
   </div>
 </article>
 
 <style>
+  .project-preview{position:relative;isolation:isolate}
+  .project-target::after{content:'';position:absolute;inset:0;border-radius:20px;z-index:1;cursor:pointer}
+  .project-target:focus-visible{outline:none}
+  .project-target:focus-visible::after{outline:3px solid #ece5ba;outline-offset:6px}
+  .project-description,.project-meta,.repo-link,.project-cover-credit{position:relative;z-index:2}
+  .project-meta,.project-description{cursor:text;user-select:text}
+  .project-cta{pointer-events:none}
+  .project-preview:has(.project-target:hover,.project-target:focus-visible) .project-cta{filter:brightness(1.22)}
+
   .grouped-meta {
     display: flex;
     flex-wrap: wrap;

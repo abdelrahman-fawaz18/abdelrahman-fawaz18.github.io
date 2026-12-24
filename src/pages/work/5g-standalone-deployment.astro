@@ -1,4 +1,5 @@
 ---
+import SectionMenu from '../../components/SectionMenu.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { local } from '../../lib/urls';
 import NetworkOverview from '../../components/standalone/NetworkOverview.astro';
@@ -55,6 +56,7 @@ import '../../styles/deployment-motion.css';
   <Performance />
   <Reference />
   <dialog id="detail-view"><button class="exit" type="button" aria-label="Close expanded figure">×</button></dialog>
+<SectionMenu />
 </BaseLayout>
 
 <script>

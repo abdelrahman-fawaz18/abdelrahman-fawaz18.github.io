@@ -14,13 +14,26 @@ if (!about.includes('name="robots" content="noindex"') || !about.includes('http-
 }
 const standalone = '/work/5g-standalone-deployment/';
 const uplink = '/work/ev-connectivity-qos/';
-const projectPreviews = new Map([
+const featured = new Map([
   ['/work/drivetwin/', { cover: 'drivetwin-technology.webp', image: '/images/drivetwin/social.png' }],
   [standalone, { cover: '5g-standalone-deployment.webp', image: '/images/5g-standalone-deployment/social-preview.png' }],
   ['/work/cloud-native-5g/', { cover: 'cloud-platform-overview-tools.webp', image: '/images/covers/cloud-platform-overview-tools.webp' }],
   [uplink, { cover: 'ev-qos-framework-tools.webp', image: '/images/ev-uplink/social.png' }],
   ['/work/wearable-health-monitoring/', { cover: 'wearable-health-cover-tools.webp', image: '/images/covers/wearable-health-cover-tools.webp' }],
 ]);
+const projectPreviews = new Map(featured);
+for (const [slug, cover] of [
+  ['5g-sa-validation', '5g-core-frosted-glass.webp'],
+  ['nr-scheduler-validation', 'nr-scheduler-urban.webp'],
+  ['cv2x-montreal', 'cv2x-montreal-tools.webp'],
+  ['ble-indoor-localization', 'ble-hospital-localization.webp'],
+  ['microstrip-patch-antenna', 'patch-network.webp'],
+  ['industrial-lab-integration', 'icps-transfer.webp'],
+  ['production-line-simulation', 'electronics-production-line.webp'],
+  ['equipment-failure-prediction', 'equipment-failure-prediction.webp'],
+]) {
+  projectPreviews.set(`/work/${slug}/`, { cover, image: `/images/share/${slug}.jpg` });
+}
 for (const route of projectPreviews.keys()) {
   if (!urls.some(url => url.pathname === route)) throw new Error('Missing project in sitemap ' + route);
 }
@@ -33,11 +46,15 @@ for (const url of urls) {
   if (html.includes('href="/about/')) throw new Error(`Stale About link on ${url.pathname}`);
   if (url.pathname === '/' || url.pathname === '/work/') {
     const cards = [...html.matchAll(/<article\b[^>]*class="project-preview"[^>]*>[\s\S]*?<\/article>/g)];
-    for (const [route, { cover }] of projectPreviews) {
-      const card = cards.find(([markup]) => markup.includes(cover))?.[0] || '';
-      const links = card.match(/<a\s[^>]*>/g)?.filter(tag => !tag.includes('class="repo-link"')) || [];
-      if (links.length !== 3 || links.some(tag => !tag.includes(`href="${route}"`) || tag.includes('target='))) {
-        throw new Error(`${url.pathname} must link the artwork, title and project action to ${route}.`);
+    const expected = url.pathname === '/' ? featured : projectPreviews;
+    if (cards.length !== expected.size) throw new Error(`Expected ${expected.size} project cards on ${url.pathname}.`);
+    for (const [route, { cover }] of expected) {
+      const card = cards.find(([markup]) => markup.includes(`src="/images/covers/${cover}"`))?.[0] || '';
+      const links = card.match(/<a\s[^>]*href="\/work\/[^"]+"[^>]*>/g) || [];
+      if (links.length !== 1 || !links[0].includes(`href="${route}"`) ||
+          !links[0].includes('class="project-target"') || links[0].includes('target=') ||
+          !card.includes('class="project-cta"')) {
+        throw new Error(`${url.pathname} must have one shared card link to ${route} for the artwork, title and action.`);
       }
     }
   }

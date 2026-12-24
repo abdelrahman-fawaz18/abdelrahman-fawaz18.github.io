@@ -9,18 +9,26 @@ environment: Eight-station electronics production-line model
 tools: AnyLogic, OptQuest, Excel, and discrete-event simulation
 ---
 
-## Understanding an electronics production line
+## Where work accumulated
 
-I helped develop and verify an AnyLogic model of an eight-station electronics production line. Three part streams converged in the process, linking overall throughput to the interaction between stations, buffers, and available pallets.
+Three part streams came together on an eight-station electronics line. I helped build and verify an AnyLogic model to study how the number of pallets, batch sizes, and release rules affected throughput.
 
-## What we modeled
+In the second configuration, stations 1 and 4 had the highest buffer utilization. They also had the two longest mean processing times among the seven stations listed in the processing-time table.
 
-The discrete-event model represented setup and processing times, variable manual-station times, stochastic jams, and workstation utilization. Buffers and pallets connected the behavior of individual stations to the flow through the line.
+<figure class="study-graphic station-plot">
+<figcaption>Mean processing time by station</figcaption>
+<small>Seconds per operation · The two busiest buffers are highlighted</small>
+<div class="station-row hot"><span>S1</span><i style="--n:90.38%"></i><b>40.67 s</b></div>
+<div class="station-row "><span>S2</span><i style="--n:83.71%"></i><b>37.67 s</b></div>
+<div class="station-row "><span>S3</span><i style="--n:65.93%"></i><b>29.67 s</b></div>
+<div class="station-row hot"><span>S4</span><i style="--n:93.33%"></i><b>42.00 s</b></div>
+<div class="station-row "><span>S5</span><i style="--n:80.73%"></i><b>36.33 s</b></div>
+<div class="station-row "><span>S6</span><i style="--n:78.51%"></i><b>35.33 s</b></div>
+<div class="station-row "><span>S7</span><i style="--n:74.82%"></i><b>33.67 s</b></div>
+</figure>
 
-We used OptQuest and Excel to compare pallet configurations and batch sizes under consistent assumptions. This made it possible to examine how a local operating choice affected the rest of the process.
+## Pallet allocation and batch sizes
 
-## What the study produced
+The model included setup times, variability at manual workstations, and random jams. When a station took longer to finish a part, incoming work could accumulate in its buffer and tie up pallets needed elsewhere.
 
-The study identified a buffer-and-release strategy that improved simulated throughput and reduced modeled production-loss cost. Those outcomes were projections from the model.
-
-The project combined model construction, verification, and comparison of operating alternatives. Its findings concern the simulated line; the original course model and report are not currently linked.
+We used OptQuest and Excel to compare configurations under the same operating assumptions. The selected buffer and release strategy increased simulated throughput and reduced the cost of lost production in the model.

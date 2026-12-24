@@ -2,11 +2,7 @@
 layout: ../../layouts/CaseStudyLayout.astro
 slug: microstrip-patch-antenna
 title: Antenna design, fabrication & testing
-summary: Taking a microstrip patch antenna from electromagnetic simulation to fabrication and RF measurement.
-category: Electronics · RF design
-role: Antenna design, simulation, fabrication, and testing
-environment: Fabricated antenna and laboratory measurement
-tools: CST Studio and a network analyzer
+summary: I designed a microstrip patch antenna in CST Studio Suite, fabricated it, and compared its measured input response with the simulation.
 ---
 
 ## Taking an antenna from model to hardware
@@ -15,7 +11,7 @@ I designed and simulated a microstrip patch antenna in CST Studio, then fabricat
 
 ## What I evaluated
 
-S-parameters and VSWR provided ways to examine input matching. Radiation behavior was another part of the design evaluation, connecting the antenna’s electromagnetic behavior to the intended communication function.
+I evaluated the input match using the reflection coefficient (S₁₁) and voltage standing wave ratio (VSWR). Radiation behavior was another part of the design evaluation, connecting the antenna’s electromagnetic behavior to the intended communication function.
 
 The work joined electromagnetic modeling, fabrication, and RF measurement in one workflow. It also required interpreting the difference between a simulated design and the response of a physical device.
 

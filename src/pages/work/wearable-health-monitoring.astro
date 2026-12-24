@@ -1,4 +1,5 @@
 ---
+import SectionMenu from '../../components/SectionMenu.astro';
 import ProjectTools from '../../components/ProjectTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
@@ -530,6 +531,7 @@ const description = 'A Raspberry Pi wrist sensor board for remote monitoring, mo
     <ProjectTools project="wearable" />
   </section>
 </article>
+<SectionMenu />
 </BaseLayout>
 <script>
   import '../../scripts/wearable.js';
