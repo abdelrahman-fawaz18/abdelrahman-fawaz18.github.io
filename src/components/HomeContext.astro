@@ -2,35 +2,39 @@
 import Arrow from './Arrow.astro';
 import { local } from '../lib/urls';
 
-const { variant = 'campuses', headingId = 'context-heading' } = Astro.props;
+const { headingId = 'context-heading' } = Astro.props;
 const campuses = [
   {
-    name: 'E-JUST', place: 'Alexandria, Egypt', degree: 'Electronics and communications',
+    name: 'E-JUST', place: 'Alexandria, Egypt', degree: 'B.Sc. in Electronics and Communications Engineering',
     image: 'ejust.webp', width: 1440, height: 837, alt: 'The central E-JUST campus lawn and palm-lined walks in Alexandria, Egypt.',
   },
   {
-    name: 'Polytechnique Montréal', place: 'Montreal, Canada', degree: 'Industrial Engineering',
+    name: 'Polytechnique Montréal', place: 'Montréal, Canada', degree: 'M.A.Sc. in Industrial Engineering',
     image: 'polytechnique.webp', width: 1440, height: 960, alt: 'The illuminated Lassonde pavilions at Polytechnique Montréal on a winter evening.',
   },
 ];
 ---
-<section id="background" class:list={['home-context', 'context-' + variant]} aria-labelledby={headingId}>
-  <div class="context-copy">
-    <p class="eyebrow">A little context</p>
-    <h2 id={headingId}>From the circuit to the connected system.</h2>
-    <p>I studied electronics and communications at E-JUST, then earned a master’s in Industrial Engineering at Polytechnique Montréal, where I researched communication reliability for EV maintenance.</p>
-    <a class="quiet-link" href={local('resume/#education')}>View education <Arrow /></a>
+<section id="background" class="home-context" aria-labelledby={headingId}>
+  <div class="home-section-head">
+    <h2 id={headingId}>Education</h2>
+    <a class="quiet-link" href={local('resume/#education')}>View résumé <Arrow /></a>
   </div>
   <div class="campus-pair">
-    {campuses.map(campus => variant === 'path' ? (
-      <div class="degree-stop"><span>{campus.place}</span><h3>{campus.name}</h3><p>{campus.degree}</p></div>
-    ) : (
-      <figure class="campus">
+    {campuses.map(campus => (
+      <article>
         <div class="campus-image">
           <img src={local('images/campus/' + campus.image)} width={campus.width} height={campus.height} alt={campus.alt} loading="lazy" decoding="async" />
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 0116 0Z" />
+              <circle cx="12" cy="10" r="2.9" />
+            </svg>
+            {campus.place}
+          </span>
         </div>
-        <figcaption><strong>{campus.name}</strong><span>{campus.place}</span></figcaption>
-      </figure>
+        <h3>{campus.name}</h3>
+        <p>{campus.degree}</p>
+      </article>
     ))}
   </div>
 </section>
